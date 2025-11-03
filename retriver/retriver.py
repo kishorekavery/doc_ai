@@ -4,6 +4,7 @@ import asyncio
 
 client = get_bedrock_client()   
 
+print("in")
 async def search_vector_store(query_embedding, top_k = 8, doc_names=None, db_name=None):
     conn = await get_postgres_connection(db_name)
     if not conn:

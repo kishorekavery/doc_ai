@@ -3,6 +3,7 @@ import os
 from config.log import get_logger
 from config.settings import DB_USERNAME, DB_PASSWORD, DB_HOST, DB_PORT
 
+
 logger = get_logger(__name__)
 
 async def get_postgres_connection(db_name):
@@ -12,6 +13,7 @@ async def get_postgres_connection(db_name):
     Returns:
         asyncpg connection object.
     """
+
     db_params = {
         'database': db_name,
         'user': DB_USERNAME,

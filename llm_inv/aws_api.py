@@ -6,7 +6,7 @@ import os
 import json
 import ast
 import traceback
-from llm_inv.log import get_logger
+from config.log import get_logger
 from config.settings import AWS_ACCESS_KEY, AWS_SECRET_KEY, AWS_REGION
 
 

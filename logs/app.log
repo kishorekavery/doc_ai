@@ -27580,3 +27580,231 @@ The HiFlo UV controller is equipped with 1 digital input, 3 digital outputs, 1 a
 2025-10-29 17:12:22,948 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
 2025-10-29 17:13:37,669 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
 2025-10-29 17:13:37,802 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 11:10:48,699 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 11:12:26,076 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 11:12:36,054 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 11:12:36,204 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 11:13:02,331 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 11:13:14,427 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 11:13:14,529 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 11:13:18,825 - INFO - main - Received query: What are the two main CTB machine for docs ['CTB_Machine.pdf']
+2025-11-03 11:13:18,833 - INFO - retriver.chat - Input query: What are the two main CTB machine
+2025-11-03 11:13:24,535 - WARNING - posgres_con.posgres - Error connecting to PostgreSQL: Multiple exceptions: [Errno 10061] Connect call failed ('::1', 5432, 0, 0), [Errno 10061] Connect call failed ('127.0.0.1', 5432)
+2025-11-03 11:13:24,537 - INFO - retriver.chat - System prompt along with context:
+You are an expert assistant answering questions using text.
+
+            Instruction:
+            - The text contains multiple chunks and each chunk is separated; answer based on that.
+            - Be concise and accurate. Do not use external knowledge strictly.
+            - Answer should be brief.
+            - If the context is not relevent ask user for loopup query for context relevence.
+            - The provided answer would be well structured.
+            
+            Previous History:
+            []
+
+            Context:
+            []
+
+            Query: What are the two main CTB machine
+            Answer:
+2025-11-03 11:16:09,326 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 11:16:20,532 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 11:16:20,613 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 11:17:01,742 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 11:17:13,551 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 11:17:13,638 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 11:17:14,143 - INFO - main - Received query: What are the two main CTB machine
+
+ for docs ['CTB_Machine.pdf']
+2025-11-03 11:17:14,151 - INFO - retriver.chat - Input query: What are the two main CTB machine
+
+
+2025-11-03 11:17:19,720 - WARNING - posgres_con.posgres - Error connecting to PostgreSQL: Multiple exceptions: [Errno 10061] Connect call failed ('::1', 5432, 0, 0), [Errno 10061] Connect call failed ('127.0.0.1', 5432)
+2025-11-03 11:17:19,723 - INFO - retriver.chat - System prompt along with context:
+You are an expert assistant answering questions using text.
+
+            Instruction:
+            - The text contains multiple chunks and each chunk is separated; answer based on that.
+            - Be concise and accurate. Do not use external knowledge strictly.
+            - Answer should be brief.
+            - If the context is not relevent ask user for loopup query for context relevence.
+            - The provided answer would be well structured.
+            
+            Previous History:
+            []
+
+            Context:
+            []
+
+            Query: What are the two main CTB machine
+
+
+            Answer:
+2025-11-03 11:32:52,529 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 11:33:05,585 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 11:33:05,715 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 11:33:06,706 - INFO - main - Received query: what is CTB 400 for docs ['CTB_Machine.pdf']
+2025-11-03 11:33:06,715 - INFO - retriver.chat - Input query: what is CTB 400
+2025-11-03 11:33:12,301 - WARNING - posgres_con.posgres - Error connecting to PostgreSQL: Multiple exceptions: [Errno 10061] Connect call failed ('::1', 5432, 0, 0), [Errno 10061] Connect call failed ('127.0.0.1', 5432)
+2025-11-03 11:33:12,302 - INFO - retriver.chat - System prompt along with context:
+You are an expert assistant answering questions using text.
+
+            Instruction:
+            - The text contains multiple chunks and each chunk is separated; answer based on that.
+            - Be concise and accurate. Do not use external knowledge strictly.
+            - Answer should be brief.
+            - If the context is not relevent ask user for loopup query for context relevence.
+            - The provided answer would be well structured.
+            
+            Previous History:
+            []
+
+            Context:
+            []
+
+            Query: what is CTB 400
+            Answer:
+2025-11-03 11:34:27,999 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 11:34:36,931 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 11:34:37,058 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 11:34:49,178 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 11:34:58,965 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 11:34:59,057 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 11:36:12,181 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 11:36:21,595 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 11:36:21,679 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 11:37:37,788 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 11:37:46,955 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 11:37:47,022 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 11:37:50,866 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 11:37:59,871 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 11:37:59,960 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 11:38:18,228 - INFO - main - Received query: what is CTB 400 for docs ['CTB_Machine.pdf']
+2025-11-03 11:38:18,237 - INFO - retriver.chat - Input query: what is CTB 400
+2025-11-03 11:38:23,800 - WARNING - posgres_con.posgres - Error connecting to PostgreSQL: Multiple exceptions: [Errno 10061] Connect call failed ('::1', 5432, 0, 0), [Errno 10061] Connect call failed ('127.0.0.1', 5432)
+2025-11-03 11:38:23,801 - INFO - retriver.chat - System prompt along with context:
+You are an expert assistant answering questions using text.
+
+            Instruction:
+            - The text contains multiple chunks and each chunk is separated; answer based on that.
+            - Be concise and accurate. Do not use external knowledge strictly.
+            - Answer should be brief.
+            - If the context is not relevent ask user for loopup query for context relevence.
+            - The provided answer would be well structured.
+            
+            Previous History:
+            []
+
+            Context:
+            []
+
+            Query: what is CTB 400
+            Answer:
+2025-11-03 11:40:39,740 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 11:40:51,220 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 11:40:51,364 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 11:40:53,186 - INFO - main - Received query: what is CTB 400 for docs ['CTB_Machine.pdf']
+2025-11-03 11:40:53,186 - INFO - retriver.chat - Input query: what is CTB 400
+2025-11-03 11:40:58,764 - WARNING - posgres_con.posgres - Error connecting to PostgreSQL: Multiple exceptions: [Errno 10061] Connect call failed ('::1', 5432, 0, 0), [Errno 10061] Connect call failed ('127.0.0.1', 5432)
+2025-11-03 11:40:58,766 - INFO - retriver.chat - System prompt along with context:
+You are an expert assistant answering questions using text.
+
+            Instruction:
+            - The text contains multiple chunks and each chunk is separated; answer based on that.
+            - Be concise and accurate. Do not use external knowledge strictly.
+            - Answer should be brief.
+            - If the context is not relevent ask user for loopup query for context relevence.
+            - The provided answer would be well structured.
+            
+            Previous History:
+            []
+
+            Context:
+            []
+
+            Query: what is CTB 400
+            Answer:
+2025-11-03 11:44:35,893 - ERROR - llm_inv.aws_api - Error initializing Bedrock client: AWS credentials are not set in environment variables.
+2025-11-03 11:44:45,737 - ERROR - llm_inv.aws_api - Error initializing Bedrock client: AWS credentials are not set in environment variables.
+2025-11-03 11:44:45,810 - ERROR - llm_inv.aws_api - Error initializing Bedrock client: AWS credentials are not set in environment variables.
+2025-11-03 11:45:04,102 - ERROR - llm_inv.aws_api - Error initializing Bedrock client: AWS credentials are not set in environment variables.
+2025-11-03 11:45:12,765 - ERROR - llm_inv.aws_api - Error initializing Bedrock client: AWS credentials are not set in environment variables.
+2025-11-03 11:45:12,839 - ERROR - llm_inv.aws_api - Error initializing Bedrock client: AWS credentials are not set in environment variables.
+2025-11-03 11:46:04,600 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 11:46:13,508 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 11:46:13,593 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 11:51:58,417 - INFO - main - Received query: what is CTB 400
+
+ for docs ['CTB_Machine.pdf']
+2025-11-03 11:51:58,429 - INFO - retriver.chat - Input query: what is CTB 400
+
+
+2025-11-03 11:52:03,965 - WARNING - posgres_con.posgres - Error connecting to PostgreSQL: Multiple exceptions: [Errno 10061] Connect call failed ('::1', 5432, 0, 0), [Errno 10061] Connect call failed ('127.0.0.1', 5432)
+2025-11-03 11:52:03,965 - INFO - retriver.chat - System prompt along with context:
+You are an expert assistant answering questions using text.
+
+            Instruction:
+            - The text contains multiple chunks and each chunk is separated; answer based on that.
+            - Be concise and accurate. Do not use external knowledge strictly.
+            - Answer should be brief.
+            - If the context is not relevent ask user for loopup query for context relevence.
+            - The provided answer would be well structured.
+            
+            Previous History:
+            []
+
+            Context:
+            []
+
+            Query: what is CTB 400
+
+
+            Answer:
+2025-11-03 11:52:20,906 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 11:52:29,258 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 11:52:29,325 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 11:52:33,111 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 11:52:43,043 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 11:52:43,125 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 11:52:47,004 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 11:52:56,349 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 11:52:56,454 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 11:53:13,829 - INFO - main - Received query: what is CTB 400 for docs ['CTB_Machine.pdf']
+2025-11-03 11:53:13,829 - INFO - retriver.chat - Input query: what is CTB 400
+2025-11-03 11:53:15,477 - WARNING - posgres_con.posgres - Error connecting to PostgreSQL: password authentication failed for user "Prabha"
+2025-11-03 11:53:15,477 - INFO - retriver.chat - System prompt along with context:
+You are an expert assistant answering questions using text.
+
+            Instruction:
+            - The text contains multiple chunks and each chunk is separated; answer based on that.
+            - Be concise and accurate. Do not use external knowledge strictly.
+            - Answer should be brief.
+            - If the context is not relevent ask user for loopup query for context relevence.
+            - The provided answer would be well structured.
+            
+            Previous History:
+            []
+
+            Context:
+            []
+
+            Query: what is CTB 400
+            Answer:
+2025-11-03 11:54:10,994 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 11:54:22,014 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 11:54:22,120 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 11:54:22,164 - INFO - main - Received query: what is CTB 400
+
+ for docs ['CTB_Machine.pdf']
+2025-11-03 11:54:22,184 - INFO - retriver.chat - Input query: what is CTB 400
+
+
+2025-11-03 11:54:23,881 - INFO - posgres_con.posgres - Connected to PostgreSQL database successfully.
+2025-11-03 12:45:13,943 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 12:46:05,099 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 12:46:05,183 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 12:46:08,529 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 12:46:17,395 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 12:46:17,483 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 12:49:09,035 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.

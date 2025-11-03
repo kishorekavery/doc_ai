@@ -3,7 +3,7 @@ from fastapi.responses import StreamingResponse, PlainTextResponse
 from pydantic import BaseModel
 from typing import List
 from retriver.chat import process_query
-from llm_inv.log import get_logger
+from config.log import get_logger
 
 logger = get_logger(__name__)
 app = FastAPI()
