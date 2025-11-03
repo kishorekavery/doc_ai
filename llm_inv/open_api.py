@@ -7,12 +7,7 @@ import base64
 import io
 import os
 from typing import Generator, List
-from dotenv import load_dotenv
-
-load_dotenv()
-
-api_key = os.getenv("OPENAI_API_KEY")
-model_name = "gpt-4o"
+from config.settings import OPENAI_API_KEY, MODEL_NAME, EMBEDDING_MODEL
 
 def load_image_as_data_url(path: str, resize: tuple = (512, 512)) -> str:
     """Load image from path and return as base64 data URL"""
@@ -39,11 +34,11 @@ def stream_openai(prompt: str, image_paths: List[str] = None, query: str = "") -
     
     # Initialize ChatOpenAI with streaming enabled
     llm = ChatOpenAI(
-        model=model_name,
+        model=MODEL_NAME,
         temperature=0.7,
         max_tokens=4096,
         streaming=True,
-        api_key=api_key
+        api_key=OPENAI_API_KEY
     )
     
     # Create human message
@@ -74,10 +69,10 @@ def invoke_openai(prompt: str, image_paths: List[str] = None, query: str = "") -
     
     # Initialize ChatOpenAI with streaming enabled
     llm = ChatOpenAI(
-        model= model_name, 
+        model= MODEL_NAME, 
         temperature=0.7,
         max_tokens=4096,
-        api_key=api_key
+        api_key=OPENAI_API_KEY
     )
     
     # Create human message
@@ -94,6 +89,6 @@ def invoke_openai(prompt: str, image_paths: List[str] = None, query: str = "") -
     
 def openai_embedding(prompt: str):
     "Initiate and return an OpenAI embedding model"
-    embeddings = OpenAIEmbeddings(model="text-embedding-3-small",api_key=api_key)
+    embeddings = OpenAIEmbeddings(model=EMBEDDING_MODEL,api_key=OPENAI_API_KEY)
     query_result = embeddings.embed_query(prompt)
     return query_result

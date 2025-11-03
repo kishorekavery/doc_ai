@@ -1,6 +1,7 @@
 import asyncpg
 import os
-from llm_inv.log import get_logger
+from config.log import get_logger
+from config.settings import DB_USERNAME, DB_PASSWORD, DB_HOST, DB_PORT
 
 logger = get_logger(__name__)
 
@@ -13,10 +14,10 @@ async def get_postgres_connection(db_name):
     """
     db_params = {
         'database': db_name,
-        'user': os.getenv('DBUSER'),
-        'password': os.getenv('PASSWORD'),
-        'host': os.getenv('HOST'),
-        'port': os.getenv('PORT')
+        'user': DB_USERNAME,
+        'password': DB_PASSWORD,
+        'host': DB_HOST,
+        'port': DB_PORT
     }
 
     try:

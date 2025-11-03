@@ -1,6 +1,5 @@
 import boto3
 from typing import Generator
-from dotenv import load_dotenv
 from PIL import Image
 import io
 import os
@@ -8,11 +7,10 @@ import json
 import ast
 import traceback
 from llm_inv.log import get_logger
+from config.settings import AWS_ACCESS_KEY, AWS_SECRET_KEY, AWS_REGION
 
 
 logger = get_logger(__name__)
-
-load_dotenv()
 
 
 def load_and_resize_image(image_path, max_size=(1024, 1024)):
@@ -60,9 +58,6 @@ def get_bedrock_client():
     Initialize and return a Bedrock client.
     """
     try:
-        AWS_ACCESS_KEY = os.getenv('AWS_ACCESS_KEY')
-        AWS_SECRET_KEY = os.getenv('AWS_SECRET_KEY')
-        AWS_REGION = os.getenv('AWS_REGION')
         if not AWS_ACCESS_KEY or not AWS_SECRET_KEY or not AWS_REGION:
             raise ValueError("AWS credentials are not set in environment variables.")
         client = boto3.client(

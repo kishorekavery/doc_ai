@@ -2,9 +2,8 @@ import os,ast
 from urllib.parse import urlparse
 from itertools import chain
 # import shutil
-from dotenv import load_dotenv
 from llm_inv.aws_api import get_bedrock_client, get_logger, stream_vision_converse, s3client, invoke_generative_model
-from llm_inv.open_chat_api import stream_openai, invoke_openai, openai_embedding
+from llm_inv.open_api import stream_openai, invoke_openai, openai_embedding
 from retriver.retriver import search_and_unpack_results
 from retriver.general import ChatbotResponseHandler
 from retriver.followup import process_queries
@@ -14,7 +13,6 @@ from llm_inv.prompt_template import get_prompt_template, get_query_rephrase_temp
 chatbot = ChatbotResponseHandler()
 
 logger = get_logger(__name__)
-load_dotenv()
 
 client = get_bedrock_client()
 s3_client = s3client()
