@@ -14,8 +14,6 @@ class Query(BaseModel):
     database_name : str
     tag : str
 
-from fastapi.responses import StreamingResponse
-
 @app.post("/query")
 async def query_endpoint(query: Query):
     logger.info(f"Received query: {query.user_input} for docs {query.doc_names}")
@@ -29,7 +27,7 @@ async def query_endpoint(query: Query):
                 query.tag,
             ):
                 yield chunk
-
+                
         return StreamingResponse(event_stream(), media_type="text/plain")
 
     except Exception as e:

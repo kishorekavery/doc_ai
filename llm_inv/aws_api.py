@@ -298,16 +298,13 @@ def invoke_vision_converse(client, prompt:str, image_path:str, query:str) -> str
         return None
 
 def s3client():
-    access_key = os.getenv('AWS_ACCESS_KEY')
-    secret_key = os.getenv('AWS_SECRET_KEY')
-    region = os.getenv('AWS_S3_REGION')
 
-    if not all([access_key, secret_key, region]):
+    if not all([AWS_ACCESS_KEY, AWS_SECRET_KEY, AWS_REGION]):
         raise EnvironmentError("Missing one or more AWS environment variables: AWS_ACCESS_KEY, AWS_SECRET_KEY, AWS_S3_REGION")
 
     return boto3.client(
         "s3",
-        aws_access_key_id=access_key,
-        aws_secret_access_key=secret_key,
-        region_name=region
+        aws_access_key_id=AWS_ACCESS_KEY,
+        aws_secret_access_key=AWS_SECRET_KEY,
+        region_name= AWS_REGION
     )

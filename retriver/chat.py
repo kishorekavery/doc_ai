@@ -104,7 +104,6 @@ async def generate_response_with_text(query, doc_name, chat_history = None, db_n
         print("chunk_number:",chunk_number)
 
         final_text = "\n\n".join(
-                        
                         f"Chunk_{i+1} \n\n Doc_name : {doc_name[i]}\nPage: {str(page_num[i])}\nText:\n{str(text[i])}\n\n\n{'-'*80}"
                         for i in range(len(text))
                     )
@@ -196,14 +195,20 @@ async def generate_response_with_text(query, doc_name, chat_history = None, db_n
 
     return user_msg, local_image_path
 
+res_list = []
 async def process_query(query, doc_name, chat_history, db_name, prompt_tag):
     logger.info(f"Input query: {query}")
 
     user_msg, images = await generate_response_with_text(query, doc_name, chat_history, db_name, prompt_tag)
     logger.info(f"System prompt along with context:\n{user_msg}")
 
+    
     for chunk in stream_openai(prompt = user_msg, image_paths = images, query = query):
+        res_list.append(chunk)
         yield chunk
+
+    print("\n\n\n\n")
+    logger.info(f"Final response : {''.join(res_list)}")
 
 # def query_handler(query):
 #     system_prompt = """

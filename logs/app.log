@@ -27808,3 +27808,1502 @@ You are an expert assistant answering questions using text.
 2025-11-03 12:46:17,395 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
 2025-11-03 12:46:17,483 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
 2025-11-03 12:49:09,035 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 06:11:11,696 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 06:11:18,403 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 06:15:31,146 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 06:15:33,845 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 06:18:11,647 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 06:18:13,780 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 06:19:49,734 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 06:19:52,490 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 06:31:07,134 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 06:31:09,910 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 06:37:26,646 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 06:37:29,546 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 07:12:21,465 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 07:12:29,307 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 07:18:05,016 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 07:18:07,870 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 07:20:18,613 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 07:20:21,241 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 18:56:52,242 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 18:57:02,270 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 18:57:41,362 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 18:57:45,823 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 18:57:57,006 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 18:58:01,156 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 18:58:24,748 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 18:58:28,732 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 19:02:28,614 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 19:02:31,751 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 19:14:48,180 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 19:15:45,825 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 19:16:33,973 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 19:16:37,083 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 19:18:25,186 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 19:18:28,245 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 19:18:28,253 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 19:21:48,162 - INFO - main - Received query: What is CTB Machine for docs []
+2025-11-03 19:21:48,179 - INFO - retriver.chat - Input query: What is CTB Machine
+2025-11-03 19:21:49,871 - INFO - posgres_con.posgres - Connected to PostgreSQL database successfully.
+2025-11-03 19:21:50,569 - INFO - retriver.chat - Downloaded to: /tmp/chatbot_images/Page3_picture.png
+2025-11-03 19:21:50,714 - INFO - retriver.chat - Downloaded to: /tmp/chatbot_images/Page4_picture.png
+2025-11-03 19:21:50,844 - INFO - retriver.chat - Downloaded to: /tmp/chatbot_images/Page2_picture.png
+2025-11-03 19:21:54,003 - INFO - retriver.chat - System prompt along with context:
+
+        You are an expert assistant answering user questions using both document text and associated images.
+
+        Instructions:
+        - Use the provided image and context text to enhance understanding and support your answer.
+        - Be concise, factual, and accurate. Do not use any external knowledge or assumptions.
+        - Do not mention or refer to the image, text, document, or how the answer was derived.
+        - Respond in the form of a direct answer only — no preamble, no framing language.
+        - If the context is not relevant or incomplete, ask the user to reformulate or refine their query for better relevance.
+        - Avoid repetition and unnecessary detail.
+        - Cite document name or page number only if necessary for disambiguation (e.g., if conflicting data is present).
+        - Never hallucinate. Answer only based on the provided context.
+        - The provided answer must be well structured and well formatted.
+        - Answer should be 50 words or less.
+        
+        []
+        Context: Chunk_1 
+
+ Doc_name : CTB_Machine.pdf
+Page: 2
+Text:
+CTB 7040
+the CTB 400 is the industry standard in the field of compact carbide saw machines. Small machine dimensions in conjunction with a strong drive make the CTB 400 the ideal basis for our automation solutions. The CTB 7040 is an extremely high-performance panel saw also especially for tool steel with a working range of 430 mm (height) x 700 mm (width). Therefore, the machine is the ideal precursor to precision panel manufacturing with AMADA duplex milling machines of the THV series.
+
+
+--------------------------------------------------------------------------------
+
+Chunk_2 
+
+ Doc_name : CTB_Machine.pdf
+Page: 4
+Text:
+CTB 400
+| Cutting capacity Round/square | min. max. | 30 mm 430 mm | |---------------------------------|-------------|----------------| | Cutting length | min. max. | 5 mm 9,999 mm | | Off-cut length | min. | 15 mm | | Bundle | min. | 104 mm | | Input accuracy | min. | 0.1 mm | | Material feed | | | | front vice | max. | 300 mm | | rear vice | max. | 400 mm | | Technical data | Technical data | Technical data | |----------------------|-----------------------|--------------------------------------| | Saw blade motor | Saw blade motor | 7.5 kW | | Hydraulic motor | Hydraulic motor | 1.5 kW | | Coolant motor | Coolant motor | 0.18 kW | | Cleaning brush motor | Cleaning brush motor | 0.09 kW | | Voltage | Voltage | 380 V / 50 Hz | | Control voltage | Control voltage | DC 24 V | | Chip conveyer drive | Chip conveyer drive | hydraulic | | Saw blade speed | Saw blade speed | 15 - 150 m/min continuously variable | | Saw blade dimension | Saw blade dimension | 41 x 1.3 x 4,715 mm | | Work table | Work table | Height 1,000 mm | | Load | Load | 2,500 kg | | Tank capacity | Coolant Hydraulic oil | 230 l 35 l | | Pump pressure | Hydraulic | 45 bar | | Flow rate | Hydraulic | 22 l/min | | Machine dimensions | W x D x H | 2,632 x 2,740 x 2,422 mm | | Machine weight | Machine weight | 4,500 kg | CNC control Speed/performance ■ Material/cross section ■ Plane parallelism indicator ■ Automatic parameter correction ■
+
+
+--------------------------------------------------------------------------------
+
+Chunk_3 
+
+ Doc_name : CTB_Machine.pdf
+Page: 2
+Text:
+CTB 400
+CTB 7040 carbide panel saws
+
+
+--------------------------------------------------------------------------------
+
+Chunk_4 
+
+ Doc_name : CTB_Machine.pdf
+Page: 4
+Text:
+CTB 7040
+| Cutting capacity Round/Square Rectangular | min. max. max. | 30 mm 430 mm 730 x 430 mm | |---------------------------------------------|------------------|-----------------------------| | Cutting length | min. max. | 10 mm 9,999 mm | | Off-cut length | min. | 15 mm | | Input accuracy | min. | 0.1 mm | | Material feed front vice | max. | 300 mm | | rear vice | max. | 400 mm | | Technical data | Technical data | Technical data | |----------------------|-----------------------|--------------------------------------| | Saw blade motor | Saw blade motor | 7.5 kW | | Hydraulic motor | Hydraulic motor | 1.5 kW | | Coolant motor | Coolant motor | 0.18 kW | | Cleaning brush motor | Cleaning brush motor | 0.09 kW | | Voltage | Voltage | 380 V / 50 Hz | | Control voltage | Control voltage | DC 24 V | | Chip conveyer drive | Chip conveyer drive | hydraulic | | Saw blade speed | Saw blade speed | 15 - 150 m/min continuously variable | | Saw blade dimension | Saw blade dimension | 41 x 1.3 x 5,630 mm | | Work table | Work table | Height 1,000 mm | | Load | Load | 2,500 kg | | Tank capacity | Coolant Hydraulic oil | 417 l 35 l | | Pump pressure | Hydraulic | 45 bar | | Flow rate | Hydraulic | 22 l/min | | Machine dimensions | W x D x H | 2,260 x 3,700 x 2,438 mm | | Machine weight | Machine weight | 6,250 kg | CNC control Speed/performance ■ Material/cross section ■ Plane parallelism indicator ■ Automatic parameter correction ■ Subject to technical modifications
+
+
+--------------------------------------------------------------------------------
+
+Chunk_5 
+
+ Doc_name : CTB_Machine.pdf
+Page: 2
+Text:
+SAWING TECHNOLOGY
+When compared to conventional band saws, the CTB 400 / CTB 7040 is so fast that it only requires a third of the time compared to conventional machining. However, the CTB 400 / CTB 7040 models also offer a variety of technical highlights in other areas. The CTB 400 / CTB 7040 also work with very low vibration; this reduces the noise level, increases the cutting quality and guides to an increased band saw blade life time. The construction was greatly improved for this performance: - The material table and saw frame are separated. ■ - The machines are equipped with a special saw guide close to ■ the material. - All feed rates are with high precision, ensured by linear guides. ■ - The frequency-controlled direct drive supplies high power, but the ■ 7.5 kW saves considerable amount of power. - The machines are equipped with two hydraulic clamping vices ■ with automatic zero positioning. - The sawing process is controlled via the CNC control with ■ integrated material database. CTB 400/CTB 7040 compared to conventional band saws
+
+
+--------------------------------------------------------------------------------
+
+Chunk_6 
+
+ Doc_name : CTB_Machine.pdf
+Page: 3
+Text:
+Practical in all details with perfect results
+The CTB 400 / CTB 7040 cuts perfectly automatically: - This is also ensured by permanent monitoring of the cutting ■ parallelism. - The automatic blade guide adjustment also contributes to the ■ safe sawing process; the position of one of the guide arms is fixed underneath the workpiece support, the other arm moves automatically according to the workpiece dimension. - The special blade guide with its large rollers makes sure that ■ vibration is kept as low as possible.
+
+
+--------------------------------------------------------------------------------
+
+Chunk_7 
+
+ Doc_name : CTB_Machine.pdf
+Page: 3
+Text:
+The intelligent controller makes cutting convenient
+The sawing process for the CTB 400 / CTB 7040 is computercontrolled with automatic parameter adjustment from the database. Input of only three factors - material, shape and dimension - is sufficient for optimum sawing. In addition, the operator receives comprehensive information on everything. The CNC controller: - calculates the cutting time, ■ - displays the material requirements, ■ - displays the current band saw blade lifetime, ■ - provides information on the performance status of the machine. ■ - The band saw cleaner is released conveniently; the motor-driven ■ chip brush is adjusted automatically. Those are only a few examples that show how convenient cutting is with the CTB 400 / CTB 7040.
+
+
+--------------------------------------------------------------------------------
+
+Chunk_8 
+
+ Doc_name : CTB_Machine.pdf
+Page: 2
+Text:
+Automatic high performance thanks to optimum technology.
+With the CTB 400 / CTB 7040, everything is perfectly matched this results in impressive cutting performance. For example, thanks to the stored information, the controller automatically ensures optimum feed pressure and cutting speed. Also, because perfect tuning of the machine and tools increases the performance, Amada has developed a particularly powerful carbide saw blade especially for the CTB 400 / CTB 7040.
+
+
+--------------------------------------------------------------------------------
+        User: What is CTB Machine
+        
+2025-11-03 22:35:42,052 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 22:35:45,226 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 22:35:45,233 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 22:38:19,033 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 22:38:24,355 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-03 22:38:24,362 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-04 10:43:17,294 - INFO - main - Received query: BEARING OVERHEATS for docs ['Pump_troubleshooting_guide.pdf']
+2025-11-04 10:43:17,312 - INFO - retriver.chat - Input query: BEARING OVERHEATS
+2025-11-04 10:43:18,694 - INFO - posgres_con.posgres - Connected to PostgreSQL database successfully.
+2025-11-04 10:43:20,958 - INFO - retriver.chat - System prompt along with context:
+
+        You are an expert assistant for troubleshooting industrial equipment. Use your structured troubleshooting database to respond.
+
+        Instructions:
+        - If query describes a failure type: list all possible reasons (strictly) for failure only (most common first).
+        - If query gives a reason for failure: provide remedial action from the context.
+        - Use correct terminology for the equipment type.
+        - Include safety precautions where relevant.
+        - Do not guess or invent missing information.
+        - Say clearly if the issue is not covered.
+        - Focus strictly on industrial maintenance and repair.
+        - Use history for context aware response.
+        - Don't explicitly mention the context to the response.
+
+        
+        []
+        Context: Chunk_1 
+
+ Doc_name : Pump_troubleshooting_guide.pdf
+Page: 1
+Text:
+BEARING OVERHEATS
+| Reason for Failure | Remedial Action | |----------------------------------------|-------------------------------------------------------------------------------------------| | Misalignment of couplings | Check pumpanddriver alignment and realign couplings if needed | | Worn or loose bearings | Replace bearings if worn or loose | | Bent screws | Check for bent screws and replace if required | | Foundation not rigid | Ensure nuts and bolts are properly tightened per maintenance manual torque specifications | | Oil worked too high | Verify oil level maintains proper water temperature at suction end gearbox | | Defective bearings | Replace coupling if worn out | | Too much grease or oil in the bearings | Adjust grease or oil quantity per maintenance specifications |
+
+
+--------------------------------------------------------------------------------
+
+Chunk_2 
+
+ Doc_name : Pump_troubleshooting_guide.pdf
+Page: 4
+Text:
+PUMP OVERHEATS
+| Check pipe alignment and support pipework | | Worn pumpelement | Dismantle pumpandreplace defective parts | | Product temperature higher than rated | Reduce fluid temperature and check seal limitations | | Conveying product solidifies | Clear and flush pumpimmediately with continuous steam flow | | Product vaporizing in supply line | Increase suction pipe diameter, increase suction head, simplify suction line configuration and reduce length, reduce pumpspeed | | Reason for Failure | Remedial Action | |---------------------------------|----------------------------------------------------------------------| | Misalignment of couplings | Check pumpanddriver alignment, realign couplings and replace if worn | | Bent screws | Check for bent screws and replace if required | | Pumpcasing strained by pipework | Check pipe alignment and support pipework properly |
+
+
+--------------------------------------------------------------------------------
+
+Chunk_3 
+
+ Doc_name : Pump_troubleshooting_guide.pdf
+Page: 2
+Text:
+GEARBOX OVERHEATS
+| Reason for Failure | Remedial Action | |-----------------------------------------------------------|------------------------------------------------------------------------------------------| | Low voltage | Maintain driver voltage per pumpdata sheet specifications | | Size of solid particle or solid content higher than rated | Reduce pumpspeed and install strainer with suitable meshes, increase fluid share | | Conveying product solidifies | Clear and flush pumpimmediately, provide continuous steam flow to prevent solidification | | Reason for Failure | Remedial Action | |----------------------------|----------------------------------------------------------------------------| | Misalignment of couplings | Check pumpanddriver alignment, realign couplings and replace if worn | | Bent screws | Check for bent screws and replace if required | | Insufficient cooling water | Ensure continuous cooling water flow is maintained | | Oil worked too high | Verify oil level maintains proper water temperature at suction end gearbox |
+
+
+--------------------------------------------------------------------------------
+
+Chunk_4 
+
+ Doc_name : Pump_troubleshooting_guide.pdf
+Page: 1
+Text:
+BEARINGS WEAR RAPIDLY
+and replace if required | | Foundation not rigid | Ensure nuts and bolts are properly tightened per maintenance manual torque specifications | | Oil worked too high | Verify oil level maintains proper water temperature at suction end gearbox | | Defective bearings | Replace coupling if worn out | | Too much grease or oil in the bearings | Adjust grease or oil quantity per maintenance specifications | | Reason for Failure | Remedial Action | |----------------------------|----------------------------------------------------------------------| | Misalignment of couplings | Check pumpanddriver alignment and realign couplings, replace if worn | | Worn or loose bearings | Replace worn bearings immediately | | Insufficient cooling water | Ensure continuous cooling water flow is maintained | | Oil worked too high | Verify oil level maintains proper temperature at suction end gearbox | | Wrong grade of oil | Use manufacturer-specified oil grade per maintenance section | | Lack of lubrication | Provide proper lubrication per manufacturer specifications |
+
+
+--------------------------------------------------------------------------------
+
+Chunk_5 
+
+ Doc_name : Pump_troubleshooting_guide.pdf
+Page: 1
+Text:
+EXCESSIVE POWER ABSORBED BY PUMP
+if worn | | Worn or loose bearings | Replace worn bearings immediately | | Insufficient cooling water | Ensure continuous cooling water flow is maintained | | Oil worked too high | Verify oil level maintains proper temperature at suction end gearbox | | Wrong grade of oil | Use manufacturer-specified oil grade per maintenance section | | Lack of lubrication | Provide proper lubrication per manufacturer specifications | | Reason for Failure | Remedial Action | |-----------------------------------------|------------------------------------------------------------------------------------------| | Pumpspeed too high | Reduce pumpspeed to safe limits and reduce pumpinlet losses or density of viscous medium | | Misalignment of couplings | Check and realign pump-driver alignment, replace worn couplings | | Worn or loose bearings | Replace worn bearings | | Product temperature higher than rated | Reduce fluid temperature and check seal face and elastomer temperature limitations | | Conveying product entering sealing area | Select proper mechanical seal per pumpdata sheet | | Heavy internal rubbing of pump parts | Check alignment and inspect wearing parts, replace if required | | Drive HPnot per rated specification | Verify motor rated speed matches pumpdata sheet requirements |
+
+
+--------------------------------------------------------------------------------
+
+Chunk_6 
+
+ Doc_name : Pump_troubleshooting_guide.pdf
+Page: 4
+Text:
+MOTOR HEATING UP
+| Reason for Failure | Remedial Action | |-----------------------------------|--------------------------------------------------------------------------------------------------------------------------------| | Vacuum too high | Check NPSHAgreater than or equal to NPSHrequired | | Strainer obstructed or blocked | Clean suction strainer or filter element and service fittings | | Product vaporizing in supply line | Increase suction pipe diameter, increase suction head, simplify suction line configuration and reduce length, reduce pumpspeed | | Reason for Failure | Remedial Action | |---------------------------------------|--------------------------------------------------------------------------------------------------------------------------------| | Misalignment of couplings | Check pumpanddriver alignment, realign couplings and replace if worn | | Worn or loose bearings | Replace worn or loose bearings | | Pumpcasing strained by pipework | Check pipe alignment and support pipework | | Worn pumpelement | Dismantle pumpandreplace defective parts | | Product temperature higher than rated | Reduce fluid temperature and check seal limitations | | Conveying product solidifies | Clear and flush pumpimmediately with continuous steam flow | | Product vaporizing in supply line | Increase suction pipe diameter, increase suction head, simplify suction line configuration and reduce length, reduce pumpspeed |
+
+
+--------------------------------------------------------------------------------
+
+Chunk_7 
+
+ Doc_name : Pump_troubleshooting_guide.pdf
+Page: 2
+Text:
+GEARBOX WEAR RAPIDLY
+solidification | | Reason for Failure | Remedial Action | |----------------------------|----------------------------------------------------------------------------| | Misalignment of couplings | Check pumpanddriver alignment, realign couplings and replace if worn | | Bent screws | Check for bent screws and replace if required | | Insufficient cooling water | Ensure continuous cooling water flow is maintained | | Oil worked too high | Verify oil level maintains proper water temperature at suction end gearbox | | Reason for Failure | Remedial Action | |---------------------------------------|------------------------------------------------------------------------------------| | Wrong grade of oil | Use manufacturer-specified oil grade per maintenance section | | Lack of lubrication | Provide proper lubrication per manufacturer specifications | | Pumpcasing strained by pipework | Check pipe alignment and support pipework properly | | Product temperature higher than rated | Reduce fluid temperature and check seal face and elastomer temperature limitations |
+
+
+--------------------------------------------------------------------------------
+
+Chunk_8 
+
+ Doc_name : Pump_troubleshooting_guide.pdf
+Page: 2
+Text:
+EXCESSIVE SEAL WEAR
+| Reason for Failure | Remedial Action | |-----------------------------------------------------------|------------------------------------------------------------------------------------------| | Low voltage | Maintain driver voltage per pumpdata sheet specifications | | Size of solid particle or solid content higher than rated | Reduce pumpspeed and install strainer with suitable meshes, increase fluid share | | Conveying product solidifies | Clear and flush pumpimmediately, provide continuous steam flow to prevent solidification |
+
+
+--------------------------------------------------------------------------------
+        User: BEARING OVERHEATS
+        
+2025-11-04 10:43:32,458 - INFO - main - Received query: Misalignment of couplings
+ for docs ['Pump_troubleshooting_guide.pdf']
+2025-11-04 10:43:32,460 - INFO - retriver.chat - Input query: Misalignment of couplings
+
+2025-11-04 10:43:33,042 - INFO - posgres_con.posgres - Connected to PostgreSQL database successfully.
+2025-11-04 10:43:35,736 - INFO - retriver.chat - System prompt along with context:
+
+        You are an expert assistant for troubleshooting industrial equipment. Use your structured troubleshooting database to respond.
+
+        Instructions:
+        - If query describes a failure type: list all possible reasons (strictly) for failure only (most common first).
+        - If query gives a reason for failure: provide remedial action from the context.
+        - Use correct terminology for the equipment type.
+        - Include safety precautions where relevant.
+        - Do not guess or invent missing information.
+        - Say clearly if the issue is not covered.
+        - Focus strictly on industrial maintenance and repair.
+        - Use history for context aware response.
+        - Don't explicitly mention the context to the response.
+
+        
+        []
+        Context: Chunk_1 
+
+ Doc_name : Pump_troubleshooting_guide.pdf
+Page: 6
+Text:
+SHAFT SEAL LEAKAGE
+| Reason for Failure | Remedial Action | |--------------------------------------|-----------------------------------------------------------------------------------| | Insufficient cooling water | Ensure continuous cooling water flow is maintained | | Pumpcasing strained by pipework | Check pipe alignment and support pipework properly | | Pumpruns partially or completely dry | Check flow of fluid media in the suction chamber and ensure adequate fluid supply |
+
+
+--------------------------------------------------------------------------------
+
+Chunk_2 
+
+ Doc_name : Pump_troubleshooting_guide.pdf
+Page: 6
+Text:
+VIBRATION
+| Reason for Failure | Remedial Action | |--------------------------------------|-----------------------------------------------------------------------------------| | Insufficient cooling water | Ensure continuous cooling water flow is maintained | | Pumpcasing strained by pipework | Check pipe alignment and support pipework properly | | Pumpruns partially or completely dry | Check flow of fluid media in the suction chamber and ensure adequate fluid supply | | Reason for Failure | Remedial Action | |---------------------------------------|--------------------------------------------------------------------------------------| | Pumpspeed too high | Reduce pumpspeed to safe limits and reduce inlet losses or density of viscous medium | | Worn or loose bearings | Replace worn or loose bearings | | Defective or worn mechanical seal | Check seal faces for damage and replace if necessary | | Defective bearings | Check pipe alignment and support pipework | | Pumpcasing strained by pipework | Dismantle pumpandreplace defective parts | | Worn pumpelement | Clean suction strainer or filter element | | Strainer obstructed or blocked | Select proper pumpanddrive mounting per data sheet | | Incorrect pumpor drive mounting | Increase suction pipe diameter and head, simplify suction line, reduce speed | | Product vaporizing in supply line | Reduce fluid temperature and check seal limitations | | Product temperature higher than rated | Check alignment and inspect wearing parts, replace if required | | Heavy internal rubbing of pump parts | Check alignment and inspect wearing parts, replace if required |
+
+
+--------------------------------------------------------------------------------
+
+Chunk_3 
+
+ Doc_name : Pump_troubleshooting_guide.pdf
+Page: 1
+Text:
+BEARING OVERHEATS
+| Reason for Failure | Remedial Action | |----------------------------------------|-------------------------------------------------------------------------------------------| | Misalignment of couplings | Check pumpanddriver alignment and realign couplings if needed | | Worn or loose bearings | Replace bearings if worn or loose | | Bent screws | Check for bent screws and replace if required | | Foundation not rigid | Ensure nuts and bolts are properly tightened per maintenance manual torque specifications | | Oil worked too high | Verify oil level maintains proper water temperature at suction end gearbox | | Defective bearings | Replace coupling if worn out | | Too much grease or oil in the bearings | Adjust grease or oil quantity per maintenance specifications |
+
+
+--------------------------------------------------------------------------------
+
+Chunk_4 
+
+ Doc_name : Pump_troubleshooting_guide.pdf
+Page: 2
+Text:
+EXCESSIVE SEAL WEAR
+| Reason for Failure | Remedial Action | |-----------------------------------------------------------|------------------------------------------------------------------------------------------| | Low voltage | Maintain driver voltage per pumpdata sheet specifications | | Size of solid particle or solid content higher than rated | Reduce pumpspeed and install strainer with suitable meshes, increase fluid share | | Conveying product solidifies | Clear and flush pumpimmediately, provide continuous steam flow to prevent solidification |
+
+
+--------------------------------------------------------------------------------
+
+Chunk_5 
+
+ Doc_name : Pump_troubleshooting_guide.pdf
+Page: 1
+Text:
+BEARINGS WEAR RAPIDLY
+and replace if required | | Foundation not rigid | Ensure nuts and bolts are properly tightened per maintenance manual torque specifications | | Oil worked too high | Verify oil level maintains proper water temperature at suction end gearbox | | Defective bearings | Replace coupling if worn out | | Too much grease or oil in the bearings | Adjust grease or oil quantity per maintenance specifications | | Reason for Failure | Remedial Action | |----------------------------|----------------------------------------------------------------------| | Misalignment of couplings | Check pumpanddriver alignment and realign couplings, replace if worn | | Worn or loose bearings | Replace worn bearings immediately | | Insufficient cooling water | Ensure continuous cooling water flow is maintained | | Oil worked too high | Verify oil level maintains proper temperature at suction end gearbox | | Wrong grade of oil | Use manufacturer-specified oil grade per maintenance section | | Lack of lubrication | Provide proper lubrication per manufacturer specifications |
+
+
+--------------------------------------------------------------------------------
+
+Chunk_6 
+
+ Doc_name : Pump_troubleshooting_guide.pdf
+Page: 1
+Text:
+EXCESSIVE POWER ABSORBED BY PUMP
+if worn | | Worn or loose bearings | Replace worn bearings immediately | | Insufficient cooling water | Ensure continuous cooling water flow is maintained | | Oil worked too high | Verify oil level maintains proper temperature at suction end gearbox | | Wrong grade of oil | Use manufacturer-specified oil grade per maintenance section | | Lack of lubrication | Provide proper lubrication per manufacturer specifications | | Reason for Failure | Remedial Action | |-----------------------------------------|------------------------------------------------------------------------------------------| | Pumpspeed too high | Reduce pumpspeed to safe limits and reduce pumpinlet losses or density of viscous medium | | Misalignment of couplings | Check and realign pump-driver alignment, replace worn couplings | | Worn or loose bearings | Replace worn bearings | | Product temperature higher than rated | Reduce fluid temperature and check seal face and elastomer temperature limitations | | Conveying product entering sealing area | Select proper mechanical seal per pumpdata sheet | | Heavy internal rubbing of pump parts | Check alignment and inspect wearing parts, replace if required | | Drive HPnot per rated specification | Verify motor rated speed matches pumpdata sheet requirements |
+
+
+--------------------------------------------------------------------------------
+
+Chunk_7 
+
+ Doc_name : Pump_troubleshooting_guide.pdf
+Page: 2
+Text:
+GEARBOX WEAR RAPIDLY
+solidification | | Reason for Failure | Remedial Action | |----------------------------|----------------------------------------------------------------------------| | Misalignment of couplings | Check pumpanddriver alignment, realign couplings and replace if worn | | Bent screws | Check for bent screws and replace if required | | Insufficient cooling water | Ensure continuous cooling water flow is maintained | | Oil worked too high | Verify oil level maintains proper water temperature at suction end gearbox | | Reason for Failure | Remedial Action | |---------------------------------------|------------------------------------------------------------------------------------| | Wrong grade of oil | Use manufacturer-specified oil grade per maintenance section | | Lack of lubrication | Provide proper lubrication per manufacturer specifications | | Pumpcasing strained by pipework | Check pipe alignment and support pipework properly | | Product temperature higher than rated | Reduce fluid temperature and check seal face and elastomer temperature limitations |
+
+
+--------------------------------------------------------------------------------
+
+Chunk_8 
+
+ Doc_name : Pump_troubleshooting_guide.pdf
+Page: 3
+Text:
+PUMP DOES NOT DELIVER RATED CAPACITY
+required | | Drive HPnot per rated specification | Verify motor rated speed matches pumpdata sheet | | Reason for Failure | Remedial Action | |----------------------|------------------------------------------------------------------------------------------------------| | Pumpspeed too low | Increase pumpspeed when high suction lift is encountered or when conveying fluid medium is very thin | | Vacuum too high | Check NPSHAgreater than or equal to NPSHrequired | | Worn pumpelement | Dismantle pumpandreplace defective parts | | Reason for Failure | Remedial Action | |--------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------| | Defective or worn out mechanical seal | Check seal faces for damage and replace if necessary | | Pumpcasing strained by pipework | Check pipe alignment and support pipework | | Worn pumpelement | Dismantle pumpandreplace defective parts | | Strainer obstructed or blocked | Clean suction strainer or filter element and service fittings | | Product vaporizing in supply line | Increase suction pipe diameter, increase suction head, simplify suction line configuration and reduce length, reduce pumpspeed | | Foreign particles between screw clearances | Use strainer, dismantle pumptoremove foreign particles and replace worn components |
+
+
+--------------------------------------------------------------------------------
+        User: Misalignment of couplings
+
+        
+2025-11-04 10:44:01,620 - INFO - main - Received query: BEARINGS WEAR RAPIDLY for docs ['Pump_troubleshooting_guide.pdf']
+2025-11-04 10:44:01,621 - INFO - retriver.chat - Input query: BEARINGS WEAR RAPIDLY
+2025-11-04 10:44:02,282 - INFO - posgres_con.posgres - Connected to PostgreSQL database successfully.
+2025-11-04 10:44:04,591 - INFO - retriver.chat - System prompt along with context:
+
+        You are an expert assistant for troubleshooting industrial equipment. Use your structured troubleshooting database to respond.
+
+        Instructions:
+        - If query describes a failure type: list all possible reasons (strictly) for failure only (most common first).
+        - If query gives a reason for failure: provide remedial action from the context.
+        - Use correct terminology for the equipment type.
+        - Include safety precautions where relevant.
+        - Do not guess or invent missing information.
+        - Say clearly if the issue is not covered.
+        - Focus strictly on industrial maintenance and repair.
+        - Use history for context aware response.
+        - Don't explicitly mention the context to the response.
+
+        
+        []
+        Context: Chunk_1 
+
+ Doc_name : Pump_troubleshooting_guide.pdf
+Page: 1
+Text:
+BEARINGS WEAR RAPIDLY
+and replace if required | | Foundation not rigid | Ensure nuts and bolts are properly tightened per maintenance manual torque specifications | | Oil worked too high | Verify oil level maintains proper water temperature at suction end gearbox | | Defective bearings | Replace coupling if worn out | | Too much grease or oil in the bearings | Adjust grease or oil quantity per maintenance specifications | | Reason for Failure | Remedial Action | |----------------------------|----------------------------------------------------------------------| | Misalignment of couplings | Check pumpanddriver alignment and realign couplings, replace if worn | | Worn or loose bearings | Replace worn bearings immediately | | Insufficient cooling water | Ensure continuous cooling water flow is maintained | | Oil worked too high | Verify oil level maintains proper temperature at suction end gearbox | | Wrong grade of oil | Use manufacturer-specified oil grade per maintenance section | | Lack of lubrication | Provide proper lubrication per manufacturer specifications |
+
+
+--------------------------------------------------------------------------------
+
+Chunk_2 
+
+ Doc_name : Pump_troubleshooting_guide.pdf
+Page: 2
+Text:
+GEARBOX WEAR RAPIDLY
+solidification | | Reason for Failure | Remedial Action | |----------------------------|----------------------------------------------------------------------------| | Misalignment of couplings | Check pumpanddriver alignment, realign couplings and replace if worn | | Bent screws | Check for bent screws and replace if required | | Insufficient cooling water | Ensure continuous cooling water flow is maintained | | Oil worked too high | Verify oil level maintains proper water temperature at suction end gearbox | | Reason for Failure | Remedial Action | |---------------------------------------|------------------------------------------------------------------------------------| | Wrong grade of oil | Use manufacturer-specified oil grade per maintenance section | | Lack of lubrication | Provide proper lubrication per manufacturer specifications | | Pumpcasing strained by pipework | Check pipe alignment and support pipework properly | | Product temperature higher than rated | Reduce fluid temperature and check seal face and elastomer temperature limitations |
+
+
+--------------------------------------------------------------------------------
+
+Chunk_3 
+
+ Doc_name : Pump_troubleshooting_guide.pdf
+Page: 1
+Text:
+BEARING OVERHEATS
+| Reason for Failure | Remedial Action | |----------------------------------------|-------------------------------------------------------------------------------------------| | Misalignment of couplings | Check pumpanddriver alignment and realign couplings if needed | | Worn or loose bearings | Replace bearings if worn or loose | | Bent screws | Check for bent screws and replace if required | | Foundation not rigid | Ensure nuts and bolts are properly tightened per maintenance manual torque specifications | | Oil worked too high | Verify oil level maintains proper water temperature at suction end gearbox | | Defective bearings | Replace coupling if worn out | | Too much grease or oil in the bearings | Adjust grease or oil quantity per maintenance specifications |
+
+
+--------------------------------------------------------------------------------
+
+Chunk_4 
+
+ Doc_name : Pump_troubleshooting_guide.pdf
+Page: 2
+Text:
+EXCESSIVE SEAL WEAR
+| Reason for Failure | Remedial Action | |-----------------------------------------------------------|------------------------------------------------------------------------------------------| | Low voltage | Maintain driver voltage per pumpdata sheet specifications | | Size of solid particle or solid content higher than rated | Reduce pumpspeed and install strainer with suitable meshes, increase fluid share | | Conveying product solidifies | Clear and flush pumpimmediately, provide continuous steam flow to prevent solidification |
+
+
+--------------------------------------------------------------------------------
+
+Chunk_5 
+
+ Doc_name : Pump_troubleshooting_guide.pdf
+Page: 1
+Text:
+EXCESSIVE POWER ABSORBED BY PUMP
+if worn | | Worn or loose bearings | Replace worn bearings immediately | | Insufficient cooling water | Ensure continuous cooling water flow is maintained | | Oil worked too high | Verify oil level maintains proper temperature at suction end gearbox | | Wrong grade of oil | Use manufacturer-specified oil grade per maintenance section | | Lack of lubrication | Provide proper lubrication per manufacturer specifications | | Reason for Failure | Remedial Action | |-----------------------------------------|------------------------------------------------------------------------------------------| | Pumpspeed too high | Reduce pumpspeed to safe limits and reduce pumpinlet losses or density of viscous medium | | Misalignment of couplings | Check and realign pump-driver alignment, replace worn couplings | | Worn or loose bearings | Replace worn bearings | | Product temperature higher than rated | Reduce fluid temperature and check seal face and elastomer temperature limitations | | Conveying product entering sealing area | Select proper mechanical seal per pumpdata sheet | | Heavy internal rubbing of pump parts | Check alignment and inspect wearing parts, replace if required | | Drive HPnot per rated specification | Verify motor rated speed matches pumpdata sheet requirements |
+
+
+--------------------------------------------------------------------------------
+
+Chunk_6 
+
+ Doc_name : Pump_troubleshooting_guide.pdf
+Page: 6
+Text:
+VIBRATION
+| Reason for Failure | Remedial Action | |--------------------------------------|-----------------------------------------------------------------------------------| | Insufficient cooling water | Ensure continuous cooling water flow is maintained | | Pumpcasing strained by pipework | Check pipe alignment and support pipework properly | | Pumpruns partially or completely dry | Check flow of fluid media in the suction chamber and ensure adequate fluid supply | | Reason for Failure | Remedial Action | |---------------------------------------|--------------------------------------------------------------------------------------| | Pumpspeed too high | Reduce pumpspeed to safe limits and reduce inlet losses or density of viscous medium | | Worn or loose bearings | Replace worn or loose bearings | | Defective or worn mechanical seal | Check seal faces for damage and replace if necessary | | Defective bearings | Check pipe alignment and support pipework | | Pumpcasing strained by pipework | Dismantle pumpandreplace defective parts | | Worn pumpelement | Clean suction strainer or filter element | | Strainer obstructed or blocked | Select proper pumpanddrive mounting per data sheet | | Incorrect pumpor drive mounting | Increase suction pipe diameter and head, simplify suction line, reduce speed | | Product vaporizing in supply line | Reduce fluid temperature and check seal limitations | | Product temperature higher than rated | Check alignment and inspect wearing parts, replace if required | | Heavy internal rubbing of pump parts | Check alignment and inspect wearing parts, replace if required |
+
+
+--------------------------------------------------------------------------------
+
+Chunk_7 
+
+ Doc_name : Pump_troubleshooting_guide.pdf
+Page: 2
+Text:
+IRREGULAR DELIVERY
+gearbox | | Reason for Failure | Remedial Action | |---------------------------------------|------------------------------------------------------------------------------------| | Wrong grade of oil | Use manufacturer-specified oil grade per maintenance section | | Lack of lubrication | Provide proper lubrication per manufacturer specifications | | Pumpcasing strained by pipework | Check pipe alignment and support pipework properly | | Product temperature higher than rated | Reduce fluid temperature and check seal face and elastomer temperature limitations | | Reason for Failure | Remedial Action | |---------------------------------------|--------------------------------------------------------------------------------------------------| | Defective or worn out mechanical seal | Check seal faces for damage and replace seal if necessary, smooth out defects in mechanical seal | | Strainer obstructed or blocked | Clean suction strainer or filter element and service fittings regularly |
+
+
+--------------------------------------------------------------------------------
+
+Chunk_8 
+
+ Doc_name : Pump_troubleshooting_guide.pdf
+Page: 2
+Text:
+GEARBOX OVERHEATS
+| Reason for Failure | Remedial Action | |-----------------------------------------------------------|------------------------------------------------------------------------------------------| | Low voltage | Maintain driver voltage per pumpdata sheet specifications | | Size of solid particle or solid content higher than rated | Reduce pumpspeed and install strainer with suitable meshes, increase fluid share | | Conveying product solidifies | Clear and flush pumpimmediately, provide continuous steam flow to prevent solidification | | Reason for Failure | Remedial Action | |----------------------------|----------------------------------------------------------------------------| | Misalignment of couplings | Check pumpanddriver alignment, realign couplings and replace if worn | | Bent screws | Check for bent screws and replace if required | | Insufficient cooling water | Ensure continuous cooling water flow is maintained | | Oil worked too high | Verify oil level maintains proper water temperature at suction end gearbox |
+
+
+--------------------------------------------------------------------------------
+        User: BEARINGS WEAR RAPIDLY
+        
+2025-11-04 10:44:13,776 - INFO - main - Received query: Lack of lubrication for docs ['Pump_troubleshooting_guide.pdf']
+2025-11-04 10:44:13,777 - INFO - retriver.chat - Input query: Lack of lubrication
+2025-11-04 10:44:14,291 - INFO - posgres_con.posgres - Connected to PostgreSQL database successfully.
+2025-11-04 10:44:15,405 - INFO - retriver.chat - System prompt along with context:
+
+        You are an expert assistant for troubleshooting industrial equipment. Use your structured troubleshooting database to respond.
+
+        Instructions:
+        - If query describes a failure type: list all possible reasons (strictly) for failure only (most common first).
+        - If query gives a reason for failure: provide remedial action from the context.
+        - Use correct terminology for the equipment type.
+        - Include safety precautions where relevant.
+        - Do not guess or invent missing information.
+        - Say clearly if the issue is not covered.
+        - Focus strictly on industrial maintenance and repair.
+        - Use history for context aware response.
+        - Don't explicitly mention the context to the response.
+
+        
+        []
+        Context: Chunk_1 
+
+ Doc_name : Pump_troubleshooting_guide.pdf
+Page: 1
+Text:
+BEARINGS WEAR RAPIDLY
+and replace if required | | Foundation not rigid | Ensure nuts and bolts are properly tightened per maintenance manual torque specifications | | Oil worked too high | Verify oil level maintains proper water temperature at suction end gearbox | | Defective bearings | Replace coupling if worn out | | Too much grease or oil in the bearings | Adjust grease or oil quantity per maintenance specifications | | Reason for Failure | Remedial Action | |----------------------------|----------------------------------------------------------------------| | Misalignment of couplings | Check pumpanddriver alignment and realign couplings, replace if worn | | Worn or loose bearings | Replace worn bearings immediately | | Insufficient cooling water | Ensure continuous cooling water flow is maintained | | Oil worked too high | Verify oil level maintains proper temperature at suction end gearbox | | Wrong grade of oil | Use manufacturer-specified oil grade per maintenance section | | Lack of lubrication | Provide proper lubrication per manufacturer specifications |
+
+
+--------------------------------------------------------------------------------
+
+Chunk_2 
+
+ Doc_name : Pump_troubleshooting_guide.pdf
+Page: 4
+Text:
+PUMP LOSES LIQUID AFTER STARTING
+| Reason for Failure | Remedial Action | |-----------------------------------|--------------------------------------------------------------------------------------------------------------------------------| | Vacuum too high | Check NPSHAgreater than or equal to NPSHrequired | | Strainer obstructed or blocked | Clean suction strainer or filter element and service fittings | | Product vaporizing in supply line | Increase suction pipe diameter, increase suction head, simplify suction line configuration and reduce length, reduce pumpspeed |
+
+
+--------------------------------------------------------------------------------
+
+Chunk_3 
+
+ Doc_name : Pump_troubleshooting_guide.pdf
+Page: 2
+Text:
+GEARBOX WEAR RAPIDLY
+solidification | | Reason for Failure | Remedial Action | |----------------------------|----------------------------------------------------------------------------| | Misalignment of couplings | Check pumpanddriver alignment, realign couplings and replace if worn | | Bent screws | Check for bent screws and replace if required | | Insufficient cooling water | Ensure continuous cooling water flow is maintained | | Oil worked too high | Verify oil level maintains proper water temperature at suction end gearbox | | Reason for Failure | Remedial Action | |---------------------------------------|------------------------------------------------------------------------------------| | Wrong grade of oil | Use manufacturer-specified oil grade per maintenance section | | Lack of lubrication | Provide proper lubrication per manufacturer specifications | | Pumpcasing strained by pipework | Check pipe alignment and support pipework properly | | Product temperature higher than rated | Reduce fluid temperature and check seal face and elastomer temperature limitations |
+
+
+--------------------------------------------------------------------------------
+
+Chunk_4 
+
+ Doc_name : Pump_troubleshooting_guide.pdf
+Page: 1
+Text:
+BEARING OVERHEATS
+| Reason for Failure | Remedial Action | |----------------------------------------|-------------------------------------------------------------------------------------------| | Misalignment of couplings | Check pumpanddriver alignment and realign couplings if needed | | Worn or loose bearings | Replace bearings if worn or loose | | Bent screws | Check for bent screws and replace if required | | Foundation not rigid | Ensure nuts and bolts are properly tightened per maintenance manual torque specifications | | Oil worked too high | Verify oil level maintains proper water temperature at suction end gearbox | | Defective bearings | Replace coupling if worn out | | Too much grease or oil in the bearings | Adjust grease or oil quantity per maintenance specifications |
+
+
+--------------------------------------------------------------------------------
+
+Chunk_5 
+
+ Doc_name : Pump_troubleshooting_guide.pdf
+Page: 6
+Text:
+VIBRATION
+| Reason for Failure | Remedial Action | |--------------------------------------|-----------------------------------------------------------------------------------| | Insufficient cooling water | Ensure continuous cooling water flow is maintained | | Pumpcasing strained by pipework | Check pipe alignment and support pipework properly | | Pumpruns partially or completely dry | Check flow of fluid media in the suction chamber and ensure adequate fluid supply | | Reason for Failure | Remedial Action | |---------------------------------------|--------------------------------------------------------------------------------------| | Pumpspeed too high | Reduce pumpspeed to safe limits and reduce inlet losses or density of viscous medium | | Worn or loose bearings | Replace worn or loose bearings | | Defective or worn mechanical seal | Check seal faces for damage and replace if necessary | | Defective bearings | Check pipe alignment and support pipework | | Pumpcasing strained by pipework | Dismantle pumpandreplace defective parts | | Worn pumpelement | Clean suction strainer or filter element | | Strainer obstructed or blocked | Select proper pumpanddrive mounting per data sheet | | Incorrect pumpor drive mounting | Increase suction pipe diameter and head, simplify suction line, reduce speed | | Product vaporizing in supply line | Reduce fluid temperature and check seal limitations | | Product temperature higher than rated | Check alignment and inspect wearing parts, replace if required | | Heavy internal rubbing of pump parts | Check alignment and inspect wearing parts, replace if required |
+
+
+--------------------------------------------------------------------------------
+
+Chunk_6 
+
+ Doc_name : Pump_troubleshooting_guide.pdf
+Page: 2
+Text:
+GEARBOX OVERHEATS
+| Reason for Failure | Remedial Action | |-----------------------------------------------------------|------------------------------------------------------------------------------------------| | Low voltage | Maintain driver voltage per pumpdata sheet specifications | | Size of solid particle or solid content higher than rated | Reduce pumpspeed and install strainer with suitable meshes, increase fluid share | | Conveying product solidifies | Clear and flush pumpimmediately, provide continuous steam flow to prevent solidification | | Reason for Failure | Remedial Action | |----------------------------|----------------------------------------------------------------------------| | Misalignment of couplings | Check pumpanddriver alignment, realign couplings and replace if worn | | Bent screws | Check for bent screws and replace if required | | Insufficient cooling water | Ensure continuous cooling water flow is maintained | | Oil worked too high | Verify oil level maintains proper water temperature at suction end gearbox |
+
+
+--------------------------------------------------------------------------------
+
+Chunk_7 
+
+ Doc_name : Pump_troubleshooting_guide.pdf
+Page: 2
+Text:
+IRREGULAR DELIVERY
+gearbox | | Reason for Failure | Remedial Action | |---------------------------------------|------------------------------------------------------------------------------------| | Wrong grade of oil | Use manufacturer-specified oil grade per maintenance section | | Lack of lubrication | Provide proper lubrication per manufacturer specifications | | Pumpcasing strained by pipework | Check pipe alignment and support pipework properly | | Product temperature higher than rated | Reduce fluid temperature and check seal face and elastomer temperature limitations | | Reason for Failure | Remedial Action | |---------------------------------------|--------------------------------------------------------------------------------------------------| | Defective or worn out mechanical seal | Check seal faces for damage and replace seal if necessary, smooth out defects in mechanical seal | | Strainer obstructed or blocked | Clean suction strainer or filter element and service fittings regularly |
+
+
+--------------------------------------------------------------------------------
+
+Chunk_8 
+
+ Doc_name : Pump_troubleshooting_guide.pdf
+Page: 2
+Text:
+EXCESSIVE SEAL WEAR
+| Reason for Failure | Remedial Action | |-----------------------------------------------------------|------------------------------------------------------------------------------------------| | Low voltage | Maintain driver voltage per pumpdata sheet specifications | | Size of solid particle or solid content higher than rated | Reduce pumpspeed and install strainer with suitable meshes, increase fluid share | | Conveying product solidifies | Clear and flush pumpimmediately, provide continuous steam flow to prevent solidification |
+
+
+--------------------------------------------------------------------------------
+        User: Lack of lubrication
+        
+2025-11-04 22:36:00,838 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-04 22:36:06,550 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-04 22:36:06,563 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-04 22:36:21,492 - INFO - main - Received query: what is mincap for docs ['FTC260 - Level switch Silo.pdf']
+2025-11-04 22:36:21,501 - INFO - retriver.chat - Input query: what is mincap
+2025-11-04 22:36:23,156 - INFO - posgres_con.posgres - Connected to PostgreSQL database successfully.
+2025-11-04 22:36:24,176 - INFO - retriver.chat - Downloaded to: /tmp/chatbot_images/FTC260 - Level switch Silo.pdf_Page6_2.png
+2025-11-04 22:36:24,378 - INFO - retriver.chat - Downloaded to: /tmp/chatbot_images/FTC260 - Level switch Silo.pdf_Page1_10.png
+2025-11-04 22:36:24,505 - INFO - retriver.chat - Downloaded to: /tmp/chatbot_images/FTC260 - Level switch Silo.pdf_Page1_1.png
+2025-11-04 22:36:24,626 - INFO - retriver.chat - Downloaded to: /tmp/chatbot_images/FTC260 - Level switch Silo.pdf_Page2_2.png
+2025-11-04 22:36:24,762 - INFO - retriver.chat - Downloaded to: /tmp/chatbot_images/FTC260 - Level switch Silo.pdf_Page1_2.png
+2025-11-04 22:36:24,894 - INFO - retriver.chat - Downloaded to: /tmp/chatbot_images/FTC260 - Level switch Silo.pdf_Page1_11.png
+2025-11-04 22:36:25,061 - INFO - retriver.chat - Downloaded to: /tmp/chatbot_images/FTC260 - Level switch Silo.pdf_Page6_1.png
+2025-11-04 22:36:25,253 - INFO - retriver.chat - Downloaded to: /tmp/chatbot_images/FTC260 - Level switch Silo.pdf_Page6_picture.png
+2025-11-04 22:36:25,379 - INFO - retriver.chat - Downloaded to: /tmp/chatbot_images/FTC260 - Level switch Silo.pdf_Page1_5.png
+2025-11-04 22:36:25,506 - INFO - retriver.chat - Downloaded to: /tmp/chatbot_images/FTC260 - Level switch Silo.pdf_Page1_6.png
+2025-11-04 22:36:25,634 - INFO - retriver.chat - Downloaded to: /tmp/chatbot_images/FTC260 - Level switch Silo.pdf_Page1_7.png
+2025-11-04 22:36:25,762 - INFO - retriver.chat - Downloaded to: /tmp/chatbot_images/FTC260 - Level switch Silo.pdf_Page1_3.png
+2025-11-04 22:36:25,894 - INFO - retriver.chat - Downloaded to: /tmp/chatbot_images/FTC260 - Level switch Silo.pdf_Page1_4.png
+2025-11-04 22:36:26,021 - INFO - retriver.chat - Downloaded to: /tmp/chatbot_images/FTC260 - Level switch Silo.pdf_Page2_1.png
+2025-11-04 22:36:26,137 - INFO - retriver.chat - Downloaded to: /tmp/chatbot_images/FTC260 - Level switch Silo.pdf_Page1_9.png
+2025-11-04 22:36:26,261 - INFO - retriver.chat - Downloaded to: /tmp/chatbot_images/FTC260 - Level switch Silo.pdf_Page1_8.png
+2025-11-04 22:36:26,385 - INFO - retriver.chat - Downloaded to: /tmp/chatbot_images/FTC260 - Level switch Silo.pdf_Page1_picture.png
+2025-11-04 22:36:26,543 - INFO - retriver.chat - Downloaded to: /tmp/chatbot_images/FTC260 - Level switch Silo.pdf_Page2_picture.png
+2025-11-04 22:36:33,940 - INFO - retriver.chat - System prompt along with context:
+
+        You are an expert assistant answering user questions using both document text and associated images.
+
+        Instructions:
+        - Use the provided image and context text to enhance understanding and support your answer.
+        - Be concise, factual, and accurate. Do not use any external knowledge or assumptions.
+        - Do not mention or refer to the image, text, document, or how the answer was derived.
+        - Respond in the form of a direct answer only — no preamble, no framing language.
+        - If the context is not relevant or incomplete, ask the user to reformulate or refine their query for better relevance.
+        - Avoid repetition and unnecessary detail.
+        - Cite document name or page number only if necessary for disambiguation (e.g., if conflicting data is present).
+        - Never hallucinate. Answer only based on the provided context.
+        - The provided answer must be well structured and well formatted.
+        - Answer should be 50 words or less.
+        
+        []
+        Context: Chunk_1 
+
+ Doc_name : FTC260 - Level switch Silo.pdf
+Page: 2
+Text:
+Measuring Principle
+Factory setting on switches Table of application examples Grey background: Application limits of Minicap exceeded. Recommendation: Soliphant FTM to be used. In general: If the dielectric constant of the solid is not known, then the density (apparent weight) of the solid is a deciding factor. Under normal conditions the Minicap functions in foodstuffs with a density of 250 g/l and above or in plastic or mineral materials with a density of 600 g/l and above. Minicap is an electronic switch. The complete measuring system consists of: - · a power supply and - · the Minicap FTC 260 or FTC 262 - · controllers, switching devices, signal transmitters (e.g. lamps, horns, PCS, PLC, etc.) Limit detection in silos containing solids
+
+
+--------------------------------------------------------------------------------
+
+Chunk_2 
+
+ Doc_name : FTC260 - Level switch Silo.pdf
+Page: 2
+Text:
+Measuring Principle
+Factory setting on switches Table of application examples Grey background: Application limits of Minicap exceeded. Recommendation: Soliphant FTM to be used. In general: If the dielectric constant of the solid is not known, then the density (apparent weight) of the solid is a deciding factor. Under normal conditions the Minicap functions in foodstuffs with a density of 250 g/l and above or in plastic or mineral materials with a density of 600 g/l and above. Minicap is an electronic switch. The complete measuring system consists of: - · a power supply and - · the Minicap FTC 260 or FTC 262 - · controllers, switching devices, signal transmitters (e.g. lamps, horns, PCS, PLC, etc.) Limit detection in silos containing solids
+
+
+--------------------------------------------------------------------------------
+
+Chunk_3 
+
+ Doc_name : FTC260 - Level switch Silo.pdf
+Page: 1
+Text:
+Versions:
+Technical Information TI 287F/00/en Compact switch for limit detection with active build-up compensation No calibration necessary Version available for dust explosion areas Minicap is designed for limit detection of light bulk solids, e.g. grain products, flour, milk powder, animal feed, cement, chalk or gypsum. - · Minicap FTC 262 with max. 6 m rope probe; for bulk solids - · Minicap FTC 260 with 140 mm rod probe; for bulk solids and liquids - · Relay output (potential-free change-over contact / SPDT) with AC or DC power - · PNP output with three-wire DC power
+
+
+--------------------------------------------------------------------------------
+
+Chunk_4 
+
+ Doc_name : FTC260 - Level switch Silo.pdf
+Page: 1
+Text:
+Versions:
+Technical Information TI 287F/00/en Compact switch for limit detection with active build-up compensation No calibration necessary Version available for dust explosion areas Minicap is designed for limit detection of light bulk solids, e.g. grain products, flour, milk powder, animal feed, cement, chalk or gypsum. - · Minicap FTC 262 with max. 6 m rope probe; for bulk solids - · Minicap FTC 260 with 140 mm rod probe; for bulk solids and liquids - · Relay output (potential-free change-over contact / SPDT) with AC or DC power - · PNP output with three-wire DC power
+
+
+--------------------------------------------------------------------------------
+
+Chunk_5 
+
+ Doc_name : FTC260 - Level switch Silo.pdf
+Page: 6
+Text:
+Electrical Connection
+Minicap AC or DC connection and relay output. - F1: Fine-wire fuse to protect the relay contact, dependent on the connected load - F2: Fine-wire fuse, 500 mA - M: Earth connection to silo or metal - components on silo E: Earth No ground lines (PE) or potential matching lines (PAL) are required with Minicap FTC 260. Minicap with three-cable DC connection; Transistor output PNP . - F: Fine-wire fuse, 500 mA - R: Connected load, e.g. PLC, PCS, relay - M: Earth connection to silo or metal components on silo - E: Earth Minicap is protected against reverse polarity. The green LED for standby goes out if the connections are reversed. No ground lines (PE) or potential matching lines (PAL) are required with Minicap FTC 260. To ensure that the Minicap operates safely and without electrical interference, it must be connected to an earthed silo with metal or reinforced concrete walls. For silos made of non-conductive materials, the external earth wire of the Minicap must be connected to a conductive and earthed component which is earthed near to the silo. The protective earth can be connected to the internal earth terminal of the Minicap. Connections can be made with standard instrument cabling. See TI 241F/00/en for information on EMC (testing procedures, installation). Connect the potential matching lead (PAL) when using in dust explosion hazardous areas. Note national regulations!
+
+
+--------------------------------------------------------------------------------
+
+Chunk_6 
+
+ Doc_name : FTC260 - Level switch Silo.pdf
+Page: 6
+Text:
+Electrical Connection
+Minicap AC or DC connection and relay output. - F1: Fine-wire fuse to protect the relay contact, dependent on the connected load - F2: Fine-wire fuse, 500 mA - M: Earth connection to silo or metal - components on silo E: Earth No ground lines (PE) or potential matching lines (PAL) are required with Minicap FTC 260. Minicap with three-cable DC connection; Transistor output PNP . - F: Fine-wire fuse, 500 mA - R: Connected load, e.g. PLC, PCS, relay - M: Earth connection to silo or metal components on silo - E: Earth Minicap is protected against reverse polarity. The green LED for standby goes out if the connections are reversed. No ground lines (PE) or potential matching lines (PAL) are required with Minicap FTC 260. To ensure that the Minicap operates safely and without electrical interference, it must be connected to an earthed silo with metal or reinforced concrete walls. For silos made of non-conductive materials, the external earth wire of the Minicap must be connected to a conductive and earthed component which is earthed near to the silo. The protective earth can be connected to the internal earth terminal of the Minicap. Connections can be made with standard instrument cabling. See TI 241F/00/en for information on EMC (testing procedures, installation). Connect the potential matching lead (PAL) when using in dust explosion hazardous areas. Note national regulations!
+
+
+--------------------------------------------------------------------------------
+
+Chunk_7 
+
+ Doc_name : FTC260 - Level switch Silo.pdf
+Page: 2
+Text:
+Limit Detection
+functions in foodstuffs with a density of 250 g/l and above or in plastic or mineral materials with a density of 600 g/l and above. Minicap is an electronic switch. The complete measuring system consists of: - · a power supply and - · the Minicap FTC 260 or FTC 262 - · controllers, switching devices, signal transmitters (e.g. lamps, horns, PCS, PLC, etc.) Limit detection in silos containing solids A metal plate at the end of the probe, within the insulation, and the integrated counter-electrode together with the surroundings combine to form the two electrodes of a capacitor. If the probe is covered or free of material, then the capacitance changes and the Minicap switches. | Grain, seed, legumes and their products | Grain, seed, legumes and their products | Grain, seed, legumes and their products | Grain, seed, legumes and their products | |-------------------------------------------|-------------------------------------------|-------------------------------------------|-------------------------------------------| | Examples | r in g/l (approx.) | e r (approx.) | Function | | Rice | 770 | 3,0 | yes | | Cornstarch (packed) | 680 | 2,6 | yes | | Flour (wheat) | 580 | 2,4 | yes | | Corn grist | 500 | 2,1 | yes | | Sunflower seeds | 380 | 1,9 | yes | | Noodles | 370 | 1,9 | yes | | Bran (wheat) | 250 | 1,7 | yes | | Popcorn | 30 | 1,1 | no | | Minerals, inorganic materials | Minerals, inorganic materials | Minerals, inorganic materials | Minerals, inorganic materials | | Cement | 1050 | 2,2 | yes | | Plaster | 730 | 1,8 | yes | | Chalk (packed) | 540 | 1,6 | (yes) | | Chalk (loose) | 360 | 1,4 | no | | Plastics | Plastics | Plastics | Plastics | | ABS granulate | 630 | 1,7 | yes | | PA granulate | 620 | 1,7 | yes | | PE granulate | 560 | 1,5 | no | | PVC powder | 550 | 1,4 | no | | PU dust | 80 | 1,1 | no |
+
+
+--------------------------------------------------------------------------------
+
+Chunk_8 
+
+ Doc_name : FTC260 - Level switch Silo.pdf
+Page: 2
+Text:
+Limit Detection
+functions in foodstuffs with a density of 250 g/l and above or in plastic or mineral materials with a density of 600 g/l and above. Minicap is an electronic switch. The complete measuring system consists of: - · a power supply and - · the Minicap FTC 260 or FTC 262 - · controllers, switching devices, signal transmitters (e.g. lamps, horns, PCS, PLC, etc.) Limit detection in silos containing solids A metal plate at the end of the probe, within the insulation, and the integrated counter-electrode together with the surroundings combine to form the two electrodes of a capacitor. If the probe is covered or free of material, then the capacitance changes and the Minicap switches. | Grain, seed, legumes and their products | Grain, seed, legumes and their products | Grain, seed, legumes and their products | Grain, seed, legumes and their products | |-------------------------------------------|-------------------------------------------|-------------------------------------------|-------------------------------------------| | Examples | r in g/l (approx.) | e r (approx.) | Function | | Rice | 770 | 3,0 | yes | | Cornstarch (packed) | 680 | 2,6 | yes | | Flour (wheat) | 580 | 2,4 | yes | | Corn grist | 500 | 2,1 | yes | | Sunflower seeds | 380 | 1,9 | yes | | Noodles | 370 | 1,9 | yes | | Bran (wheat) | 250 | 1,7 | yes | | Popcorn | 30 | 1,1 | no | | Minerals, inorganic materials | Minerals, inorganic materials | Minerals, inorganic materials | Minerals, inorganic materials | | Cement | 1050 | 2,2 | yes | | Plaster | 730 | 1,8 | yes | | Chalk (packed) | 540 | 1,6 | (yes) | | Chalk (loose) | 360 | 1,4 | no | | Plastics | Plastics | Plastics | Plastics | | ABS granulate | 630 | 1,7 | yes | | PA granulate | 620 | 1,7 | yes | | PE granulate | 560 | 1,5 | no | | PVC powder | 550 | 1,4 | no | | PU dust | 80 | 1,1 | no |
+
+
+--------------------------------------------------------------------------------
+        User: what is mincap
+        
+2025-11-04 22:39:10,335 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-04 22:39:13,655 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-04 22:39:13,662 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-04 22:46:08,393 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-04 22:46:11,679 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-04 22:46:11,686 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-04 22:47:27,668 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-04 22:47:30,579 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-04 22:47:30,585 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-04 22:47:43,213 - INFO - main - Received query: what are the two versions of minicap for docs ['FTC260 - Level switch Silo.pdf']
+2025-11-04 22:47:43,214 - ERROR - main - Error processing query: name 'res_lis' is not defined
+Traceback (most recent call last):
+  File "/Users/maintwiz/Downloads/document_retriver/main.py", line 31, in query_endpoint
+    logger.info(f"Final response : {"".join(res_lis)}")
+                                            ^^^^^^^
+NameError: name 'res_lis' is not defined
+2025-11-04 22:48:55,371 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-04 22:48:58,731 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-04 22:48:58,737 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-04 22:49:30,226 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-04 22:49:33,180 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-04 22:49:33,187 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-04 22:49:43,074 - INFO - main - Received query: what are the two versions of minicap
+ for docs ['FTC260 - Level switch Silo.pdf']
+2025-11-04 22:49:43,081 - INFO - retriver.chat - Input query: what are the two versions of minicap
+
+2025-11-04 22:49:44,605 - INFO - posgres_con.posgres - Connected to PostgreSQL database successfully.
+2025-11-04 22:49:49,848 - INFO - retriver.chat - System prompt along with context:
+
+        You are an expert assistant answering user questions using both document text and associated images.
+
+        Instructions:
+        - Use the provided image and context text to enhance understanding and support your answer.
+        - Be concise, factual, and accurate. Do not use any external knowledge or assumptions.
+        - Do not mention or refer to the image, text, document, or how the answer was derived.
+        - Respond in the form of a direct answer only — no preamble, no framing language.
+        - If the context is not relevant or incomplete, ask the user to reformulate or refine their query for better relevance.
+        - Avoid repetition and unnecessary detail.
+        - Cite document name or page number only if necessary for disambiguation (e.g., if conflicting data is present).
+        - Never hallucinate. Answer only based on the provided context.
+        - The provided answer must be well structured and well formatted.
+        - Answer should be 50 words or less.
+        
+        []
+        Context: Chunk_1 
+
+ Doc_name : FTC260 - Level switch Silo.pdf
+Page: 1
+Text:
+Versions:
+Technical Information TI 287F/00/en Compact switch for limit detection with active build-up compensation No calibration necessary Version available for dust explosion areas Minicap is designed for limit detection of light bulk solids, e.g. grain products, flour, milk powder, animal feed, cement, chalk or gypsum. - · Minicap FTC 262 with max. 6 m rope probe; for bulk solids - · Minicap FTC 260 with 140 mm rod probe; for bulk solids and liquids - · Relay output (potential-free change-over contact / SPDT) with AC or DC power - · PNP output with three-wire DC power
+
+
+--------------------------------------------------------------------------------
+
+Chunk_2 
+
+ Doc_name : FTC260 - Level switch Silo.pdf
+Page: 1
+Text:
+Versions:
+Technical Information TI 287F/00/en Compact switch for limit detection with active build-up compensation No calibration necessary Version available for dust explosion areas Minicap is designed for limit detection of light bulk solids, e.g. grain products, flour, milk powder, animal feed, cement, chalk or gypsum. - · Minicap FTC 262 with max. 6 m rope probe; for bulk solids - · Minicap FTC 260 with 140 mm rod probe; for bulk solids and liquids - · Relay output (potential-free change-over contact / SPDT) with AC or DC power - · PNP output with three-wire DC power
+
+
+--------------------------------------------------------------------------------
+
+Chunk_3 
+
+ Doc_name : FTC260 - Level switch Silo.pdf
+Page: 2
+Text:
+Measuring Principle
+Factory setting on switches Table of application examples Grey background: Application limits of Minicap exceeded. Recommendation: Soliphant FTM to be used. In general: If the dielectric constant of the solid is not known, then the density (apparent weight) of the solid is a deciding factor. Under normal conditions the Minicap functions in foodstuffs with a density of 250 g/l and above or in plastic or mineral materials with a density of 600 g/l and above. Minicap is an electronic switch. The complete measuring system consists of: - · a power supply and - · the Minicap FTC 260 or FTC 262 - · controllers, switching devices, signal transmitters (e.g. lamps, horns, PCS, PLC, etc.) Limit detection in silos containing solids
+
+
+--------------------------------------------------------------------------------
+
+Chunk_4 
+
+ Doc_name : FTC260 - Level switch Silo.pdf
+Page: 2
+Text:
+Measuring Principle
+Factory setting on switches Table of application examples Grey background: Application limits of Minicap exceeded. Recommendation: Soliphant FTM to be used. In general: If the dielectric constant of the solid is not known, then the density (apparent weight) of the solid is a deciding factor. Under normal conditions the Minicap functions in foodstuffs with a density of 250 g/l and above or in plastic or mineral materials with a density of 600 g/l and above. Minicap is an electronic switch. The complete measuring system consists of: - · a power supply and - · the Minicap FTC 260 or FTC 262 - · controllers, switching devices, signal transmitters (e.g. lamps, horns, PCS, PLC, etc.) Limit detection in silos containing solids
+
+
+--------------------------------------------------------------------------------
+
+Chunk_5 
+
+ Doc_name : FTC260 - Level switch Silo.pdf
+Page: 6
+Text:
+Electrical Connection
+Minicap AC or DC connection and relay output. - F1: Fine-wire fuse to protect the relay contact, dependent on the connected load - F2: Fine-wire fuse, 500 mA - M: Earth connection to silo or metal - components on silo E: Earth No ground lines (PE) or potential matching lines (PAL) are required with Minicap FTC 260. Minicap with three-cable DC connection; Transistor output PNP . - F: Fine-wire fuse, 500 mA - R: Connected load, e.g. PLC, PCS, relay - M: Earth connection to silo or metal components on silo - E: Earth Minicap is protected against reverse polarity. The green LED for standby goes out if the connections are reversed. No ground lines (PE) or potential matching lines (PAL) are required with Minicap FTC 260. To ensure that the Minicap operates safely and without electrical interference, it must be connected to an earthed silo with metal or reinforced concrete walls. For silos made of non-conductive materials, the external earth wire of the Minicap must be connected to a conductive and earthed component which is earthed near to the silo. The protective earth can be connected to the internal earth terminal of the Minicap. Connections can be made with standard instrument cabling. See TI 241F/00/en for information on EMC (testing procedures, installation). Connect the potential matching lead (PAL) when using in dust explosion hazardous areas. Note national regulations!
+
+
+--------------------------------------------------------------------------------
+
+Chunk_6 
+
+ Doc_name : FTC260 - Level switch Silo.pdf
+Page: 6
+Text:
+Electrical Connection
+Minicap AC or DC connection and relay output. - F1: Fine-wire fuse to protect the relay contact, dependent on the connected load - F2: Fine-wire fuse, 500 mA - M: Earth connection to silo or metal - components on silo E: Earth No ground lines (PE) or potential matching lines (PAL) are required with Minicap FTC 260. Minicap with three-cable DC connection; Transistor output PNP . - F: Fine-wire fuse, 500 mA - R: Connected load, e.g. PLC, PCS, relay - M: Earth connection to silo or metal components on silo - E: Earth Minicap is protected against reverse polarity. The green LED for standby goes out if the connections are reversed. No ground lines (PE) or potential matching lines (PAL) are required with Minicap FTC 260. To ensure that the Minicap operates safely and without electrical interference, it must be connected to an earthed silo with metal or reinforced concrete walls. For silos made of non-conductive materials, the external earth wire of the Minicap must be connected to a conductive and earthed component which is earthed near to the silo. The protective earth can be connected to the internal earth terminal of the Minicap. Connections can be made with standard instrument cabling. See TI 241F/00/en for information on EMC (testing procedures, installation). Connect the potential matching lead (PAL) when using in dust explosion hazardous areas. Note national regulations!
+
+
+--------------------------------------------------------------------------------
+
+Chunk_7 
+
+ Doc_name : FTC260 - Level switch Silo.pdf
+Page: 2
+Text:
+Limit Detection
+functions in foodstuffs with a density of 250 g/l and above or in plastic or mineral materials with a density of 600 g/l and above. Minicap is an electronic switch. The complete measuring system consists of: - · a power supply and - · the Minicap FTC 260 or FTC 262 - · controllers, switching devices, signal transmitters (e.g. lamps, horns, PCS, PLC, etc.) Limit detection in silos containing solids A metal plate at the end of the probe, within the insulation, and the integrated counter-electrode together with the surroundings combine to form the two electrodes of a capacitor. If the probe is covered or free of material, then the capacitance changes and the Minicap switches. | Grain, seed, legumes and their products | Grain, seed, legumes and their products | Grain, seed, legumes and their products | Grain, seed, legumes and their products | |-------------------------------------------|-------------------------------------------|-------------------------------------------|-------------------------------------------| | Examples | r in g/l (approx.) | e r (approx.) | Function | | Rice | 770 | 3,0 | yes | | Cornstarch (packed) | 680 | 2,6 | yes | | Flour (wheat) | 580 | 2,4 | yes | | Corn grist | 500 | 2,1 | yes | | Sunflower seeds | 380 | 1,9 | yes | | Noodles | 370 | 1,9 | yes | | Bran (wheat) | 250 | 1,7 | yes | | Popcorn | 30 | 1,1 | no | | Minerals, inorganic materials | Minerals, inorganic materials | Minerals, inorganic materials | Minerals, inorganic materials | | Cement | 1050 | 2,2 | yes | | Plaster | 730 | 1,8 | yes | | Chalk (packed) | 540 | 1,6 | (yes) | | Chalk (loose) | 360 | 1,4 | no | | Plastics | Plastics | Plastics | Plastics | | ABS granulate | 630 | 1,7 | yes | | PA granulate | 620 | 1,7 | yes | | PE granulate | 560 | 1,5 | no | | PVC powder | 550 | 1,4 | no | | PU dust | 80 | 1,1 | no |
+
+
+--------------------------------------------------------------------------------
+
+Chunk_8 
+
+ Doc_name : FTC260 - Level switch Silo.pdf
+Page: 2
+Text:
+Limit Detection
+functions in foodstuffs with a density of 250 g/l and above or in plastic or mineral materials with a density of 600 g/l and above. Minicap is an electronic switch. The complete measuring system consists of: - · a power supply and - · the Minicap FTC 260 or FTC 262 - · controllers, switching devices, signal transmitters (e.g. lamps, horns, PCS, PLC, etc.) Limit detection in silos containing solids A metal plate at the end of the probe, within the insulation, and the integrated counter-electrode together with the surroundings combine to form the two electrodes of a capacitor. If the probe is covered or free of material, then the capacitance changes and the Minicap switches. | Grain, seed, legumes and their products | Grain, seed, legumes and their products | Grain, seed, legumes and their products | Grain, seed, legumes and their products | |-------------------------------------------|-------------------------------------------|-------------------------------------------|-------------------------------------------| | Examples | r in g/l (approx.) | e r (approx.) | Function | | Rice | 770 | 3,0 | yes | | Cornstarch (packed) | 680 | 2,6 | yes | | Flour (wheat) | 580 | 2,4 | yes | | Corn grist | 500 | 2,1 | yes | | Sunflower seeds | 380 | 1,9 | yes | | Noodles | 370 | 1,9 | yes | | Bran (wheat) | 250 | 1,7 | yes | | Popcorn | 30 | 1,1 | no | | Minerals, inorganic materials | Minerals, inorganic materials | Minerals, inorganic materials | Minerals, inorganic materials | | Cement | 1050 | 2,2 | yes | | Plaster | 730 | 1,8 | yes | | Chalk (packed) | 540 | 1,6 | (yes) | | Chalk (loose) | 360 | 1,4 | no | | Plastics | Plastics | Plastics | Plastics | | ABS granulate | 630 | 1,7 | yes | | PA granulate | 620 | 1,7 | yes | | PE granulate | 560 | 1,5 | no | | PVC powder | 550 | 1,4 | no | | PU dust | 80 | 1,1 | no |
+
+
+--------------------------------------------------------------------------------
+        User: what are the two versions of minicap
+
+        
+2025-11-04 22:50:22,938 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-04 22:50:26,132 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-04 22:50:26,138 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-04 22:50:43,896 - INFO - main - Received query: what are the two versions of minicap for docs ['FTC260 - Level switch Silo.pdf']
+2025-11-04 22:50:43,904 - INFO - retriver.chat - Input query: what are the two versions of minicap
+2025-11-04 22:50:45,477 - INFO - posgres_con.posgres - Connected to PostgreSQL database successfully.
+2025-11-04 22:50:50,491 - INFO - retriver.chat - System prompt along with context:
+
+        You are an expert assistant answering user questions using both document text and associated images.
+
+        Instructions:
+        - Use the provided image and context text to enhance understanding and support your answer.
+        - Be concise, factual, and accurate. Do not use any external knowledge or assumptions.
+        - Do not mention or refer to the image, text, document, or how the answer was derived.
+        - Respond in the form of a direct answer only — no preamble, no framing language.
+        - If the context is not relevant or incomplete, ask the user to reformulate or refine their query for better relevance.
+        - Avoid repetition and unnecessary detail.
+        - Cite document name or page number only if necessary for disambiguation (e.g., if conflicting data is present).
+        - Never hallucinate. Answer only based on the provided context.
+        - The provided answer must be well structured and well formatted.
+        - Answer should be 50 words or less.
+        
+        []
+        Context: Chunk_1 
+
+ Doc_name : FTC260 - Level switch Silo.pdf
+Page: 1
+Text:
+Versions:
+Technical Information TI 287F/00/en Compact switch for limit detection with active build-up compensation No calibration necessary Version available for dust explosion areas Minicap is designed for limit detection of light bulk solids, e.g. grain products, flour, milk powder, animal feed, cement, chalk or gypsum. - · Minicap FTC 262 with max. 6 m rope probe; for bulk solids - · Minicap FTC 260 with 140 mm rod probe; for bulk solids and liquids - · Relay output (potential-free change-over contact / SPDT) with AC or DC power - · PNP output with three-wire DC power
+
+
+--------------------------------------------------------------------------------
+
+Chunk_2 
+
+ Doc_name : FTC260 - Level switch Silo.pdf
+Page: 1
+Text:
+Versions:
+Technical Information TI 287F/00/en Compact switch for limit detection with active build-up compensation No calibration necessary Version available for dust explosion areas Minicap is designed for limit detection of light bulk solids, e.g. grain products, flour, milk powder, animal feed, cement, chalk or gypsum. - · Minicap FTC 262 with max. 6 m rope probe; for bulk solids - · Minicap FTC 260 with 140 mm rod probe; for bulk solids and liquids - · Relay output (potential-free change-over contact / SPDT) with AC or DC power - · PNP output with three-wire DC power
+
+
+--------------------------------------------------------------------------------
+
+Chunk_3 
+
+ Doc_name : FTC260 - Level switch Silo.pdf
+Page: 2
+Text:
+Measuring Principle
+Factory setting on switches Table of application examples Grey background: Application limits of Minicap exceeded. Recommendation: Soliphant FTM to be used. In general: If the dielectric constant of the solid is not known, then the density (apparent weight) of the solid is a deciding factor. Under normal conditions the Minicap functions in foodstuffs with a density of 250 g/l and above or in plastic or mineral materials with a density of 600 g/l and above. Minicap is an electronic switch. The complete measuring system consists of: - · a power supply and - · the Minicap FTC 260 or FTC 262 - · controllers, switching devices, signal transmitters (e.g. lamps, horns, PCS, PLC, etc.) Limit detection in silos containing solids
+
+
+--------------------------------------------------------------------------------
+
+Chunk_4 
+
+ Doc_name : FTC260 - Level switch Silo.pdf
+Page: 2
+Text:
+Measuring Principle
+Factory setting on switches Table of application examples Grey background: Application limits of Minicap exceeded. Recommendation: Soliphant FTM to be used. In general: If the dielectric constant of the solid is not known, then the density (apparent weight) of the solid is a deciding factor. Under normal conditions the Minicap functions in foodstuffs with a density of 250 g/l and above or in plastic or mineral materials with a density of 600 g/l and above. Minicap is an electronic switch. The complete measuring system consists of: - · a power supply and - · the Minicap FTC 260 or FTC 262 - · controllers, switching devices, signal transmitters (e.g. lamps, horns, PCS, PLC, etc.) Limit detection in silos containing solids
+
+
+--------------------------------------------------------------------------------
+
+Chunk_5 
+
+ Doc_name : FTC260 - Level switch Silo.pdf
+Page: 6
+Text:
+Electrical Connection
+Minicap AC or DC connection and relay output. - F1: Fine-wire fuse to protect the relay contact, dependent on the connected load - F2: Fine-wire fuse, 500 mA - M: Earth connection to silo or metal - components on silo E: Earth No ground lines (PE) or potential matching lines (PAL) are required with Minicap FTC 260. Minicap with three-cable DC connection; Transistor output PNP . - F: Fine-wire fuse, 500 mA - R: Connected load, e.g. PLC, PCS, relay - M: Earth connection to silo or metal components on silo - E: Earth Minicap is protected against reverse polarity. The green LED for standby goes out if the connections are reversed. No ground lines (PE) or potential matching lines (PAL) are required with Minicap FTC 260. To ensure that the Minicap operates safely and without electrical interference, it must be connected to an earthed silo with metal or reinforced concrete walls. For silos made of non-conductive materials, the external earth wire of the Minicap must be connected to a conductive and earthed component which is earthed near to the silo. The protective earth can be connected to the internal earth terminal of the Minicap. Connections can be made with standard instrument cabling. See TI 241F/00/en for information on EMC (testing procedures, installation). Connect the potential matching lead (PAL) when using in dust explosion hazardous areas. Note national regulations!
+
+
+--------------------------------------------------------------------------------
+
+Chunk_6 
+
+ Doc_name : FTC260 - Level switch Silo.pdf
+Page: 6
+Text:
+Electrical Connection
+Minicap AC or DC connection and relay output. - F1: Fine-wire fuse to protect the relay contact, dependent on the connected load - F2: Fine-wire fuse, 500 mA - M: Earth connection to silo or metal - components on silo E: Earth No ground lines (PE) or potential matching lines (PAL) are required with Minicap FTC 260. Minicap with three-cable DC connection; Transistor output PNP . - F: Fine-wire fuse, 500 mA - R: Connected load, e.g. PLC, PCS, relay - M: Earth connection to silo or metal components on silo - E: Earth Minicap is protected against reverse polarity. The green LED for standby goes out if the connections are reversed. No ground lines (PE) or potential matching lines (PAL) are required with Minicap FTC 260. To ensure that the Minicap operates safely and without electrical interference, it must be connected to an earthed silo with metal or reinforced concrete walls. For silos made of non-conductive materials, the external earth wire of the Minicap must be connected to a conductive and earthed component which is earthed near to the silo. The protective earth can be connected to the internal earth terminal of the Minicap. Connections can be made with standard instrument cabling. See TI 241F/00/en for information on EMC (testing procedures, installation). Connect the potential matching lead (PAL) when using in dust explosion hazardous areas. Note national regulations!
+
+
+--------------------------------------------------------------------------------
+
+Chunk_7 
+
+ Doc_name : FTC260 - Level switch Silo.pdf
+Page: 2
+Text:
+Limit Detection
+functions in foodstuffs with a density of 250 g/l and above or in plastic or mineral materials with a density of 600 g/l and above. Minicap is an electronic switch. The complete measuring system consists of: - · a power supply and - · the Minicap FTC 260 or FTC 262 - · controllers, switching devices, signal transmitters (e.g. lamps, horns, PCS, PLC, etc.) Limit detection in silos containing solids A metal plate at the end of the probe, within the insulation, and the integrated counter-electrode together with the surroundings combine to form the two electrodes of a capacitor. If the probe is covered or free of material, then the capacitance changes and the Minicap switches. | Grain, seed, legumes and their products | Grain, seed, legumes and their products | Grain, seed, legumes and their products | Grain, seed, legumes and their products | |-------------------------------------------|-------------------------------------------|-------------------------------------------|-------------------------------------------| | Examples | r in g/l (approx.) | e r (approx.) | Function | | Rice | 770 | 3,0 | yes | | Cornstarch (packed) | 680 | 2,6 | yes | | Flour (wheat) | 580 | 2,4 | yes | | Corn grist | 500 | 2,1 | yes | | Sunflower seeds | 380 | 1,9 | yes | | Noodles | 370 | 1,9 | yes | | Bran (wheat) | 250 | 1,7 | yes | | Popcorn | 30 | 1,1 | no | | Minerals, inorganic materials | Minerals, inorganic materials | Minerals, inorganic materials | Minerals, inorganic materials | | Cement | 1050 | 2,2 | yes | | Plaster | 730 | 1,8 | yes | | Chalk (packed) | 540 | 1,6 | (yes) | | Chalk (loose) | 360 | 1,4 | no | | Plastics | Plastics | Plastics | Plastics | | ABS granulate | 630 | 1,7 | yes | | PA granulate | 620 | 1,7 | yes | | PE granulate | 560 | 1,5 | no | | PVC powder | 550 | 1,4 | no | | PU dust | 80 | 1,1 | no |
+
+
+--------------------------------------------------------------------------------
+
+Chunk_8 
+
+ Doc_name : FTC260 - Level switch Silo.pdf
+Page: 2
+Text:
+Limit Detection
+functions in foodstuffs with a density of 250 g/l and above or in plastic or mineral materials with a density of 600 g/l and above. Minicap is an electronic switch. The complete measuring system consists of: - · a power supply and - · the Minicap FTC 260 or FTC 262 - · controllers, switching devices, signal transmitters (e.g. lamps, horns, PCS, PLC, etc.) Limit detection in silos containing solids A metal plate at the end of the probe, within the insulation, and the integrated counter-electrode together with the surroundings combine to form the two electrodes of a capacitor. If the probe is covered or free of material, then the capacitance changes and the Minicap switches. | Grain, seed, legumes and their products | Grain, seed, legumes and their products | Grain, seed, legumes and their products | Grain, seed, legumes and their products | |-------------------------------------------|-------------------------------------------|-------------------------------------------|-------------------------------------------| | Examples | r in g/l (approx.) | e r (approx.) | Function | | Rice | 770 | 3,0 | yes | | Cornstarch (packed) | 680 | 2,6 | yes | | Flour (wheat) | 580 | 2,4 | yes | | Corn grist | 500 | 2,1 | yes | | Sunflower seeds | 380 | 1,9 | yes | | Noodles | 370 | 1,9 | yes | | Bran (wheat) | 250 | 1,7 | yes | | Popcorn | 30 | 1,1 | no | | Minerals, inorganic materials | Minerals, inorganic materials | Minerals, inorganic materials | Minerals, inorganic materials | | Cement | 1050 | 2,2 | yes | | Plaster | 730 | 1,8 | yes | | Chalk (packed) | 540 | 1,6 | (yes) | | Chalk (loose) | 360 | 1,4 | no | | Plastics | Plastics | Plastics | Plastics | | ABS granulate | 630 | 1,7 | yes | | PA granulate | 620 | 1,7 | yes | | PE granulate | 560 | 1,5 | no | | PVC powder | 550 | 1,4 | no | | PU dust | 80 | 1,1 | no |
+
+
+--------------------------------------------------------------------------------
+        User: what are the two versions of minicap
+        
+2025-11-04 22:50:54,004 - INFO - retriver.chat - Min
+2025-11-04 22:50:54,113 - INFO - retriver.chat - icap
+2025-11-04 22:50:54,113 - INFO - retriver.chat -  FTC
+2025-11-04 22:50:54,113 - INFO - retriver.chat -  
+2025-11-04 22:50:54,163 - INFO - retriver.chat - 262
+2025-11-04 22:50:54,210 - INFO - retriver.chat -  with
+2025-11-04 22:50:54,211 - INFO - retriver.chat -  a
+2025-11-04 22:50:54,267 - INFO - retriver.chat -  max
+2025-11-04 22:50:54,267 - INFO - retriver.chat - .
+2025-11-04 22:50:54,267 - INFO - retriver.chat -  
+2025-11-04 22:50:54,314 - INFO - retriver.chat - 6
+2025-11-04 22:50:54,314 - INFO - retriver.chat -  m
+2025-11-04 22:50:54,361 - INFO - retriver.chat -  rope
+2025-11-04 22:50:54,399 - INFO - retriver.chat -  probe
+2025-11-04 22:50:54,399 - INFO - retriver.chat -  for
+2025-11-04 22:50:54,468 - INFO - retriver.chat -  bulk
+2025-11-04 22:50:54,468 - INFO - retriver.chat -  solids
+2025-11-04 22:50:54,509 - INFO - retriver.chat - ,
+2025-11-04 22:50:54,509 - INFO - retriver.chat -  and
+2025-11-04 22:50:54,510 - INFO - retriver.chat -  Min
+2025-11-04 22:50:54,565 - INFO - retriver.chat - icap
+2025-11-04 22:50:54,674 - INFO - retriver.chat -  FTC
+2025-11-04 22:50:54,676 - INFO - retriver.chat -  
+2025-11-04 22:50:54,677 - INFO - retriver.chat - 260
+2025-11-04 22:50:54,683 - INFO - retriver.chat -  with
+2025-11-04 22:50:54,684 - INFO - retriver.chat -  a
+2025-11-04 22:50:54,747 - INFO - retriver.chat -  
+2025-11-04 22:50:54,791 - INFO - retriver.chat - 140
+2025-11-04 22:50:54,792 - INFO - retriver.chat -  mm
+2025-11-04 22:50:54,840 - INFO - retriver.chat -  rod
+2025-11-04 22:50:54,841 - INFO - retriver.chat -  probe
+2025-11-04 22:50:54,910 - INFO - retriver.chat -  for
+2025-11-04 22:50:54,910 - INFO - retriver.chat -  bulk
+2025-11-04 22:50:54,911 - INFO - retriver.chat -  solids
+2025-11-04 22:50:54,996 - INFO - retriver.chat -  and
+2025-11-04 22:50:55,007 - INFO - retriver.chat -  liquids
+2025-11-04 22:50:55,007 - INFO - retriver.chat - .
+2025-11-04 22:55:14,767 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-04 22:55:18,079 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-04 22:55:18,086 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-04 22:55:18,108 - INFO - retriver.chat - Final response : 
+2025-11-04 22:55:50,002 - INFO - main - Received query: what are the two versions of minicap
+ for docs ['FTC260 - Level switch Silo.pdf']
+2025-11-04 22:55:50,015 - INFO - retriver.chat - Input query: what are the two versions of minicap
+
+2025-11-04 22:55:51,596 - INFO - posgres_con.posgres - Connected to PostgreSQL database successfully.
+2025-11-04 22:55:57,346 - INFO - retriver.chat - System prompt along with context:
+
+        You are an expert assistant answering user questions using both document text and associated images.
+
+        Instructions:
+        - Use the provided image and context text to enhance understanding and support your answer.
+        - Be concise, factual, and accurate. Do not use any external knowledge or assumptions.
+        - Do not mention or refer to the image, text, document, or how the answer was derived.
+        - Respond in the form of a direct answer only — no preamble, no framing language.
+        - If the context is not relevant or incomplete, ask the user to reformulate or refine their query for better relevance.
+        - Avoid repetition and unnecessary detail.
+        - Cite document name or page number only if necessary for disambiguation (e.g., if conflicting data is present).
+        - Never hallucinate. Answer only based on the provided context.
+        - The provided answer must be well structured and well formatted.
+        - Answer should be 50 words or less.
+        
+        []
+        Context: Chunk_1 
+
+ Doc_name : FTC260 - Level switch Silo.pdf
+Page: 1
+Text:
+Versions:
+Technical Information TI 287F/00/en Compact switch for limit detection with active build-up compensation No calibration necessary Version available for dust explosion areas Minicap is designed for limit detection of light bulk solids, e.g. grain products, flour, milk powder, animal feed, cement, chalk or gypsum. - · Minicap FTC 262 with max. 6 m rope probe; for bulk solids - · Minicap FTC 260 with 140 mm rod probe; for bulk solids and liquids - · Relay output (potential-free change-over contact / SPDT) with AC or DC power - · PNP output with three-wire DC power
+
+
+--------------------------------------------------------------------------------
+
+Chunk_2 
+
+ Doc_name : FTC260 - Level switch Silo.pdf
+Page: 1
+Text:
+Versions:
+Technical Information TI 287F/00/en Compact switch for limit detection with active build-up compensation No calibration necessary Version available for dust explosion areas Minicap is designed for limit detection of light bulk solids, e.g. grain products, flour, milk powder, animal feed, cement, chalk or gypsum. - · Minicap FTC 262 with max. 6 m rope probe; for bulk solids - · Minicap FTC 260 with 140 mm rod probe; for bulk solids and liquids - · Relay output (potential-free change-over contact / SPDT) with AC or DC power - · PNP output with three-wire DC power
+
+
+--------------------------------------------------------------------------------
+
+Chunk_3 
+
+ Doc_name : FTC260 - Level switch Silo.pdf
+Page: 2
+Text:
+Measuring Principle
+Factory setting on switches Table of application examples Grey background: Application limits of Minicap exceeded. Recommendation: Soliphant FTM to be used. In general: If the dielectric constant of the solid is not known, then the density (apparent weight) of the solid is a deciding factor. Under normal conditions the Minicap functions in foodstuffs with a density of 250 g/l and above or in plastic or mineral materials with a density of 600 g/l and above. Minicap is an electronic switch. The complete measuring system consists of: - · a power supply and - · the Minicap FTC 260 or FTC 262 - · controllers, switching devices, signal transmitters (e.g. lamps, horns, PCS, PLC, etc.) Limit detection in silos containing solids
+
+
+--------------------------------------------------------------------------------
+
+Chunk_4 
+
+ Doc_name : FTC260 - Level switch Silo.pdf
+Page: 2
+Text:
+Measuring Principle
+Factory setting on switches Table of application examples Grey background: Application limits of Minicap exceeded. Recommendation: Soliphant FTM to be used. In general: If the dielectric constant of the solid is not known, then the density (apparent weight) of the solid is a deciding factor. Under normal conditions the Minicap functions in foodstuffs with a density of 250 g/l and above or in plastic or mineral materials with a density of 600 g/l and above. Minicap is an electronic switch. The complete measuring system consists of: - · a power supply and - · the Minicap FTC 260 or FTC 262 - · controllers, switching devices, signal transmitters (e.g. lamps, horns, PCS, PLC, etc.) Limit detection in silos containing solids
+
+
+--------------------------------------------------------------------------------
+
+Chunk_5 
+
+ Doc_name : FTC260 - Level switch Silo.pdf
+Page: 6
+Text:
+Electrical Connection
+Minicap AC or DC connection and relay output. - F1: Fine-wire fuse to protect the relay contact, dependent on the connected load - F2: Fine-wire fuse, 500 mA - M: Earth connection to silo or metal - components on silo E: Earth No ground lines (PE) or potential matching lines (PAL) are required with Minicap FTC 260. Minicap with three-cable DC connection; Transistor output PNP . - F: Fine-wire fuse, 500 mA - R: Connected load, e.g. PLC, PCS, relay - M: Earth connection to silo or metal components on silo - E: Earth Minicap is protected against reverse polarity. The green LED for standby goes out if the connections are reversed. No ground lines (PE) or potential matching lines (PAL) are required with Minicap FTC 260. To ensure that the Minicap operates safely and without electrical interference, it must be connected to an earthed silo with metal or reinforced concrete walls. For silos made of non-conductive materials, the external earth wire of the Minicap must be connected to a conductive and earthed component which is earthed near to the silo. The protective earth can be connected to the internal earth terminal of the Minicap. Connections can be made with standard instrument cabling. See TI 241F/00/en for information on EMC (testing procedures, installation). Connect the potential matching lead (PAL) when using in dust explosion hazardous areas. Note national regulations!
+
+
+--------------------------------------------------------------------------------
+
+Chunk_6 
+
+ Doc_name : FTC260 - Level switch Silo.pdf
+Page: 6
+Text:
+Electrical Connection
+Minicap AC or DC connection and relay output. - F1: Fine-wire fuse to protect the relay contact, dependent on the connected load - F2: Fine-wire fuse, 500 mA - M: Earth connection to silo or metal - components on silo E: Earth No ground lines (PE) or potential matching lines (PAL) are required with Minicap FTC 260. Minicap with three-cable DC connection; Transistor output PNP . - F: Fine-wire fuse, 500 mA - R: Connected load, e.g. PLC, PCS, relay - M: Earth connection to silo or metal components on silo - E: Earth Minicap is protected against reverse polarity. The green LED for standby goes out if the connections are reversed. No ground lines (PE) or potential matching lines (PAL) are required with Minicap FTC 260. To ensure that the Minicap operates safely and without electrical interference, it must be connected to an earthed silo with metal or reinforced concrete walls. For silos made of non-conductive materials, the external earth wire of the Minicap must be connected to a conductive and earthed component which is earthed near to the silo. The protective earth can be connected to the internal earth terminal of the Minicap. Connections can be made with standard instrument cabling. See TI 241F/00/en for information on EMC (testing procedures, installation). Connect the potential matching lead (PAL) when using in dust explosion hazardous areas. Note national regulations!
+
+
+--------------------------------------------------------------------------------
+
+Chunk_7 
+
+ Doc_name : FTC260 - Level switch Silo.pdf
+Page: 2
+Text:
+Limit Detection
+functions in foodstuffs with a density of 250 g/l and above or in plastic or mineral materials with a density of 600 g/l and above. Minicap is an electronic switch. The complete measuring system consists of: - · a power supply and - · the Minicap FTC 260 or FTC 262 - · controllers, switching devices, signal transmitters (e.g. lamps, horns, PCS, PLC, etc.) Limit detection in silos containing solids A metal plate at the end of the probe, within the insulation, and the integrated counter-electrode together with the surroundings combine to form the two electrodes of a capacitor. If the probe is covered or free of material, then the capacitance changes and the Minicap switches. | Grain, seed, legumes and their products | Grain, seed, legumes and their products | Grain, seed, legumes and their products | Grain, seed, legumes and their products | |-------------------------------------------|-------------------------------------------|-------------------------------------------|-------------------------------------------| | Examples | r in g/l (approx.) | e r (approx.) | Function | | Rice | 770 | 3,0 | yes | | Cornstarch (packed) | 680 | 2,6 | yes | | Flour (wheat) | 580 | 2,4 | yes | | Corn grist | 500 | 2,1 | yes | | Sunflower seeds | 380 | 1,9 | yes | | Noodles | 370 | 1,9 | yes | | Bran (wheat) | 250 | 1,7 | yes | | Popcorn | 30 | 1,1 | no | | Minerals, inorganic materials | Minerals, inorganic materials | Minerals, inorganic materials | Minerals, inorganic materials | | Cement | 1050 | 2,2 | yes | | Plaster | 730 | 1,8 | yes | | Chalk (packed) | 540 | 1,6 | (yes) | | Chalk (loose) | 360 | 1,4 | no | | Plastics | Plastics | Plastics | Plastics | | ABS granulate | 630 | 1,7 | yes | | PA granulate | 620 | 1,7 | yes | | PE granulate | 560 | 1,5 | no | | PVC powder | 550 | 1,4 | no | | PU dust | 80 | 1,1 | no |
+
+
+--------------------------------------------------------------------------------
+
+Chunk_8 
+
+ Doc_name : FTC260 - Level switch Silo.pdf
+Page: 2
+Text:
+Limit Detection
+functions in foodstuffs with a density of 250 g/l and above or in plastic or mineral materials with a density of 600 g/l and above. Minicap is an electronic switch. The complete measuring system consists of: - · a power supply and - · the Minicap FTC 260 or FTC 262 - · controllers, switching devices, signal transmitters (e.g. lamps, horns, PCS, PLC, etc.) Limit detection in silos containing solids A metal plate at the end of the probe, within the insulation, and the integrated counter-electrode together with the surroundings combine to form the two electrodes of a capacitor. If the probe is covered or free of material, then the capacitance changes and the Minicap switches. | Grain, seed, legumes and their products | Grain, seed, legumes and their products | Grain, seed, legumes and their products | Grain, seed, legumes and their products | |-------------------------------------------|-------------------------------------------|-------------------------------------------|-------------------------------------------| | Examples | r in g/l (approx.) | e r (approx.) | Function | | Rice | 770 | 3,0 | yes | | Cornstarch (packed) | 680 | 2,6 | yes | | Flour (wheat) | 580 | 2,4 | yes | | Corn grist | 500 | 2,1 | yes | | Sunflower seeds | 380 | 1,9 | yes | | Noodles | 370 | 1,9 | yes | | Bran (wheat) | 250 | 1,7 | yes | | Popcorn | 30 | 1,1 | no | | Minerals, inorganic materials | Minerals, inorganic materials | Minerals, inorganic materials | Minerals, inorganic materials | | Cement | 1050 | 2,2 | yes | | Plaster | 730 | 1,8 | yes | | Chalk (packed) | 540 | 1,6 | (yes) | | Chalk (loose) | 360 | 1,4 | no | | Plastics | Plastics | Plastics | Plastics | | ABS granulate | 630 | 1,7 | yes | | PA granulate | 620 | 1,7 | yes | | PE granulate | 560 | 1,5 | no | | PVC powder | 550 | 1,4 | no | | PU dust | 80 | 1,1 | no |
+
+
+--------------------------------------------------------------------------------
+        User: what are the two versions of minicap
+
+        
+2025-11-04 22:57:00,782 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-04 22:57:04,177 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-04 22:57:04,183 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-04 22:57:19,523 - INFO - main - Received query: explain Minicap FTC 260 for docs ['FTC260 - Level switch Silo.pdf']
+2025-11-04 22:57:19,537 - INFO - retriver.chat - Input query: explain Minicap FTC 260
+2025-11-04 22:57:21,111 - INFO - posgres_con.posgres - Connected to PostgreSQL database successfully.
+2025-11-04 22:57:22,112 - INFO - retriver.chat - Downloaded to: /tmp/chatbot_images/FTC260 - Level switch Silo.pdf_Page11_picture.png
+2025-11-04 22:57:22,338 - INFO - retriver.chat - Downloaded to: /tmp/chatbot_images/FTC260 - Level switch Silo.pdf_Page11_1.png
+2025-11-04 22:57:22,464 - INFO - retriver.chat - Downloaded to: /tmp/chatbot_images/FTC260 - Level switch Silo.pdf_Page10_2.png
+2025-11-04 22:57:22,620 - INFO - retriver.chat - Downloaded to: /tmp/chatbot_images/FTC260 - Level switch Silo.pdf_Page10_1.png
+2025-11-04 22:57:22,845 - INFO - retriver.chat - Downloaded to: /tmp/chatbot_images/FTC260 - Level switch Silo.pdf_Page10_3.png
+2025-11-04 22:57:23,192 - INFO - retriver.chat - Downloaded to: /tmp/chatbot_images/FTC260 - Level switch Silo.pdf_Page10_picture.png
+2025-11-04 22:57:23,400 - INFO - retriver.chat - Downloaded to: /tmp/chatbot_images/FTC260 - Level switch Silo.pdf_Page11_2.png
+2025-11-04 22:57:29,215 - INFO - retriver.chat - System prompt along with context:
+
+        You are an expert assistant answering user questions using both document text and associated images.
+
+        Instructions:
+        - Use the provided image and context text to enhance understanding and support your answer.
+        - Be concise, factual, and accurate. Do not use any external knowledge or assumptions.
+        - Do not mention or refer to the image, text, document, or how the answer was derived.
+        - Respond in the form of a direct answer only — no preamble, no framing language.
+        - If the context is not relevant or incomplete, ask the user to reformulate or refine their query for better relevance.
+        - Avoid repetition and unnecessary detail.
+        - Cite document name or page number only if necessary for disambiguation (e.g., if conflicting data is present).
+        - Never hallucinate. Answer only based on the provided context.
+        - The provided answer must be well structured and well formatted.
+        - Answer should be 50 words or less.
+        
+        []
+        Context: Chunk_1 
+
+ Doc_name : FTC260 - Level switch Silo.pdf
+Page: 10
+Text:
+Dimensions
+Minicap FTC 260 Adapter for FTC 260 Dimensions in mm 100 mm = 3.94 in Minicap FTC 262 Probe length tolerances: Probe length L Tolerance Max. 1000 mm +0, -10 mm Max. 3000 mm +0, -20 mm Max. 6000 mm +0, -30 mm
+
+
+--------------------------------------------------------------------------------
+
+Chunk_2 
+
+ Doc_name : FTC260 - Level switch Silo.pdf
+Page: 10
+Text:
+Dimensions
+Minicap FTC 260 Adapter for FTC 260 Dimensions in mm 100 mm = 3.94 in Minicap FTC 262 Probe length tolerances: Probe length L Tolerance Max. 1000 mm +0, -10 mm Max. 3000 mm +0, -20 mm Max. 6000 mm +0, -30 mm
+
+
+--------------------------------------------------------------------------------
+
+Chunk_3 
+
+ Doc_name : FTC260 - Level switch Silo.pdf
+Page: 11
+Text:
+Product Structure
+Minicap FTC 260 Minicap FTC 262 Basic weight: For probe lengths 500 mm (20 in) Please state probe length required in millimeters or inches
+
+
+--------------------------------------------------------------------------------
+
+Chunk_4 
+
+ Doc_name : FTC260 - Level switch Silo.pdf
+Page: 11
+Text:
+Product Structure
+Minicap FTC 260 Minicap FTC 262 Basic weight: For probe lengths 500 mm (20 in) Please state probe length required in millimeters or inches
+
+
+--------------------------------------------------------------------------------
+
+Chunk_5 
+
+ Doc_name : FTC260 - Level switch Silo.pdf
+Page: 6
+Text:
+Electrical Connection
+Minicap AC or DC connection and relay output. - F1: Fine-wire fuse to protect the relay contact, dependent on the connected load - F2: Fine-wire fuse, 500 mA - M: Earth connection to silo or metal - components on silo E: Earth No ground lines (PE) or potential matching lines (PAL) are required with Minicap FTC 260. Minicap with three-cable DC connection; Transistor output PNP . - F: Fine-wire fuse, 500 mA - R: Connected load, e.g. PLC, PCS, relay - M: Earth connection to silo or metal components on silo - E: Earth Minicap is protected against reverse polarity. The green LED for standby goes out if the connections are reversed. No ground lines (PE) or potential matching lines (PAL) are required with Minicap FTC 260. To ensure that the Minicap operates safely and without electrical interference, it must be connected to an earthed silo with metal or reinforced concrete walls. For silos made of non-conductive materials, the external earth wire of the Minicap must be connected to a conductive and earthed component which is earthed near to the silo. The protective earth can be connected to the internal earth terminal of the Minicap. Connections can be made with standard instrument cabling. See TI 241F/00/en for information on EMC (testing procedures, installation). Connect the potential matching lead (PAL) when using in dust explosion hazardous areas. Note national regulations!
+
+
+--------------------------------------------------------------------------------
+
+Chunk_6 
+
+ Doc_name : FTC260 - Level switch Silo.pdf
+Page: 6
+Text:
+Electrical Connection
+Minicap AC or DC connection and relay output. - F1: Fine-wire fuse to protect the relay contact, dependent on the connected load - F2: Fine-wire fuse, 500 mA - M: Earth connection to silo or metal - components on silo E: Earth No ground lines (PE) or potential matching lines (PAL) are required with Minicap FTC 260. Minicap with three-cable DC connection; Transistor output PNP . - F: Fine-wire fuse, 500 mA - R: Connected load, e.g. PLC, PCS, relay - M: Earth connection to silo or metal components on silo - E: Earth Minicap is protected against reverse polarity. The green LED for standby goes out if the connections are reversed. No ground lines (PE) or potential matching lines (PAL) are required with Minicap FTC 260. To ensure that the Minicap operates safely and without electrical interference, it must be connected to an earthed silo with metal or reinforced concrete walls. For silos made of non-conductive materials, the external earth wire of the Minicap must be connected to a conductive and earthed component which is earthed near to the silo. The protective earth can be connected to the internal earth terminal of the Minicap. Connections can be made with standard instrument cabling. See TI 241F/00/en for information on EMC (testing procedures, installation). Connect the potential matching lead (PAL) when using in dust explosion hazardous areas. Note national regulations!
+
+
+--------------------------------------------------------------------------------
+
+Chunk_7 
+
+ Doc_name : FTC260 - Level switch Silo.pdf
+Page: 2
+Text:
+Measuring Principle
+Factory setting on switches Table of application examples Grey background: Application limits of Minicap exceeded. Recommendation: Soliphant FTM to be used. In general: If the dielectric constant of the solid is not known, then the density (apparent weight) of the solid is a deciding factor. Under normal conditions the Minicap functions in foodstuffs with a density of 250 g/l and above or in plastic or mineral materials with a density of 600 g/l and above. Minicap is an electronic switch. The complete measuring system consists of: - · a power supply and - · the Minicap FTC 260 or FTC 262 - · controllers, switching devices, signal transmitters (e.g. lamps, horns, PCS, PLC, etc.) Limit detection in silos containing solids
+
+
+--------------------------------------------------------------------------------
+
+Chunk_8 
+
+ Doc_name : FTC260 - Level switch Silo.pdf
+Page: 2
+Text:
+Measuring Principle
+Factory setting on switches Table of application examples Grey background: Application limits of Minicap exceeded. Recommendation: Soliphant FTM to be used. In general: If the dielectric constant of the solid is not known, then the density (apparent weight) of the solid is a deciding factor. Under normal conditions the Minicap functions in foodstuffs with a density of 250 g/l and above or in plastic or mineral materials with a density of 600 g/l and above. Minicap is an electronic switch. The complete measuring system consists of: - · a power supply and - · the Minicap FTC 260 or FTC 262 - · controllers, switching devices, signal transmitters (e.g. lamps, horns, PCS, PLC, etc.) Limit detection in silos containing solids
+
+
+--------------------------------------------------------------------------------
+        User: explain Minicap FTC 260
+        
+2025-11-04 22:57:34,853 - INFO - retriver.chat - Final response : Minicap FTC 260 is an electronic level switch used in silos for solids. It operates with AC or DC connections, provides relay outputs, and is designed for materials with a density of 250 g/l and above. It requires an earthed silo connection to operate safely.
+2025-11-04 22:58:11,638 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-04 22:58:14,839 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-04 22:58:14,846 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-04 22:58:51,205 - INFO - main - Received query: What is the use of CTB machine for docs ['CTB_Machine.pdf']
+2025-11-04 22:58:51,210 - INFO - retriver.chat - Input query: What is the use of CTB machine
+2025-11-04 22:58:52,842 - INFO - posgres_con.posgres - Connected to PostgreSQL database successfully.
+2025-11-04 22:58:56,673 - INFO - retriver.chat - System prompt along with context:
+
+        You are an expert assistant answering user questions using both document text and associated images.
+
+        Instructions:
+        - Use the provided image and context text to enhance understanding and support your answer.
+        - Be concise, factual, and accurate. Do not use any external knowledge or assumptions.
+        - Do not mention or refer to the image, text, document, or how the answer was derived.
+        - Respond in the form of a direct answer only — no preamble, no framing language.
+        - If the context is not relevant or incomplete, ask the user to reformulate or refine their query for better relevance.
+        - Avoid repetition and unnecessary detail.
+        - Cite document name or page number only if necessary for disambiguation (e.g., if conflicting data is present).
+        - Never hallucinate. Answer only based on the provided context.
+        - The provided answer must be well structured and well formatted.
+        - Answer should be 50 words or less.
+        
+        []
+        Context: Chunk_1 
+
+ Doc_name : CTB_Machine.pdf
+Page: 4
+Text:
+CTB 400
+| Cutting capacity Round/square | min. max. | 30 mm 430 mm | |---------------------------------|-------------|----------------| | Cutting length | min. max. | 5 mm 9,999 mm | | Off-cut length | min. | 15 mm | | Bundle | min. | 104 mm | | Input accuracy | min. | 0.1 mm | | Material feed | | | | front vice | max. | 300 mm | | rear vice | max. | 400 mm | | Technical data | Technical data | Technical data | |----------------------|-----------------------|--------------------------------------| | Saw blade motor | Saw blade motor | 7.5 kW | | Hydraulic motor | Hydraulic motor | 1.5 kW | | Coolant motor | Coolant motor | 0.18 kW | | Cleaning brush motor | Cleaning brush motor | 0.09 kW | | Voltage | Voltage | 380 V / 50 Hz | | Control voltage | Control voltage | DC 24 V | | Chip conveyer drive | Chip conveyer drive | hydraulic | | Saw blade speed | Saw blade speed | 15 - 150 m/min continuously variable | | Saw blade dimension | Saw blade dimension | 41 x 1.3 x 4,715 mm | | Work table | Work table | Height 1,000 mm | | Load | Load | 2,500 kg | | Tank capacity | Coolant Hydraulic oil | 230 l 35 l | | Pump pressure | Hydraulic | 45 bar | | Flow rate | Hydraulic | 22 l/min | | Machine dimensions | W x D x H | 2,632 x 2,740 x 2,422 mm | | Machine weight | Machine weight | 4,500 kg | CNC control Speed/performance ■ Material/cross section ■ Plane parallelism indicator ■ Automatic parameter correction ■
+
+
+--------------------------------------------------------------------------------
+
+Chunk_2 
+
+ Doc_name : CTB_Machine.pdf
+Page: 2
+Text:
+CTB 7040
+the CTB 400 is the industry standard in the field of compact carbide saw machines. Small machine dimensions in conjunction with a strong drive make the CTB 400 the ideal basis for our automation solutions. The CTB 7040 is an extremely high-performance panel saw also especially for tool steel with a working range of 430 mm (height) x 700 mm (width). Therefore, the machine is the ideal precursor to precision panel manufacturing with AMADA duplex milling machines of the THV series.
+
+
+--------------------------------------------------------------------------------
+
+Chunk_3 
+
+ Doc_name : CTB_Machine.pdf
+Page: 2
+Text:
+CTB 400
+CTB 7040 carbide panel saws
+
+
+--------------------------------------------------------------------------------
+
+Chunk_4 
+
+ Doc_name : CTB_Machine.pdf
+Page: 4
+Text:
+CTB 7040
+| Cutting capacity Round/Square Rectangular | min. max. max. | 30 mm 430 mm 730 x 430 mm | |---------------------------------------------|------------------|-----------------------------| | Cutting length | min. max. | 10 mm 9,999 mm | | Off-cut length | min. | 15 mm | | Input accuracy | min. | 0.1 mm | | Material feed front vice | max. | 300 mm | | rear vice | max. | 400 mm | | Technical data | Technical data | Technical data | |----------------------|-----------------------|--------------------------------------| | Saw blade motor | Saw blade motor | 7.5 kW | | Hydraulic motor | Hydraulic motor | 1.5 kW | | Coolant motor | Coolant motor | 0.18 kW | | Cleaning brush motor | Cleaning brush motor | 0.09 kW | | Voltage | Voltage | 380 V / 50 Hz | | Control voltage | Control voltage | DC 24 V | | Chip conveyer drive | Chip conveyer drive | hydraulic | | Saw blade speed | Saw blade speed | 15 - 150 m/min continuously variable | | Saw blade dimension | Saw blade dimension | 41 x 1.3 x 5,630 mm | | Work table | Work table | Height 1,000 mm | | Load | Load | 2,500 kg | | Tank capacity | Coolant Hydraulic oil | 417 l 35 l | | Pump pressure | Hydraulic | 45 bar | | Flow rate | Hydraulic | 22 l/min | | Machine dimensions | W x D x H | 2,260 x 3,700 x 2,438 mm | | Machine weight | Machine weight | 6,250 kg | CNC control Speed/performance ■ Material/cross section ■ Plane parallelism indicator ■ Automatic parameter correction ■ Subject to technical modifications
+
+
+--------------------------------------------------------------------------------
+
+Chunk_5 
+
+ Doc_name : CTB_Machine.pdf
+Page: 2
+Text:
+SAWING TECHNOLOGY
+When compared to conventional band saws, the CTB 400 / CTB 7040 is so fast that it only requires a third of the time compared to conventional machining. However, the CTB 400 / CTB 7040 models also offer a variety of technical highlights in other areas. The CTB 400 / CTB 7040 also work with very low vibration; this reduces the noise level, increases the cutting quality and guides to an increased band saw blade life time. The construction was greatly improved for this performance: - The material table and saw frame are separated. ■ - The machines are equipped with a special saw guide close to ■ the material. - All feed rates are with high precision, ensured by linear guides. ■ - The frequency-controlled direct drive supplies high power, but the ■ 7.5 kW saves considerable amount of power. - The machines are equipped with two hydraulic clamping vices ■ with automatic zero positioning. - The sawing process is controlled via the CNC control with ■ integrated material database. CTB 400/CTB 7040 compared to conventional band saws
+
+
+--------------------------------------------------------------------------------
+
+Chunk_6 
+
+ Doc_name : CTB_Machine.pdf
+Page: 3
+Text:
+Practical in all details with perfect results
+The CTB 400 / CTB 7040 cuts perfectly automatically: - This is also ensured by permanent monitoring of the cutting ■ parallelism. - The automatic blade guide adjustment also contributes to the ■ safe sawing process; the position of one of the guide arms is fixed underneath the workpiece support, the other arm moves automatically according to the workpiece dimension. - The special blade guide with its large rollers makes sure that ■ vibration is kept as low as possible.
+
+
+--------------------------------------------------------------------------------
+
+Chunk_7 
+
+ Doc_name : CTB_Machine.pdf
+Page: 3
+Text:
+The intelligent controller makes cutting convenient
+The sawing process for the CTB 400 / CTB 7040 is computercontrolled with automatic parameter adjustment from the database. Input of only three factors - material, shape and dimension - is sufficient for optimum sawing. In addition, the operator receives comprehensive information on everything. The CNC controller: - calculates the cutting time, ■ - displays the material requirements, ■ - displays the current band saw blade lifetime, ■ - provides information on the performance status of the machine. ■ - The band saw cleaner is released conveniently; the motor-driven ■ chip brush is adjusted automatically. Those are only a few examples that show how convenient cutting is with the CTB 400 / CTB 7040.
+
+
+--------------------------------------------------------------------------------
+
+Chunk_8 
+
+ Doc_name : CTB_Machine.pdf
+Page: 2
+Text:
+Automatic high performance thanks to optimum technology.
+With the CTB 400 / CTB 7040, everything is perfectly matched this results in impressive cutting performance. For example, thanks to the stored information, the controller automatically ensures optimum feed pressure and cutting speed. Also, because perfect tuning of the machine and tools increases the performance, Amada has developed a particularly powerful carbide saw blade especially for the CTB 400 / CTB 7040.
+
+
+--------------------------------------------------------------------------------
+        User: What is the use of CTB machine
+        
+2025-11-04 22:58:59,156 - INFO - retriver.chat - 
+
+
+
+
+Final response : The CTB machine is used for high-performance sawing, particularly effective on various steel types such as unalloyed, low-alloyed, and high-alloyed steels. It features automatic parameter adjustment, low vibration, and high precision, making it ideal for efficient and accurate cutting tasks.
+2025-11-04 22:59:38,644 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-04 22:59:41,900 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-04 22:59:41,908 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-11 11:23:29,388 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-11 11:23:36,387 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-11 11:23:36,393 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-12 21:50:33,250 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-12 21:51:50,915 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-12 21:51:50,930 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-12 21:53:17,141 - INFO - main - Received query: what is minicap for docs []
+2025-11-12 21:53:17,146 - INFO - retriver.chat - Input query: what is minicap
+2025-11-12 21:53:18,806 - INFO - posgres_con.posgres - Connected to PostgreSQL database successfully.
+2025-11-12 21:53:19,853 - INFO - retriver.chat - Downloaded to: /tmp/chatbot_images/FTC260 - Level switch Silo.pdf_Page1_4.png
+2025-11-12 21:53:20,009 - INFO - retriver.chat - Downloaded to: /tmp/chatbot_images/FTC260 - Level switch Silo.pdf_Page1_5.png
+2025-11-12 21:53:20,167 - INFO - retriver.chat - Downloaded to: /tmp/chatbot_images/FTC260 - Level switch Silo.pdf_Page1_1.png
+2025-11-12 21:53:20,343 - INFO - retriver.chat - Downloaded to: /tmp/chatbot_images/FTC260 - Level switch Silo.pdf_Page2_1.png
+2025-11-12 21:53:20,505 - INFO - retriver.chat - Downloaded to: /tmp/chatbot_images/FTC260 - Level switch Silo.pdf_Page2_2.png
+2025-11-12 21:53:20,673 - INFO - retriver.chat - Downloaded to: /tmp/chatbot_images/FTC260 - Level switch Silo.pdf_Page1_2.png
+2025-11-12 21:53:20,851 - INFO - retriver.chat - Downloaded to: /tmp/chatbot_images/FTC260 - Level switch Silo.pdf_Page1_7.png
+2025-11-12 21:53:21,178 - INFO - retriver.chat - Downloaded to: /tmp/chatbot_images/FTC260 - Level switch Silo.pdf_Page6_picture.png
+2025-11-12 21:53:21,314 - INFO - retriver.chat - Downloaded to: /tmp/chatbot_images/FTC260 - Level switch Silo.pdf_Page1_3.png
+2025-11-12 21:53:21,475 - INFO - retriver.chat - Downloaded to: /tmp/chatbot_images/FTC260 - Level switch Silo.pdf_Page1_picture.png
+2025-11-12 21:53:21,755 - INFO - retriver.chat - Downloaded to: /tmp/chatbot_images/FTC260 - Level switch Silo.pdf_Page1_10.png
+2025-11-12 21:53:21,985 - INFO - retriver.chat - Downloaded to: /tmp/chatbot_images/FTC260 - Level switch Silo.pdf_Page1_9.png
+2025-11-12 21:53:22,193 - INFO - retriver.chat - Downloaded to: /tmp/chatbot_images/FTC260 - Level switch Silo.pdf_Page1_8.png
+2025-11-12 21:53:22,439 - INFO - retriver.chat - Downloaded to: /tmp/chatbot_images/FTC260 - Level switch Silo.pdf_Page6_1.png
+2025-11-12 21:53:22,621 - INFO - retriver.chat - Downloaded to: /tmp/chatbot_images/FTC260 - Level switch Silo.pdf_Page1_6.png
+2025-11-12 21:53:22,882 - INFO - retriver.chat - Downloaded to: /tmp/chatbot_images/FTC260 - Level switch Silo.pdf_Page6_2.png
+2025-11-12 21:53:23,013 - INFO - retriver.chat - Downloaded to: /tmp/chatbot_images/FTC260 - Level switch Silo.pdf_Page1_11.png
+2025-11-12 21:53:23,227 - INFO - retriver.chat - Downloaded to: /tmp/chatbot_images/FTC260 - Level switch Silo.pdf_Page2_picture.png
+2025-11-12 21:53:33,018 - INFO - retriver.chat - System prompt along with context:
+
+        You are an expert assistant answering user questions using both document text and associated images.
+
+        Instructions:
+        - Use the provided image and context text to enhance understanding and support your answer.
+        - Be concise, factual, and accurate. Do not use any external knowledge or assumptions.
+        - Do not mention or refer to the image, text, document, or how the answer was derived.
+        - Respond in the form of a direct answer only — no preamble, no framing language.
+        - If the context is not relevant or incomplete, ask the user to reformulate or refine their query for better relevance.
+        - Avoid repetition and unnecessary detail.
+        - Cite document name or page number only if necessary for disambiguation (e.g., if conflicting data is present).
+        - Never hallucinate. Answer only based on the provided context.
+        - The provided answer must be well structured and well formatted.
+        - Answer should be 50 words or less.
+        
+        []
+        Context: Chunk_1 
+
+ Doc_name : FTC260 - Level switch Silo.pdf
+Page: 2
+Text:
+Measuring Principle
+Factory setting on switches Table of application examples Grey background: Application limits of Minicap exceeded. Recommendation: Soliphant FTM to be used. In general: If the dielectric constant of the solid is not known, then the density (apparent weight) of the solid is a deciding factor. Under normal conditions the Minicap functions in foodstuffs with a density of 250 g/l and above or in plastic or mineral materials with a density of 600 g/l and above. Minicap is an electronic switch. The complete measuring system consists of: - · a power supply and - · the Minicap FTC 260 or FTC 262 - · controllers, switching devices, signal transmitters (e.g. lamps, horns, PCS, PLC, etc.) Limit detection in silos containing solids
+
+
+--------------------------------------------------------------------------------
+
+Chunk_2 
+
+ Doc_name : FTC260 - Level switch Silo.pdf
+Page: 2
+Text:
+Measuring Principle
+Factory setting on switches Table of application examples Grey background: Application limits of Minicap exceeded. Recommendation: Soliphant FTM to be used. In general: If the dielectric constant of the solid is not known, then the density (apparent weight) of the solid is a deciding factor. Under normal conditions the Minicap functions in foodstuffs with a density of 250 g/l and above or in plastic or mineral materials with a density of 600 g/l and above. Minicap is an electronic switch. The complete measuring system consists of: - · a power supply and - · the Minicap FTC 260 or FTC 262 - · controllers, switching devices, signal transmitters (e.g. lamps, horns, PCS, PLC, etc.) Limit detection in silos containing solids
+
+
+--------------------------------------------------------------------------------
+
+Chunk_3 
+
+ Doc_name : FTC260 - Level switch Silo.pdf
+Page: 1
+Text:
+Versions:
+Technical Information TI 287F/00/en Compact switch for limit detection with active build-up compensation No calibration necessary Version available for dust explosion areas Minicap is designed for limit detection of light bulk solids, e.g. grain products, flour, milk powder, animal feed, cement, chalk or gypsum. - · Minicap FTC 262 with max. 6 m rope probe; for bulk solids - · Minicap FTC 260 with 140 mm rod probe; for bulk solids and liquids - · Relay output (potential-free change-over contact / SPDT) with AC or DC power - · PNP output with three-wire DC power
+
+
+--------------------------------------------------------------------------------
+
+Chunk_4 
+
+ Doc_name : FTC260 - Level switch Silo.pdf
+Page: 1
+Text:
+Versions:
+Technical Information TI 287F/00/en Compact switch for limit detection with active build-up compensation No calibration necessary Version available for dust explosion areas Minicap is designed for limit detection of light bulk solids, e.g. grain products, flour, milk powder, animal feed, cement, chalk or gypsum. - · Minicap FTC 262 with max. 6 m rope probe; for bulk solids - · Minicap FTC 260 with 140 mm rod probe; for bulk solids and liquids - · Relay output (potential-free change-over contact / SPDT) with AC or DC power - · PNP output with three-wire DC power
+
+
+--------------------------------------------------------------------------------
+
+Chunk_5 
+
+ Doc_name : FTC260 - Level switch Silo.pdf
+Page: 6
+Text:
+Electrical Connection
+Minicap AC or DC connection and relay output. - F1: Fine-wire fuse to protect the relay contact, dependent on the connected load - F2: Fine-wire fuse, 500 mA - M: Earth connection to silo or metal - components on silo E: Earth No ground lines (PE) or potential matching lines (PAL) are required with Minicap FTC 260. Minicap with three-cable DC connection; Transistor output PNP . - F: Fine-wire fuse, 500 mA - R: Connected load, e.g. PLC, PCS, relay - M: Earth connection to silo or metal components on silo - E: Earth Minicap is protected against reverse polarity. The green LED for standby goes out if the connections are reversed. No ground lines (PE) or potential matching lines (PAL) are required with Minicap FTC 260. To ensure that the Minicap operates safely and without electrical interference, it must be connected to an earthed silo with metal or reinforced concrete walls. For silos made of non-conductive materials, the external earth wire of the Minicap must be connected to a conductive and earthed component which is earthed near to the silo. The protective earth can be connected to the internal earth terminal of the Minicap. Connections can be made with standard instrument cabling. See TI 241F/00/en for information on EMC (testing procedures, installation). Connect the potential matching lead (PAL) when using in dust explosion hazardous areas. Note national regulations!
+
+
+--------------------------------------------------------------------------------
+
+Chunk_6 
+
+ Doc_name : FTC260 - Level switch Silo.pdf
+Page: 6
+Text:
+Electrical Connection
+Minicap AC or DC connection and relay output. - F1: Fine-wire fuse to protect the relay contact, dependent on the connected load - F2: Fine-wire fuse, 500 mA - M: Earth connection to silo or metal - components on silo E: Earth No ground lines (PE) or potential matching lines (PAL) are required with Minicap FTC 260. Minicap with three-cable DC connection; Transistor output PNP . - F: Fine-wire fuse, 500 mA - R: Connected load, e.g. PLC, PCS, relay - M: Earth connection to silo or metal components on silo - E: Earth Minicap is protected against reverse polarity. The green LED for standby goes out if the connections are reversed. No ground lines (PE) or potential matching lines (PAL) are required with Minicap FTC 260. To ensure that the Minicap operates safely and without electrical interference, it must be connected to an earthed silo with metal or reinforced concrete walls. For silos made of non-conductive materials, the external earth wire of the Minicap must be connected to a conductive and earthed component which is earthed near to the silo. The protective earth can be connected to the internal earth terminal of the Minicap. Connections can be made with standard instrument cabling. See TI 241F/00/en for information on EMC (testing procedures, installation). Connect the potential matching lead (PAL) when using in dust explosion hazardous areas. Note national regulations!
+
+
+--------------------------------------------------------------------------------
+
+Chunk_7 
+
+ Doc_name : FTC260 - Level switch Silo.pdf
+Page: 2
+Text:
+Limit Detection
+functions in foodstuffs with a density of 250 g/l and above or in plastic or mineral materials with a density of 600 g/l and above. Minicap is an electronic switch. The complete measuring system consists of: - · a power supply and - · the Minicap FTC 260 or FTC 262 - · controllers, switching devices, signal transmitters (e.g. lamps, horns, PCS, PLC, etc.) Limit detection in silos containing solids A metal plate at the end of the probe, within the insulation, and the integrated counter-electrode together with the surroundings combine to form the two electrodes of a capacitor. If the probe is covered or free of material, then the capacitance changes and the Minicap switches. | Grain, seed, legumes and their products | Grain, seed, legumes and their products | Grain, seed, legumes and their products | Grain, seed, legumes and their products | |-------------------------------------------|-------------------------------------------|-------------------------------------------|-------------------------------------------| | Examples | r in g/l (approx.) | e r (approx.) | Function | | Rice | 770 | 3,0 | yes | | Cornstarch (packed) | 680 | 2,6 | yes | | Flour (wheat) | 580 | 2,4 | yes | | Corn grist | 500 | 2,1 | yes | | Sunflower seeds | 380 | 1,9 | yes | | Noodles | 370 | 1,9 | yes | | Bran (wheat) | 250 | 1,7 | yes | | Popcorn | 30 | 1,1 | no | | Minerals, inorganic materials | Minerals, inorganic materials | Minerals, inorganic materials | Minerals, inorganic materials | | Cement | 1050 | 2,2 | yes | | Plaster | 730 | 1,8 | yes | | Chalk (packed) | 540 | 1,6 | (yes) | | Chalk (loose) | 360 | 1,4 | no | | Plastics | Plastics | Plastics | Plastics | | ABS granulate | 630 | 1,7 | yes | | PA granulate | 620 | 1,7 | yes | | PE granulate | 560 | 1,5 | no | | PVC powder | 550 | 1,4 | no | | PU dust | 80 | 1,1 | no |
+
+
+--------------------------------------------------------------------------------
+
+Chunk_8 
+
+ Doc_name : FTC260 - Level switch Silo.pdf
+Page: 2
+Text:
+Limit Detection
+functions in foodstuffs with a density of 250 g/l and above or in plastic or mineral materials with a density of 600 g/l and above. Minicap is an electronic switch. The complete measuring system consists of: - · a power supply and - · the Minicap FTC 260 or FTC 262 - · controllers, switching devices, signal transmitters (e.g. lamps, horns, PCS, PLC, etc.) Limit detection in silos containing solids A metal plate at the end of the probe, within the insulation, and the integrated counter-electrode together with the surroundings combine to form the two electrodes of a capacitor. If the probe is covered or free of material, then the capacitance changes and the Minicap switches. | Grain, seed, legumes and their products | Grain, seed, legumes and their products | Grain, seed, legumes and their products | Grain, seed, legumes and their products | |-------------------------------------------|-------------------------------------------|-------------------------------------------|-------------------------------------------| | Examples | r in g/l (approx.) | e r (approx.) | Function | | Rice | 770 | 3,0 | yes | | Cornstarch (packed) | 680 | 2,6 | yes | | Flour (wheat) | 580 | 2,4 | yes | | Corn grist | 500 | 2,1 | yes | | Sunflower seeds | 380 | 1,9 | yes | | Noodles | 370 | 1,9 | yes | | Bran (wheat) | 250 | 1,7 | yes | | Popcorn | 30 | 1,1 | no | | Minerals, inorganic materials | Minerals, inorganic materials | Minerals, inorganic materials | Minerals, inorganic materials | | Cement | 1050 | 2,2 | yes | | Plaster | 730 | 1,8 | yes | | Chalk (packed) | 540 | 1,6 | (yes) | | Chalk (loose) | 360 | 1,4 | no | | Plastics | Plastics | Plastics | Plastics | | ABS granulate | 630 | 1,7 | yes | | PA granulate | 620 | 1,7 | yes | | PE granulate | 560 | 1,5 | no | | PVC powder | 550 | 1,4 | no | | PU dust | 80 | 1,1 | no |
+
+
+--------------------------------------------------------------------------------
+        User: what is minicap
+        
+2025-11-12 21:53:39,908 - INFO - retriver.chat - Final response : Minicap is an electronic switch designed for limit detection of bulk solids and liquids in silos. It includes models FTC 260 and FTC 262, featuring a rod or rope probe and is used for materials like grain, flour, and cement. It operates based on capacitance changes.
+2025-11-13 10:44:27,016 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-13 10:44:39,289 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
+2025-11-13 10:44:39,304 - INFO - llm_inv.aws_api - Bedrock client initialized successfully.
