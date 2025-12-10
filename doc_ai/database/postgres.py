@@ -1,7 +1,7 @@
 import asyncpg
 import os
-from config.log import get_logger
-from config.settings import DB_USERNAME, DB_PASSWORD, DB_HOST, DB_PORT
+from doc_ai.config.log import get_logger
+from doc_ai.config.settings import DB_USERNAME, DB_PASSWORD, DB_HOST, DB_PORT
 
 
 logger = get_logger(__name__)

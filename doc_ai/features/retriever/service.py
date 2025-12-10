@@ -1,10 +1,9 @@
-from posgres_con.posgres import get_postgres_connection
-from llm_inv.aws_api import invoke_embedding_model, get_bedrock_client
+from doc_ai.database.postgres import get_postgres_connection
+from doc_ai.features.llm.aws_api import invoke_embedding_model, get_bedrock_client
 import asyncio
 
 client = get_bedrock_client()   
 
-print("in")
 async def search_vector_store(query_embedding, top_k = 8, doc_names=None, db_name=None):
     conn = await get_postgres_connection(db_name)
     if not conn:
@@ -12,14 +11,14 @@ async def search_vector_store(query_embedding, top_k = 8, doc_names=None, db_nam
         return []
 
     try:
-        await conn.execute("SET search_path TO ai")
+        # await conn.execute("SET search_path TO ai")
 
         if doc_names:
             placeholders = ','.join(f"${i+2}" for i in range(len(doc_names)))
             query = f"""
                 SELECT doc_id, doc_name, text, image_path, page_number,
                        1 - (embedding <=> $1) AS similarity, chunk_number
-                FROM pdf_doc_2
+                FROM ai.pdf_doc_2
                 WHERE doc_name IN ({placeholders})
                 ORDER BY similarity DESC
                 LIMIT ${len(doc_names) + 2};
@@ -29,7 +28,7 @@ async def search_vector_store(query_embedding, top_k = 8, doc_names=None, db_nam
             query = """
                 SELECT doc_id, doc_name, text, image_path, page_number,
                        1 - (embedding <=> $1) AS similarity, chunk_number
-                FROM pdf_doc_2
+                FROM ai.pdf_doc_2
                 ORDER BY similarity DESC
                 LIMIT $2;
             """

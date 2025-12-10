@@ -1,12 +1,13 @@
 import json
 import requests
-from llm_inv.aws_api import s3client
+from doc_ai.features.llm.aws_api import s3client
 
 # --- Configuration ---
 API_URL = "http://127.0.0.1:8000/query"
 S3_BUCKET = "maintwizai"
-S3_PREFIX = "processed_pdfs/"
-DATABASE_NAME = "oeg"
+PRE_PREFIX = "apollo/"
+S3_PREFIX = f"{PRE_PREFIX}processed_pdfs/"
+DATABASE_NAME = "apollo"
 
 # --- Initialize S3 client and get doc list ---
 s3_client = s3client()

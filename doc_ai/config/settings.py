@@ -27,6 +27,10 @@ EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL_NAME", "titan-embed-text-v2")
 AWS_EMBEDDING_MODEL = os.getenv("AWS_EMBEDDING_MODEL", "amazon.titan-embed-text-v2:0")
 
 # LLM MODELS
-LLAMA2_MODEL = os.getenv("LLAMA2_MODEL", "meta-llama/Llama-2-7b-chat-hf")
+LLAMA_MODEL = os.getenv("LLAMA_MODEL", "us.meta.llama3-2-90b-instruct-v1:0")
 CHATGPT_MODEL = os.getenv("CHATGPT_MODEL", "gpt-4o")
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-1.5")
+
+
+COLLECTOR_PROJECT_NAME = "async-mw-doc-new"
+COLLECTOR_ENDPOINT="http://localhost:6006/v1/traces"

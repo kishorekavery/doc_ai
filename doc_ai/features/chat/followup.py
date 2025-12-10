@@ -1,4 +1,4 @@
-from llm_inv.aws_api import get_bedrock_client,invoke_embedding_model, invoke_generative_model
+from doc_ai.features.llm.aws_api import get_bedrock_client,invoke_embedding_model, invoke_generative_model
 from sentence_transformers import util
 
 client = get_bedrock_client()

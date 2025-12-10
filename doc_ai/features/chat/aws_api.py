@@ -6,8 +6,8 @@ import os
 import json
 import ast
 import traceback
-from config.log import get_logger
-from config.settings import AWS_ACCESS_KEY, AWS_SECRET_KEY, AWS_REGION
+from doc_ai.config.log import get_logger
+from doc_ai.config.settings import AWS_ACCESS_KEY, AWS_SECRET_KEY, AWS_REGION, LLAMA_MODEL
 
 
 logger = get_logger(__name__)
@@ -67,7 +67,6 @@ def get_bedrock_client():
             region_name=AWS_REGION,
         )
         print("Bedrock client initialized successfully.")
-        logger.info("Bedrock client initialized successfully.")
         return client
     
     except Exception as e:
@@ -190,7 +189,7 @@ def stream_vision_converse(client, prompt:str, image_paths:list , query:str) -> 
         }
 
         response = client.converse_stream(
-            modelId="us.meta.llama3-2-90b-instruct-v1:0",
+            modelId=LLAMA_MODEL,
             messages=messages,
             inferenceConfig=inference_config
         )
@@ -240,7 +239,7 @@ def invoke_generative_model(client, prompt:str) -> str:
         }
 
         response = client.invoke_model(
-            modelId="arn:aws:bedrock:us-east-1:498398192936:inference-profile/us.meta.llama3-2-90b-instruct-v1:0",
+            modelId=LLAMA_MODEL,
             contentType="application/json", 
             accept="application/json",
             body=json.dumps(payload)

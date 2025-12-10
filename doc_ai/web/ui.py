@@ -1,16 +1,17 @@
 import streamlit as st
 import json
 import requests
-from llm_inv.aws_api import s3client
+from doc_ai.features.llm.aws_api import s3client
 
 # Configure Streamlit page
 st.set_page_config(page_title="Chatbot", layout="centered")
 st.title("💬 MaintWiz AI Assistant")
+st.sidebar.link_button("🔍 View Logs", "http://localhost:8001/get-log")
 
 # Define S3 bucket details
-S3_BUCKET = "maintwizai"
-S3_PREFIX = "processed_pdfs/"
-
+S3_BUCKET = "maintwizai"    
+PRE_PREFIX = "apollo/"
+S3_PREFIX = f"{PRE_PREFIX}processed_pdfs/"
 # Initialize S3 client
 s3_client = s3client()
 
@@ -61,8 +62,8 @@ if user_input:
         "user_input": user_input,
         "doc_names": selected_pdfs,
         "thread_id": thread_id,
-        "database_name": "asianpaints.ai",
-        "tag":tag[0]
+        "database_name": "apollo",
+        "tag":tag[0] if tag else "document"
     }
 
     # Stream API response

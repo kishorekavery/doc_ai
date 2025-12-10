@@ -1,13 +1,12 @@
-import openai
+import os
 from langchain_openai import ChatOpenAI
 from langchain_openai.embeddings import OpenAIEmbeddings
 from langchain_core.messages import HumanMessage
 from PIL import Image
 import base64
 import io
-import os
 from typing import Generator, List
-from config.settings import OPENAI_API_KEY, MODEL_NAME, EMBEDDING_MODEL
+from doc_ai.config.settings import OPENAI_API_KEY, MODEL_NAME, EMBEDDING_MODEL
 
 def load_image_as_data_url(path: str, resize: tuple = (512, 512)) -> str:
     """Load image from path and return as base64 data URL"""

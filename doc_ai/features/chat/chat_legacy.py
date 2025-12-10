@@ -2,15 +2,15 @@ import os,ast
 from urllib.parse import urlparse
 from itertools import chain
 # import shutil
-from llm_inv.aws_api import get_bedrock_client, get_logger, stream_vision_converse, s3client, invoke_generative_model
-from llm_inv.open_api import stream_openai, invoke_openai, openai_embedding
-from retriver.retriver import search_and_unpack_results
-from retriver.general import ChatbotResponseHandler
-from retriver.followup import process_queries
+from doc_ai.features.llm.aws_api import get_bedrock_client, get_logger, stream_vision_converse, s3client, invoke_generative_model
+from doc_ai.features.llm.open_api import stream_openai, invoke_openai, openai_embedding
+from doc_ai.features.retriever.service import search_and_unpack_results
+# from doc_ai.features.chat.utils import ChatbotResponseHandler
+from doc_ai.features.chat.followup import process_queries
 import time
 import asyncio
-from llm_inv.prompt_template import get_prompt_template, get_query_rephrase_template
-chatbot = ChatbotResponseHandler()
+from doc_ai.features.llm.prompt_template_v1 import get_prompt_template, get_query_rephrase_template,INTENT_CLASSIFICATION_PROMPT
+# chatbot = ChatbotResponseHandler()
 
 logger = get_logger(__name__)
 
@@ -196,115 +196,68 @@ async def generate_response_with_text(query, doc_name, chat_history = None, db_n
     return user_msg, local_image_path
 
 res_list = []
+
+# async def process_query(query, doc_name, chat_history, db_name, prompt_tag):
+#     logger.info(f"Input query: {query}")
+
+#     user_msg, images = await generate_response_with_text(query, doc_name, chat_history, db_name, prompt_tag)
+#     logger.info(f"System prompt along with context:\n{user_msg}")
+
+    
+#     for chunk in stream_openai(prompt = user_msg, image_paths = images, query = query):
+#         res_list.append(chunk)
+#         yield chunk
+
+#     print("\n\n\n\n")
+#     logger.info(f"Final response : {''.join(res_list)}")
+
+def query_handler(query):
+    system_prompt = INTENT_CLASSIFICATION_PROMPT
+    prompt = f"{system_prompt}\n\nQuery: {query}\nAnswer:"
+    response = invoke_openai(prompt)
+    response = ast.literal_eval(response)
+    label,res = response["type"],response["content"]
+    return label, res
+    
+
 async def process_query(query, doc_name, chat_history, db_name, prompt_tag):
     logger.info(f"Input query: {query}")
 
-    user_msg, images = await generate_response_with_text(query, doc_name, chat_history, db_name, prompt_tag)
-    logger.info(f"System prompt along with context:\n{user_msg}")
+    # Classify query type
+    handler,res = query_handler(query)
+    print(f"Query handler: {handler}")
 
-    
-    for chunk in stream_openai(prompt = user_msg, image_paths = images, query = query):
-        res_list.append(chunk)
-        yield chunk
+    if handler == "domain":
+        # Domain-specific logic: get user message and images from DB search with prompt tag
+        start_time_db = time.time()
+        user_msg, images = await generate_response_with_text(query, doc_name, chat_history, db_name, prompt_tag)
+        end_time_db = time.time()
+        print(f"Time taken for DB search: {end_time_db - start_time_db} seconds")
 
-    print("\n\n\n\n")
-    logger.info(f"Final response : {''.join(res_list)}")
+        # Validate image file paths
+        if images:
+            for image in images:
+                if not os.path.exists(image):
+                    logger.error(f"Downloaded file is missing: {image}")
+                    yield None
+        else:
+            images = None
 
-# def query_handler(query):
-#     system_prompt = """
-#             You are an intelligent query classifier for a maintenance-focused assistant.
+        logger.info(f"System prompt along with context:\n{user_msg}")
 
-#             Your task is to analyze user queries and classify them into one of two categories:
+        # Stream the model response; yield chunks
+        res_list = []
+        start_time = time.time()
+        for chunk in stream_openai(prompt=user_msg, image_paths=images, query=query):
+            res_list.append(chunk)
+            yield chunk
+        end_time = time.time()
+        print(f"Time taken for model inference: {end_time - start_time} seconds")
 
-#             1. domain     — If the query is specifically related to maintenance, asset management, machine health, failure diagnostics, troubleshooting, preventive or predictive maintenance, breakdowns, CMMS functions, SOPs, spare parts, technician tasks, or factory equipment issues.
+        logger.info(f"Final response : {''.join(res_list)}")
 
-#             2. non-domain — If the query is general-purpose (e.g., greetings, casual conversation, small talk, unrelated knowledge) or improper (e.g., irrelevant, incomplete, offensive, or nonsensical).
-
-#             ### Guidelines:
-
-#             - Use `domain` for technical or operational queries related to:
-#             - Maintenance procedures (e.g., lubrication schedules, inspection protocols)
-#             - Equipment issues and diagnostics (e.g., “motor not starting”, “temperature too high”)
-#             - CMMS tasks (e.g., work order tracking, PM schedules)
-#             - Root cause analysis, checklists, technician duties
-#             - Any maintenance-related problem or question
-
-#             - Use `non-domain` for:
-#             - General or casual questions unrelated to maintenance
-#             - Chit-chat, greetings, jokes, or philosophical questions
-#             - Incomplete, random, or nonsensical input
-#             - Offensive or inappropriate queries
-
-#             ### Examples:
-
-#             Query: What is the maintenance interval for air compressors?
-#             Answer: domain
-
-#             Query: How do I fix vibration issues in the pump?
-#             Answer: domain
-
-#             Query: What is your name?
-#             Answer: non-domain
-
-#             Query: Good morning!
-#             Answer: non-domain
-
-#             Query: ajshdkashd?s
-#             Answer: non-domain
-
-#             Query: Suggest spare parts needed for preventive maintenance.
-#             Answer: domain
-
-#             Query: Machine is overheating and tripping repeatedly.
-#             Answer: domain
-
-#             Return only one of the two labels: `domain` or `non-domain`.
-#             """
-
-#     prompt = f"{system_prompt}\n\nQuery: {query}\nAnswer:"
-#     response = invoke_generative_model(client, prompt)
-#     # response = invoke_openai(prompt)
-#     return response
-    
-
-# async def process_query(query, doc_name, chat_history, db_name):
-#     logger.info(f"Input query: {query}")
-
-#     handler = str(query_handler(query)).strip().lower()
-#     print(f"Query handler: {handler}")
-
-#     if handler == "domain":
-#         # Domain-specific logic
-#         start_time_db = time.time()
-#         user_msg, images = await generate_response_with_text(query, doc_name, chat_history, db_name)
-#         end_time_db = time.time()
-#         print(f"Time taken for DB search: {end_time_db - start_time_db} seconds")
-
-#         if images:
-#             for image in images:
-#                 if not os.path.exists(image):
-#                     logger.error(f"Downloaded file is missing: {image}")
-#                     return None
-#         else:
-#             images = None
-
-        
-#         logger.info(f"System prompt along with context:\n{user_msg}")
-#         start_time = time.time()
-#         # result = stream_vision_converse(client, user_msg, images, query)
-#         result = stream_openai(user_msg,images,query)
-#         end_time = time.time()
-#         print(f"Time taken for model inference: {end_time - start_time} seconds")
-#         if images:
-#             logger.info(f"Images passed to vision model: {images}")
-
-        
-#     else:
-#         # General or non-domain logic
-#         result = chatbot.detect_intent(query)
-
-    
-#     return result
-
-
-
+    else:
+        # Non-domain: use chatbot intent detection for a regular synchronous response
+        # result = chatbot.detect_intent(query)
+        yield res
+        logger.info(f"Final response : {str(res)}")
