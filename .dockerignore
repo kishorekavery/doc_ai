@@ -1,11 +1,49 @@
-# .dockerignore
-.venv
-__pycache__/
-*.pyc
-*.pyo
-*.pyd
+# VCS
 .git
 .gitignore
-*.db
-*.sqlite3
-#.env
+
+# Python caches
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*.pyd
+
+# Virtualenv
+.venv/
+
+# Tool caches / test artifacts
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.coverage
+coverage.xml
+*.log
+
+#others
+._deprecated/
+.tests/
+
+# IDE/editor
+.vscode/
+.idea/
+
+# OS junk
+.DS_Store
+
+# Docker artifacts
+Dockerfile
+docker-compose*.yml
+
+#documents
+*.pdf
+*.doc
+*.docx
+*.xls
+*.xlsx
+*.ppt
+*.pptx
+
+#others
+s3_delete.py
+s3_folders.py

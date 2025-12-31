@@ -1,2 +1,0 @@
-gpt-5-nano # faster and cost efficient input - $0.05 output - $0.4
-gpt-5-mini # faster and quite high cost compared to nano input $0.25 output - $2

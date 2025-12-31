@@ -1,32 +1,33 @@
 import json
 import requests
-from doc_ai.features.llm.aws_api import s3client
+import pathlib
+import asyncio
+import sys
+sys.path.append(str(pathlib.Path(__file__).parent.parent))
+# from src.database.postgres import get_postgres_connection
+# from src.config.settings import TABLE_NAME, SCHEMA
 
 # --- Configuration ---
-API_URL = "http://127.0.0.1:8000/query"
-S3_BUCKET = "maintwizai"
-PRE_PREFIX = "apollo/"
-S3_PREFIX = f"{PRE_PREFIX}processed_pdfs/"
+API_URL = "http://127.0.0.1:8001/query"
 DATABASE_NAME = "apollo"
 
-# --- Initialize S3 client and get doc list ---
-s3_client = s3client()
-response = s3_client.list_objects_v2(Bucket=S3_BUCKET, Prefix=S3_PREFIX)
+# async def fetch_docs():
+#     db = await get_postgres_connection(DATABASE_NAME)
+#     if not db:
+#         print("Could not connect to database")
+#         sys.exit(1)
+        
+#     query = f"SELECT DISTINCT(doc_name) FROM {SCHEMA}.{TABLE_NAME};"
+#     try:
+#         rows = await db.fetch(query, DATABASE_NAME)
+#         return [row['doc_name'] for row in rows]
+#     finally:
+#         await db.close()
 
-available_docs = [
-    obj["Key"].split("/")[-1]
-    for obj in response.get("Contents", [])
-    if obj["Key"].endswith((".pdf", ".txt"))
-]
-
-
-# --- List of test queries ---
-import pandas as pd
-df = pd.read_csv("Testing Questions.csv")
-queries = df["Question"]
+# available_docs = asyncio.run(fetch_docs())
 
 # --- Run Q&A loop ---
-for idx, question in enumerate(queries, 1):
+def test(question):
     payload = {
         "user_input": question,
         "doc_names": [],
@@ -34,7 +35,7 @@ for idx, question in enumerate(queries, 1):
         "database_name": DATABASE_NAME
     }
 
-    print(f"\n🟡 Query {idx}: {question}")
+    print(f"\n🟡 Query : {question}")
     print("🔵 Answer:")
 
     response = requests.post(API_URL, json=payload, stream=True)
@@ -44,3 +45,7 @@ for idx, question in enumerate(queries, 1):
         full_response += word.decode("utf-8") + " "
 
     print(full_response.strip())
+    return full_response.strip()
+
+if __name__ == "__main__":
+    test("what is Tensor flow")

@@ -1,18 +1,21 @@
-# Use official Python image
 FROM python:3.12-slim
 
-# Set working directory
 WORKDIR /app
 
-# Copy all files
-COPY . /app
+# Install uv
+RUN pip install --no-cache-dir uv
+
+# Copy dependency files first
+COPY pyproject.toml uv.lock ./
 
 # Install dependencies
-RUN pip install --upgrade pip
-RUN pip install -r requirements.lock
+RUN uv sync --frozen
 
-# Expose ports for FastAPI (8001) and Streamlit (8501)
+# Copy application code
+COPY . .
+
 EXPOSE 8001 8501
 
-# Run both FastAPI and Streamlit together
-CMD ["bash", "-c", "uvicorn main:app --host 0.0.0.0 --port 8001 --reload & streamlit run ui.py --server.port 8501 --server.address 0.0.0.0 --server.baseUrlPath=/ui"]
+CMD ["uv", "run", "uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8001", "--reload","&","streamlit run src/web/ui.py --server.port 8501 --server.address 0.0.0.0 --server.baseUrlPath=/ui"]
+
+
