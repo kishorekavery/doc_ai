@@ -43,7 +43,3 @@ docker-compose*.yml
 *.xlsx
 *.ppt
 *.pptx
-
-#others
-s3_delete.py
-s3_folders.py

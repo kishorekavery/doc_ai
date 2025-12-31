@@ -27,8 +27,6 @@ pip-wheel-metadata/
 # Environment variables
 # ----------------------------
 .env
-.env.*
-!.env.example
 
 # ----------------------------
 # IDE / Editor settings
@@ -64,10 +62,4 @@ pip-wheel-metadata/
 # Jupyter / notebooks
 # ----------------------------
 .ipynb_checkpoints/
-
-# ----------------------------
-# Docker-related (keep Dockerfile, ignore local overrides)
-# ----------------------------
-.dockerignore
-docker-compose.override.yml
 
