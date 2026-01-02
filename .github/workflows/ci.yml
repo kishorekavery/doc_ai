@@ -28,7 +28,7 @@ jobs:
 
       - name: Start API and Run Tests (using prelive DB)
         env:
-          # Prelive DB (store these in GitHub Secrets)
+          # Prelive DB (store these in GitHub Environment/Repo Secrets)
           DB_USERNAME: ${{ secrets.PRELIVE_DB_USERNAME }}
           DB_PASSWORD: ${{ secrets.PRELIVE_DB_PASSWORD }}
           DB_HOST: ${{ secrets.PRELIVE_DB_HOST }}
@@ -51,22 +51,28 @@ jobs:
           uv run uvicorn src.web.api:app --host 127.0.0.1 --port 8001 &
 
           echo "Waiting for API to start..."
-          
+
           # Debug: Print env var status (safely)
           echo "Checking AWS Environment Variables:"
           if [ -z "$AWS_ACCESS_KEY" ]; then echo "AWS_ACCESS_KEY is empty/missing"; else echo "AWS_ACCESS_KEY is set"; fi
           if [ -z "$AWS_SECRET_KEY" ]; then echo "AWS_SECRET_KEY is empty/missing"; else echo "AWS_SECRET_KEY is set"; fi
           if [ -z "$AWS_S3_REGION" ]; then echo "AWS_S3_REGION is empty/missing"; else echo "AWS_S3_REGION is set"; fi
           if [ -z "$OPENAI_API_KEY" ]; then echo "OPENAI_API_KEY is empty/missing"; else echo "OPENAI_API_KEY is set"; fi
+
           timeout 30s bash -c 'until curl -fsS http://127.0.0.1:8001/health > /dev/null; do sleep 1; done'
 
           uv run pytest -q tests/test_api.py
+
+      # Optional: make uv cache pruning non-fatal if you add it yourself
+      - name: Prune uv cache (non-fatal)
+        run: uv cache prune || true
 
   docker:
     needs: test
     runs-on: ubuntu-latest
     environment: CI SECRETS
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
