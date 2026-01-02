@@ -8,6 +8,7 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    environment: CI SECRETS
 
     steps:
       - name: Checkout
@@ -32,7 +33,6 @@ jobs:
           DB_PASSWORD: ${{ secrets.PRELIVE_DB_PASSWORD }}
           DB_HOST: ${{ secrets.PRELIVE_DB_HOST }}
           DB_PORT: ${{ secrets.PRELIVE_DB_PORT }}
-          DB_NAME: ${{ secrets.PRELIVE_DB_NAME }}
           # Optional if your app supports it:
           # DB_SSLMODE: require
 
@@ -65,6 +65,7 @@ jobs:
   docker:
     needs: test
     runs-on: ubuntu-latest
+    environment: CI SECRETS
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     steps:
       - name: Checkout

@@ -2105,3 +2105,5 @@ TypeError: Span.set_attribute() missing 1 required positional argument: 'value'
 2026-01-02 11:25:04,756 | INFO | LLMService | llm_service.py:132 | openai_invoke | Token usage: {'completion_tokens': 34, 'prompt_tokens': 525, 'total_tokens': 559, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
 2026-01-02 11:48:56,599 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
 2026-01-02 11:51:04,924 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-02 13:25:13,915 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-02 13:52:24,846 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
