@@ -39,7 +39,6 @@ jobs:
           # Secrets
           AWS_ACCESS_KEY: ${{ secrets.AWS_ACCESS_KEY }}
           AWS_SECRET_KEY: ${{ secrets.AWS_SECRET_KEY }}
-          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
 
           # Configuration
@@ -52,6 +51,13 @@ jobs:
           uv run uvicorn src.web.api:app --host 127.0.0.1 --port 8001 &
 
           echo "Waiting for API to start..."
+          
+          # Debug: Print env var status (safely)
+          echo "Checking AWS Environment Variables:"
+          if [ -z "$AWS_ACCESS_KEY" ]; then echo "AWS_ACCESS_KEY is empty/missing"; else echo "AWS_ACCESS_KEY is set"; fi
+          if [ -z "$AWS_SECRET_KEY" ]; then echo "AWS_SECRET_KEY is empty/missing"; else echo "AWS_SECRET_KEY is set"; fi
+          if [ -z "$AWS_S3_REGION" ]; then echo "AWS_S3_REGION is empty/missing"; else echo "AWS_S3_REGION is set"; fi
+          if [ -z "$OPENAI_API_KEY" ]; then echo "OPENAI_API_KEY is empty/missing"; else echo "OPENAI_API_KEY is set"; fi
           timeout 30s bash -c 'until curl -fsS http://127.0.0.1:8001/health > /dev/null; do sleep 1; done'
 
           uv run pytest -q tests/test_api.py
