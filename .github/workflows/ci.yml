@@ -2,12 +2,13 @@ name: CI
 
 on:
   push:
-    branches: [ "main" ]
+    branches: ["main"]
   pull_request:
 
 jobs:
   test:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -24,14 +25,39 @@ jobs:
         run: |
           uv sync --locked --dev
 
-      - name: Run tests
+      - name: Start API and Run Tests (using prelive DB)
+        env:
+          # Prelive DB (store these in GitHub Secrets)
+          DB_USERNAME: ${{ secrets.PRELIVE_DB_USERNAME }}
+          DB_PASSWORD: ${{ secrets.PRELIVE_DB_PASSWORD }}
+          DB_HOST: ${{ secrets.PRELIVE_DB_HOST }}
+          DB_PORT: ${{ secrets.PRELIVE_DB_PORT }}
+          DB_NAME: ${{ secrets.PRELIVE_DB_NAME }}
+          # Optional if your app supports it:
+          # DB_SSLMODE: require
+
+          # Secrets
+          AWS_ACCESS_KEY: ${{ secrets.AWS_ACCESS_KEY }}
+          AWS_SECRET_KEY: ${{ secrets.AWS_SECRET_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+
+          # Configuration
+          AWS_REGION: ${{ secrets.AWS_REGION }}
+          AWS_S3_REGION: ${{ secrets.AWS_S3_REGION }}
+
+          OTEL_METRICS_EXPORTER: none
+          OTEL_LOGS_EXPORTER: none
         run: |
+          uv run uvicorn src.web.api:app --host 127.0.0.1 --port 8001 &
+
+          echo "Waiting for API to start..."
+          timeout 30s bash -c 'until curl -fsS http://127.0.0.1:8001/health > /dev/null; do sleep 1; done'
+
           uv run pytest -q tests/test_api.py
 
   docker:
     needs: test
     runs-on: ubuntu-latest
-    # Only push images on main branch pushes (not on PRs)
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     steps:
       - name: Checkout
@@ -53,5 +79,5 @@ jobs:
           file: ./Dockerfile
           push: true
           tags: |
-            ${{ secrets.DOCKERHUB_USERNAME }}/document_retriever:version:1.0.1
+            ${{ secrets.DOCKERHUB_USERNAME }}/document_retriever:1.0.1
             ${{ secrets.DOCKERHUB_USERNAME }}/document_retriever:${{ github.sha }}

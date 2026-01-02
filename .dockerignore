@@ -19,10 +19,15 @@ __pycache__/
 .coverage
 coverage.xml
 *.log
+logs/
 
-#others
-._deprecated/
-.tests/
+# Development artifacts
+rush/
+tests/
+notebooks/
+scripts/experimental/
+verify_logging.py
+*.pdf
 
 # IDE/editor
 .vscode/
@@ -35,8 +40,7 @@ coverage.xml
 Dockerfile
 docker-compose*.yml
 
-#documents
-*.pdf
+# Documents (Local dev artifacts)
 *.doc
 *.docx
 *.xls

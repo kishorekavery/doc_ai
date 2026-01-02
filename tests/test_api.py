@@ -1,51 +1,52 @@
-import json
+import pytest
 import requests
 import pathlib
-import asyncio
 import sys
-sys.path.append(str(pathlib.Path(__file__).parent.parent))
-# from src.database.postgres import get_postgres_connection
-# from src.config.settings import TABLE_NAME, SCHEMA
 
-# --- Configuration ---
-API_URL = "http://127.0.0.1:8001/query"
+# Add project root to path
+sys.path.append(str(pathlib.Path(__file__).parent.parent))
+
+# Configuration
+API_URL = "http://127.0.0.1:8001"
 DATABASE_NAME = "apollo"
 
-# async def fetch_docs():
-#     db = await get_postgres_connection(DATABASE_NAME)
-#     if not db:
-#         print("Could not connect to database")
-#         sys.exit(1)
-        
-#     query = f"SELECT DISTINCT(doc_name) FROM {SCHEMA}.{TABLE_NAME};"
-#     try:
-#         rows = await db.fetch(query, DATABASE_NAME)
-#         return [row['doc_name'] for row in rows]
-#     finally:
-#         await db.close()
+@pytest.fixture
+def api_base_url():
+    return API_URL
 
-# available_docs = asyncio.run(fetch_docs())
+def test_health_check(api_base_url):
+    """Verify the API is running and accessible."""
+    try:
+        response = requests.get(f"{api_base_url}/health")
+        assert response.status_code == 200, f"Health check failed: {response.text}"
+        assert response.json() == {"status": "ok"}
+    except requests.exceptions.ConnectionError:
+        pytest.fail("API is not running. Start it with 'uvicorn src.web.api:app --reload --port 8001'")
 
-# --- Run Q&A loop ---
-def test(question):
+def test_chat_query(api_base_url):
+    """Test the chat query endpoint with a sample question."""
+    question = "what is Tensor flow"
     payload = {
         "user_input": question,
         "doc_names": [],
-        "chat_history": [],  # No history
-        "database_name": DATABASE_NAME
+        "chat_history": [],
+        "database_name": DATABASE_NAME,
+        "tag": "document"  # Required field based on api.py definition
     }
 
-    print(f"\n🟡 Query : {question}")
-    print("🔵 Answer:")
-
-    response = requests.post(API_URL, json=payload, stream=True)
-    full_response = ""
-
-    for word in response.iter_lines():
-        full_response += word.decode("utf-8") + " "
-
-    print(full_response.strip())
-    return full_response.strip()
-
-if __name__ == "__main__":
-    test("what is Tensor flow")
+    try:
+        response = requests.post(f"{api_base_url}/query", json=payload, stream=True)
+        assert response.status_code == 200, f"Query failed with status {response.status_code}: {response.text}"
+        
+        full_response = ""
+        for line in response.iter_lines():
+            if line:
+                full_response += line.decode("utf-8") + " "
+        
+        # Verify we got some response back
+        # Note: If LLM is not configured/mocked, this might be short or an error message string
+        print(f"LLM Response: {full_response.strip()}")
+        assert len(full_response.strip()) > 0, "Received empty response from LLM"
+        
+    except requests.exceptions.ConnectionError:
+        pytest.fail("API connection failed. Ensure the server is running.")

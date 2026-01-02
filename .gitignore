@@ -12,6 +12,7 @@ __pycache__/
 coverage.xml
 htmlcov/
 *.log
+logs/
 
 # ----------------------------
 # Virtual environments
@@ -63,3 +64,7 @@ pip-wheel-metadata/
 # ----------------------------
 .ipynb_checkpoints/
 
+# ----------------------------
+# Project specific (Scratch/Temp)
+# ----------------------------
+rush/
