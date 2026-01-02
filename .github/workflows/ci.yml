@@ -8,6 +8,7 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    environment: "Configure DOCKERHUB_USERNAME"
 
     steps:
       - name: Checkout
@@ -58,6 +59,7 @@ jobs:
   docker:
     needs: test
     runs-on: ubuntu-latest
+    environment: "Configure DOCKERHUB_USERNAME"
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     steps:
       - name: Checkout
