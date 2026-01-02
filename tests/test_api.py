@@ -35,7 +35,7 @@ def test_chat_query(api_base_url):
     }
 
     try:
-        response = requests.post(f"{api_base_url}/query", json=payload, stream=True)
+        response = requests.post(f"{api_base_url}/query", json=payload)
         assert response.status_code == 200, f"Query failed with status {response.status_code}: {response.text}"
         
         full_response = ""
