@@ -2107,3 +2107,69 @@ TypeError: Span.set_attribute() missing 1 required positional argument: 'value'
 2026-01-02 11:51:04,924 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
 2026-01-02 13:25:13,915 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
 2026-01-02 13:52:24,846 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-02 15:00:20,316 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-02 15:00:20,986 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-02 15:00:23,682 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-02 15:00:23,982 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-02 15:00:24,483 | INFO | src.web.api | api.py:83 | query_endpoint | Received query: hi for docs=[] db=apollo tag=document
+2026-01-02 15:00:29,291 | INFO | LLMService | llm_service.py:132 | openai_invoke | Token usage: {'completion_tokens': 21, 'prompt_tokens': 522, 'total_tokens': 543, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-01-02 15:02:17,108 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-02 15:02:17,935 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-02 15:02:33,346 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-02 15:02:33,624 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-02 15:02:33,800 | INFO | src.web.api | api.py:83 | query_endpoint | Received query: Hi what is apple for docs=[] db=apollo tag=document
+2026-01-02 15:02:36,297 | INFO | LLMService | llm_service.py:132 | openai_invoke | Token usage: {'completion_tokens': 51, 'prompt_tokens': 525, 'total_tokens': 576, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-01-02 15:04:30,172 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-02 15:04:31,130 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-02 15:05:03,380 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-02 15:05:06,787 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-02 15:05:07,453 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-02 15:05:13,152 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-02 15:05:13,395 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-02 15:05:13,553 | INFO | src.web.api | api.py:83 | query_endpoint | Received query: hi for docs=[] db=apollo tag=document
+2026-01-02 15:05:16,542 | INFO | LLMService | llm_service.py:132 | openai_invoke | Token usage: {'completion_tokens': 21, 'prompt_tokens': 522, 'total_tokens': 543, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-01-02 15:06:51,118 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-02 15:06:51,618 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-02 15:09:48,782 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-02 15:09:49,115 | INFO | src.web.api | api.py:83 | query_endpoint | Received query: hi for docs=[] db=apollo tag=document
+2026-01-02 15:09:50,496 | INFO | LLMService | llm_service.py:132 | openai_invoke | Token usage: {'completion_tokens': 21, 'prompt_tokens': 522, 'total_tokens': 543, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-01-02 15:11:12,607 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-02 15:11:13,042 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-02 15:11:13,259 | INFO | src.web.api | api.py:83 | query_endpoint | Received query: hi for docs=[] db=apollo tag=document
+2026-01-02 15:11:15,306 | INFO | LLMService | llm_service.py:132 | openai_invoke | Token usage: {'completion_tokens': 21, 'prompt_tokens': 522, 'total_tokens': 543, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-01-02 15:52:25,668 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-02 15:52:32,629 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-02 15:52:33,265 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-02 15:52:33,582 | INFO | src.web.api | api.py:83 | query_endpoint | Received query: hi for docs=[] db=apollo tag=document
+2026-01-02 15:52:35,923 | INFO | LLMService | llm_service.py:132 | openai_invoke | Token usage: {'completion_tokens': 21, 'prompt_tokens': 522, 'total_tokens': 543, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-01-02 15:52:55,641 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-02 15:52:56,646 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-02 15:52:59,926 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-02 15:53:00,246 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-02 15:53:21,739 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-02 15:53:22,400 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-02 15:53:27,425 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-02 15:53:27,821 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-02 15:53:31,290 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-02 15:53:32,035 | INFO | src.web.api | api.py:83 | query_endpoint | Received query: hi for docs=[] db=apollo tag=document
+2026-01-02 15:53:33,639 | INFO | LLMService | llm_service.py:132 | openai_invoke | Token usage: {'completion_tokens': 21, 'prompt_tokens': 522, 'total_tokens': 543, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-01-02 15:55:58,778 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-02 15:56:24,988 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-02 15:56:38,627 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-02 15:56:39,136 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-02 15:56:56,379 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-02 15:56:56,850 | INFO | src.web.api | api.py:83 | query_endpoint | Received query: hi for docs=[] db=apollo tag=document
+2026-01-02 15:57:00,460 | INFO | LLMService | llm_service.py:132 | openai_invoke | Token usage: {'completion_tokens': 21, 'prompt_tokens': 522, 'total_tokens': 543, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-01-02 15:57:00,713 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-02 15:57:00,974 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-02 15:57:04,676 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-02 15:57:04,964 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-02 15:57:05,108 | INFO | src.web.api | api.py:83 | query_endpoint | Received query: hi for docs=[] db=apollo tag=document
+2026-01-02 15:57:06,265 | INFO | LLMService | llm_service.py:132 | openai_invoke | Token usage: {'completion_tokens': 21, 'prompt_tokens': 522, 'total_tokens': 543, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-01-02 15:59:14,758 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-02 15:59:52,195 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-02 15:59:52,649 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-02 16:00:08,278 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-02 16:00:08,652 | INFO | src.web.api | api.py:83 | query_endpoint | Received query: hi for docs=[] db=apollo tag=document
+2026-01-02 16:00:10,789 | INFO | LLMService | llm_service.py:132 | openai_invoke | Token usage: {'completion_tokens': 21, 'prompt_tokens': 522, 'total_tokens': 543, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-01-02 16:07:25,541 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client

@@ -4,10 +4,10 @@
 import os
 os.environ["OTEL_METRICS_EXPORTER"] = "none"
 os.environ["OTEL_LOGS_EXPORTER"] = "none"
+os.environ["PHOENIX_API_KEY"] = os.getenv("PHOENIX_API_KEY", "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiJBcGlLZXk6MyJ9.DuMr2DdcS-DhtgWjF8h7slSFE1AN6krBRX8TjxViZPY")
 
 import sys
 import pathlib
-
 sys.path.append(str(pathlib.Path(__file__).parent.parent.parent))
 
 # ================================
@@ -30,6 +30,7 @@ from opentelemetry.metrics import NoOpMeterProvider
 from opentelemetry.trace import SpanKind, Status, StatusCode
 from opentelemetry.trace import get_current_span,set_span_in_context
 from src.config.settings import COLLECTOR_ENDPOINT,COLLECTOR_PROJECT_NAME
+from opentelemetry.sdk.trace.export import BatchSpanProcessor
 
 from phoenix.otel import register
 from openinference.semconv.trace import (
@@ -41,10 +42,21 @@ from openinference.instrumentation.openai import OpenAIInstrumentor
 metrics.set_meter_provider(NoOpMeterProvider())
 
 # Register Phoenix tracer
+from opentelemetry.exporter.otlp.proto.http.trace_exporter import OTLPSpanExporter
+from opentelemetry.sdk.trace.export import BatchSpanProcessor
+
 tracer_provider = register(
     endpoint=COLLECTOR_ENDPOINT,
-    project_name=COLLECTOR_PROJECT_NAME,
+    project_name=COLLECTOR_PROJECT_NAME
 )
+
+api_key = os.getenv("PHOENIX_API_KEY")
+headers = {"Authorization": f"Bearer {api_key}"} if api_key else {}
+
+tracer_provider.add_span_processor(BatchSpanProcessor(OTLPSpanExporter(
+    endpoint=COLLECTOR_ENDPOINT,
+    headers=headers
+)))
 
 trace.set_tracer_provider(tracer_provider)
 
@@ -107,8 +119,6 @@ def download_s3_image_to_local(s3_uri: str) -> Optional[str]:
 # ================================
 # INTENT CLASSIFICATION
 # ================================
-
-
 
 def query_handler(query: str, ctx):
     """

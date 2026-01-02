@@ -22,8 +22,8 @@ export OTEL_METRICS_EXPORTER=none
 export OTEL_LOGS_EXPORTER=none
 
 # Redirect any default OTLP exporters to Phoenix (port 6006)
-export OTEL_EXPORTER_OTLP_ENDPOINT="http://localhost:6006"
-export OTEL_EXPORTER_OTLP_TRACES_ENDPOINT="http://localhost:6006/v1/traces"
+export OTEL_EXPORTER_OTLP_ENDPOINT="http://maintverse.com:6006"
+export OTEL_EXPORTER_OTLP_TRACES_ENDPOINT="http://maintverse.com:6006/v1/traces"
 
 # Start Backend
 echo "Starting FastAPI Backend on port 8001..."

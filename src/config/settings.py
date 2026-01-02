@@ -36,6 +36,7 @@ GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-1.5")
 COLLECTOR_PROJECT_NAME = "async-mw-doc"
 COLLECTOR_ENDPOINT="http://maintverse.com:6006/v1/traces"
 COLLECTOR_ENDPOINT_LOCAL = "http://localhost:6006/v1/traces"
+COLLECTOR_API_KEY = os.getenv("COLLECTOR_API_KEY")
 
 TOP_K = 8
 
