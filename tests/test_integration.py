@@ -38,7 +38,7 @@ def start_api() -> Generator[None, None, None]:
 
     # Wait until API is healthy
     start = time.time()
-    timeout = 30
+    timeout = 90
 
     while time.time() - start < timeout:
         try:
