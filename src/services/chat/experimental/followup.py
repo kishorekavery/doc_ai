@@ -1,5 +1,5 @@
 from sentence_transformers import util
-from src.features.llm.llm_service import LLMService
+from src.services.llm.llm_service import LLMService
 llm = LLMService()
 
 

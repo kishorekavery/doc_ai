@@ -1,8 +1,12 @@
-from src.config.settings import AWS_ACCESS_KEY, AWS_SECRET_KEY, AWS_S3_REGION
+#import standard library
+import os
 import boto3
+from src.config.settings import AWS_ACCESS_KEY, AWS_SECRET_KEY, AWS_S3_REGION
 from src.config.log import get_logger
+
 logger = get_logger(__name__)
 
+#s3 client
 def s3client():
     if not all([AWS_ACCESS_KEY, AWS_SECRET_KEY, AWS_S3_REGION]):
         raise EnvironmentError("Missing one or more AWS environment variables: AWS_ACCESS_KEY, AWS_SECRET_KEY, AWS_S3_REGION")
@@ -14,6 +18,7 @@ def s3client():
         region_name= AWS_S3_REGION
     )
 
+#-----------------------------------------------------------------------------------------------------------------------------------------------
 # import spacy
 # import random
 # import re

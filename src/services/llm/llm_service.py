@@ -23,8 +23,6 @@ from src.config.settings import (
     LLAMA_MODEL
 )
 
-
-
 class LLMService:
     """
     Unified LLM Service
@@ -37,7 +35,6 @@ class LLMService:
         self._bedrock_client = None
 
     #Common utils
-
     @staticmethod
     def _load_image_as_data_url(
         path: str, resize: tuple = (512, 512)
@@ -78,6 +75,8 @@ class LLMService:
 
         if image_paths:
             for path in image_paths:
+                if not path:
+                    continue
                 content.append({
                     "type": "image_url",
                     "image_url": {

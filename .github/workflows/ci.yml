@@ -24,13 +24,10 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install uv
 
-      - name: Install dependencies (uv)
-        run: |
-          uv sync --locked --dev
-
-      - name: Start API and Run Tests (using prelive DB)
+      - name: Run API and Tests via script (using prelive DB)
         env:
           # Prelive DB (store these in GitHub Environment/Repo Secrets)
+
           DB_USERNAME: ${{ secrets.PRELIVE_DB_USERNAME }}
           DB_PASSWORD: ${{ secrets.PRELIVE_DB_PASSWORD }}
           DB_HOST: ${{ secrets.PRELIVE_DB_HOST }}
@@ -48,24 +45,23 @@ jobs:
           OTEL_METRICS_EXPORTER: none
           OTEL_LOGS_EXPORTER: none
         run: |
-          uv run uvicorn src.web.api:app --host 127.0.0.1 --port 8001 &
+          uv run python tests/run_test.pyapi:app --host 127.0.0.1 --port 8001 &
+          API_PID=$!
+          echo "API started with PID $API_PID"
 
-          echo "Waiting for API to start..."
+          # Wait for health endpoint
+          timeout 30s bash -c 'until curl -fsS http://127.0.0.1:8001/health > /dev/null; do sleep 1; done' || {
+            echo "API did not become healthy in time"; kill $API_PID; exit 1;
+          }
+          echo "API is healthy, running tests..."
 
-          # Debug: Print env var status (safely)
-          echo "Checking AWS Environment Variables:"
-          if [ -z "$AWS_ACCESS_KEY" ]; then echo "AWS_ACCESS_KEY is empty/missing"; else echo "AWS_ACCESS_KEY is set"; fi
-          if [ -z "$AWS_SECRET_KEY" ]; then echo "AWS_SECRET_KEY is empty/missing"; else echo "AWS_SECRET_KEY is set"; fi
-          if [ -z "$AWS_S3_REGION" ]; then echo "AWS_S3_REGION is empty/missing"; else echo "AWS_S3_REGION is set"; fi
-          if [ -z "$OPENAI_API_KEY" ]; then echo "OPENAI_API_KEY is empty/missing"; else echo "OPENAI_API_KEY is set"; fi
+          # Run full test suite
+          uv run pytest -q
+          TEST_EXIT=$?
 
-          timeout 30s bash -c 'until curl -fsS http://127.0.0.1:8001/health > /dev/null; do sleep 1; done'
-
-          uv run pytest -q tests/test_api.py
-
-      # Optional: make uv cache pruning non-fatal if you add it yourself
-      - name: Prune uv cache (non-fatal)
-        run: uv cache prune || true
+          # Stop API
+          kill $API_PID || true
+          exit $TEST_EXIT
 
   docker:
     needs: test
@@ -93,5 +89,5 @@ jobs:
           file: ./Dockerfile
           push: true
           tags: |
-            ${{ secrets.DOCKERHUB_USERNAME }}/document_retriever:1.0.1
+            ${{ secrets.DOCKERHUB_USERNAME }}/document_retriever:1.0.2
             ${{ secrets.DOCKERHUB_USERNAME }}/document_retriever:${{ github.sha }}

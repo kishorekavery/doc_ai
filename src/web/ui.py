@@ -1,39 +1,18 @@
 import streamlit as st
-import json
 import asyncio
 import requests
 import sys
 from pathlib import Path
-from src.database.postgres import get_postgres_connection
-from src.config.settings import TABLE_NAME, SCHEMA
-
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(PROJECT_ROOT))
+from src.db.postgres import get_postgres_connection
+from src.config.settings import TABLE_NAME, SCHEMA
+from src.services.chat.utils import s3client
 
-from src.features.chat.utils import s3client
 
 # Configure Streamlit page
 st.set_page_config(page_title="Chatbot", layout="centered")
 st.title("💬 MaintWiz AI Assistant")
-
-# Define S3 bucket details
-S3_BUCKET = "maintwizai"    
-PRE_PREFIX = "apollo/"
-S3_PREFIX = f"{PRE_PREFIX}processed_pdfs/"
-# Initialize S3 client
-s3_client = s3client()
-
-# def list_s3_pdfs(bucket, prefix):
-#     """List PDFs and text files from an S3 bucket"""
-#     response = s3_client.list_objects_v2(Bucket=bucket, Prefix=prefix)
-#     return [
-#         obj["Key"].split("/")[-1]
-#         for obj in response.get("Contents", [])
-#         if obj["Key"].endswith((".pdf", ".txt"))
-#     ]
-
-# # Get available documents
-# available_pdfs = list_s3_pdfs(S3_BUCKET, S3_PREFIX)
 
 async def get_available_pdfs(db_name):
     conn = await get_postgres_connection(db_name)

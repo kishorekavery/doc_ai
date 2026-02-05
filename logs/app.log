@@ -2173,3 +2173,420 @@ TypeError: Span.set_attribute() missing 1 required positional argument: 'value'
 2026-01-02 16:00:08,652 | INFO | src.web.api | api.py:83 | query_endpoint | Received query: hi for docs=[] db=apollo tag=document
 2026-01-02 16:00:10,789 | INFO | LLMService | llm_service.py:132 | openai_invoke | Token usage: {'completion_tokens': 21, 'prompt_tokens': 522, 'total_tokens': 543, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
 2026-01-02 16:07:25,541 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-06 17:03:31,326 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-06 17:06:07,622 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-06 17:42:18,224 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-06 18:11:37,202 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-06 18:20:28,059 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-06 18:20:55,624 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-06 18:20:56,316 | INFO | LLMService | llm_service.py:132 | openai_invoke | Token usage: {'total_tokens': 10}
+2026-01-06 18:23:06,059 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-06 18:23:06,429 | INFO | LLMService | llm_service.py:132 | openai_invoke | Token usage: {'total_tokens': 10}
+2026-01-06 18:36:21,482 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-06 18:36:21,767 | INFO | LLMService | llm_service.py:132 | openai_invoke | Token usage: {'total_tokens': 10}
+2026-01-06 18:36:48,767 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-06 18:36:49,000 | INFO | LLMService | llm_service.py:132 | openai_invoke | Token usage: {'total_tokens': 10}
+2026-01-06 18:38:07,718 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-06 18:38:07,968 | INFO | LLMService | llm_service.py:132 | openai_invoke | Token usage: {'total_tokens': 10}
+2026-01-06 18:39:36,218 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-06 18:39:36,505 | INFO | LLMService | llm_service.py:132 | openai_invoke | Token usage: {'total_tokens': 10}
+2026-01-06 18:53:35,946 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-06 18:53:36,227 | INFO | LLMService | llm_service.py:132 | openai_invoke | Token usage: {'total_tokens': 10}
+2026-01-06 18:54:31,343 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-06 18:54:31,968 | INFO | LLMService | llm_service.py:132 | openai_invoke | Token usage: {'total_tokens': 10}
+2026-01-06 18:59:47,175 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-06 19:00:36,532 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-06 19:00:53,266 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-06 19:00:53,480 | INFO | src.web.api | api.py:83 | query_endpoint | Received query: What is TensorFlow? for docs=[] db= tag=document
+2026-01-06 19:00:55,536 | INFO | LLMService | llm_service.py:132 | openai_invoke | Token usage: {'completion_tokens': 49, 'prompt_tokens': 525, 'total_tokens': 574, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-01-06 19:00:55,561 | INFO | LLMService | llm_service.py:132 | openai_invoke | Token usage: {'total_tokens': 10}
+2026-01-06 19:18:52,655 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-06 19:18:53,329 | INFO | LLMService | llm_service.py:132 | openai_invoke | Token usage: {'total_tokens': 10}
+2026-01-07 10:11:58,809 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-07 10:12:15,794 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-07 10:12:16,002 | INFO | src.web.api | api.py:83 | query_endpoint | Received query: What is TensorFlow? for docs=[] db= tag=document
+2026-01-07 10:12:18,246 | INFO | LLMService | llm_service.py:132 | openai_invoke | Token usage: {'completion_tokens': 33, 'prompt_tokens': 525, 'total_tokens': 558, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-01-07 10:12:18,299 | INFO | LLMService | llm_service.py:132 | openai_invoke | Token usage: {'total_tokens': 10}
+2026-01-07 12:37:35,369 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-07 12:40:57,437 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-07 12:40:57,791 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-07 12:40:59,254 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-07 12:41:14,191 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-07 12:41:14,456 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-07 12:41:26,848 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-07 12:41:27,103 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-07 12:41:38,989 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-07 12:41:39,237 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-07 12:52:52,990 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-07 12:55:55,089 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-07 12:55:55,569 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-07 12:56:00,308 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-07 12:56:00,572 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-07 12:56:00,798 | INFO | src.web.api | api.py:31 | query_endpoint | Received query: hi for docs=[] db=apollo tag=document
+2026-01-07 12:56:04,663 | INFO | LLMService | llm_service.py:132 | openai_invoke | Token usage: {'completion_tokens': 21, 'prompt_tokens': 522, 'total_tokens': 543, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-01-07 12:56:20,518 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-07 12:56:20,817 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-07 12:56:25,267 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-07 12:56:25,550 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-07 12:56:26,668 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-07 12:56:26,881 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-07 12:57:05,069 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-07 12:57:05,460 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-07 12:57:05,878 | INFO | src.web.api | api.py:31 | query_endpoint | Received query: what are the remedies for the ram failed to down for docs=['CBU Mixing HF 440 HPP.pdf'] db=apollo tag=document
+2026-01-07 12:57:08,003 | INFO | LLMService | llm_service.py:132 | openai_invoke | Token usage: {'completion_tokens': 11, 'prompt_tokens': 531, 'total_tokens': 542, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-01-07 12:57:10,204 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-07 12:57:10,577 | ERROR | src.web.api | api.py:55 | event_stream | Error in streaming pipeline: 'NoneType' object has no attribute 'read'
+Traceback (most recent call last):
+  File "/app/.venv/lib/python3.12/site-packages/PIL/Image.py", line 3519, in open
+    fp.seek(0)
+    ^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'seek'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/app/src/web/api.py", line 42, in event_stream
+    async for chunk in process_query(
+  File "/app/src/features/chat/service.py", line 278, in process_query
+    for chunk in llm.openai_stream(
+                 ^^^^^^^^^^^^^^^^^^
+  File "/app/src/features/llm/llm_service.py", line 84, in openai_stream
+    "url": self._load_image_as_data_url(path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/src/features/llm/llm_service.py", line 46, in _load_image_as_data_url
+    with Image.open(path) as img:
+         ^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.12/site-packages/PIL/Image.py", line 3521, in open
+    fp = io.BytesIO(fp.read())
+                    ^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'read'
+2026-01-07 13:01:06,193 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-07 13:01:46,635 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-07 13:02:36,908 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-07 13:02:40,367 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-07 13:02:44,455 | INFO | src.web.api | api.py:31 | query_endpoint | Received query: what are the remedies for the ram failed to down
+ for docs=['CBU Mixing HF 440 HPP.pdf'] db=apollo tag=document
+2026-01-07 13:03:03,968 | INFO | LLMService | llm_service.py:134 | openai_invoke | Token usage: {'completion_tokens': 11, 'prompt_tokens': 531, 'total_tokens': 542, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-01-07 13:03:06,329 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-08 05:28:23,003 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-08 05:28:41,211 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-08 06:05:51,086 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-08 06:06:18,935 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-08 06:06:19,747 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-08 06:06:25,955 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-08 06:06:26,264 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-08 06:08:14,203 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-08 06:08:14,613 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-08 06:12:30,338 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-08 06:12:30,606 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-08 06:12:30,814 | INFO | src.web.api | api.py:31 | query_endpoint | Received query: Explain the concepts of Ram Failed to Down for docs=['CBU Mixing HF 440 HPP.pdf'] db=apollo tag=document
+2026-01-08 06:12:33,702 | INFO | LLMService | llm_service.py:134 | openai_invoke | Token usage: {'completion_tokens': 11, 'prompt_tokens': 529, 'total_tokens': 540, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-01-08 06:12:35,220 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-08 07:06:04,154 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-08 07:06:53,888 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-08 07:06:54,441 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-08 07:06:58,060 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-08 07:06:58,402 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-08 07:07:08,094 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-08 07:07:08,391 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-08 07:07:08,582 | INFO | src.web.api | api.py:31 | query_endpoint | Received query: reason for ram failed down for docs=['CBU Mixing HF 440 HPP.pdf'] db=apollo tag=document
+2026-01-08 07:07:10,682 | INFO | LLMService | llm_service.py:134 | openai_invoke | Token usage: {'completion_tokens': 11, 'prompt_tokens': 526, 'total_tokens': 537, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-01-08 07:07:12,519 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-08 07:10:02,247 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-08 07:10:15,155 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-08 07:10:15,477 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-08 07:10:15,613 | INFO | src.web.api | api.py:31 | query_endpoint | Received query: What is DRA port ? for docs=['CBU Mixing HF 440 HPP.pdf'] db=apollo tag=document
+2026-01-08 07:10:18,427 | INFO | LLMService | llm_service.py:134 | openai_invoke | Token usage: {'completion_tokens': 44, 'prompt_tokens': 526, 'total_tokens': 570, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-01-08 07:10:55,325 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-08 07:10:55,614 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-08 07:10:55,754 | INFO | src.web.api | api.py:31 | query_endpoint | Received query: What is DRA port in RAM Failure for docs=['CBU Mixing HF 440 HPP.pdf'] db=apollo tag=document
+2026-01-08 07:10:59,259 | INFO | LLMService | llm_service.py:134 | openai_invoke | Token usage: {'completion_tokens': 11, 'prompt_tokens': 529, 'total_tokens': 540, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-01-08 07:11:00,813 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-08 07:26:29,400 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-08 07:28:05,988 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-08 07:28:15,626 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-08 07:36:36,038 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-08 07:36:36,678 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-08 07:36:37,615 | INFO | src.web.api | api.py:31 | query_endpoint | Received query: What is the sequence of Ram down operation for docs=['CBU Mixing HF 440 HPP.pdf'] db=apollo tag=document
+2026-01-08 07:36:39,280 | INFO | LLMService | llm_service.py:134 | openai_invoke | Token usage: {'completion_tokens': 11, 'prompt_tokens': 529, 'total_tokens': 540, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-01-08 07:36:40,855 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-08 07:50:21,627 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-08 07:50:21,958 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-08 07:50:22,218 | INFO | src.web.api | api.py:31 | query_endpoint | Received query: how to confirm, "RAM failed to down" for docs=['CBU Mixing HF 440 HPP.pdf'] db=apollo tag=document
+2026-01-08 07:50:23,834 | INFO | LLMService | llm_service.py:134 | openai_invoke | Token usage: {'completion_tokens': 11, 'prompt_tokens': 530, 'total_tokens': 541, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-01-08 07:50:25,490 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-08 07:52:47,572 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-08 07:52:47,903 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-08 07:52:48,041 | INFO | src.web.api | api.py:31 | query_endpoint | Received query: Troubleshooting steps of ram failed down  for docs=['CBU Mixing HF 440 HPP.pdf'] db=apollo tag=document
+2026-01-08 07:52:49,960 | INFO | LLMService | llm_service.py:134 | openai_invoke | Token usage: {'completion_tokens': 11, 'prompt_tokens': 528, 'total_tokens': 539, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-01-08 07:52:50,489 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-08 09:55:40,526 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-09 18:01:17,852 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-09 18:01:18,804 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-09 18:01:22,501 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-09 18:01:22,950 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-09 18:01:25,741 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-09 18:01:26,733 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-09 18:01:26,955 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-09 18:01:30,045 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-09 18:01:30,251 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-09 18:01:32,469 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-09 18:01:32,635 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-09 18:01:33,787 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-09 18:01:33,950 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-09 18:02:16,256 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-09 18:02:17,184 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-09 18:04:22,529 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-09 18:04:23,382 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-09 18:04:26,805 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-09 18:04:27,082 | INFO | src.web.api | api.py:31 | query_endpoint | Received query: what is ram failure  for docs=['CBU Mixing HF 440 HPP.pdf'] db=apollo tag=document
+2026-01-09 18:04:32,000 | INFO | LLMService | llm_service.py:134 | openai_invoke | Token usage: {'completion_tokens': 11, 'prompt_tokens': 525, 'total_tokens': 536, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-01-09 18:04:33,547 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-09 18:07:54,884 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-09 18:13:52,090 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-09 18:13:52,902 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-09 18:21:50,755 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-09 18:21:58,857 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-09 18:22:09,489 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-09 18:23:36,820 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-09 18:23:36,846 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-09 18:23:37,515 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-09 18:23:53,405 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-09 18:23:54,171 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-09 18:23:54,401 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-09 18:23:57,946 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-09 18:23:58,232 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-09 18:24:08,040 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-09 18:24:08,286 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-09 18:24:08,450 | INFO | src.web.api | api.py:31 | query_endpoint | Received query: What is ram failure  for docs=['CBU Mixing HF 440 HPP.pdf'] db=apollo tag=document
+2026-01-09 18:24:10,682 | INFO | LLMService | llm_service.py:134 | openai_invoke | Token usage: {'completion_tokens': 11, 'prompt_tokens': 525, 'total_tokens': 536, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-01-09 18:24:12,197 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-09 18:29:13,165 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-09 18:29:26,276 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-09 18:29:26,543 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-09 18:29:28,387 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-09 18:29:28,664 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-09 18:29:30,764 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-09 18:29:31,109 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-09 18:29:31,199 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-09 18:29:38,733 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-09 18:29:39,098 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-09 18:29:51,271 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-09 18:29:51,705 | INFO | src.web.api | api.py:31 | query_endpoint | Received query: What is RAM failure Down for docs=['CBU Mixing HF 440 HPP.pdf'] db=apollo tag=document
+2026-01-09 18:29:56,534 | INFO | LLMService | llm_service.py:134 | openai_invoke | Token usage: {'completion_tokens': 11, 'prompt_tokens': 526, 'total_tokens': 537, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-01-09 18:29:57,998 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-09 18:30:48,503 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-09 18:30:48,948 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-09 18:30:52,062 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-09 18:31:05,200 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-09 18:31:05,503 | INFO | src.web.api | api.py:31 | query_endpoint | Received query: what is ram failure down for docs=['CBU Mixing HF 440 HPP.pdf'] db=apollo tag=document
+2026-01-09 18:31:07,484 | INFO | LLMService | llm_service.py:134 | openai_invoke | Token usage: {'completion_tokens': 11, 'prompt_tokens': 526, 'total_tokens': 537, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-01-09 18:31:09,085 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-09 18:32:44,712 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-09 18:33:19,025 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-09 18:33:43,571 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-09 18:33:43,942 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-09 18:33:46,592 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-09 18:34:00,648 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-09 18:34:17,017 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-09 18:34:17,498 | INFO | src.web.api | api.py:31 | query_endpoint | Received query: ram failure down for docs=['CBU Mixing HF 440 HPP.pdf'] db=apollo tag=document
+2026-01-09 18:34:18,990 | INFO | LLMService | llm_service.py:134 | openai_invoke | Token usage: {'completion_tokens': 11, 'prompt_tokens': 524, 'total_tokens': 535, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-01-09 18:34:20,699 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-09 18:35:07,334 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-09 18:47:52,395 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-09 18:47:52,704 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-09 18:47:52,855 | INFO | src.web.api | api.py:31 | query_endpoint | Received query: - Do I need to check the pump if the ram is stuck? for docs=['CBU Mixing HF 440 HPP.pdf'] db=apollo tag=document
+2026-01-09 18:47:55,280 | INFO | LLMService | llm_service.py:134 | openai_invoke | Token usage: {'completion_tokens': 11, 'prompt_tokens': 534, 'total_tokens': 545, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-01-09 18:47:56,615 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-09 18:48:37,297 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-09 18:48:52,222 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-09 20:20:09,149 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-09 20:20:09,491 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-09 20:20:09,861 | INFO | src.web.api | api.py:31 | query_endpoint | Received query: Can low voltage stop the ram from moving? for docs=['CBU Mixing HF 440 HPP.pdf'] db=apollo tag=document
+2026-01-09 20:20:12,797 | INFO | LLMService | llm_service.py:134 | openai_invoke | Token usage: {'completion_tokens': 11, 'prompt_tokens': 529, 'total_tokens': 540, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-01-09 20:20:14,111 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-10 13:20:59,560 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-10 13:21:13,157 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-10 15:16:58,089 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-10 15:17:14,052 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-10 15:17:40,177 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-10 15:17:48,205 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-10 15:17:50,068 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-10 15:18:04,795 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-10 15:18:07,623 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-10 15:18:48,285 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-10 15:18:53,651 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-10 15:19:04,306 | INFO | src.web.api | api.py:31 | query_endpoint | Received query: Explain about lubricant systems  for docs=['Mix Manual 11 12 14.pdf'] db=apollo tag=document
+2026-01-10 15:19:06,386 | INFO | LLMService | llm_service.py:134 | openai_invoke | Token usage: {'completion_tokens': 11, 'prompt_tokens': 525, 'total_tokens': 536, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-01-10 15:19:13,621 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-10 17:57:21,400 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-10 17:57:33,343 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-10 18:11:38,911 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-10 18:11:52,406 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-10 18:41:10,575 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-10 19:03:49,714 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-10 19:03:50,092 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-10 19:05:06,137 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-10 19:05:06,337 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-10 19:18:31,966 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-10 19:18:32,183 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-10 19:18:32,385 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-10 19:18:35,969 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-10 19:18:36,145 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-10 19:18:39,576 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-10 19:18:41,152 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-10 19:18:41,342 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-10 19:18:42,513 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-10 19:18:44,686 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-10 19:18:46,991 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-10 19:18:57,019 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-10 19:18:57,218 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-10 19:18:57,994 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-10 19:18:58,162 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-10 19:18:58,171 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-10 19:18:58,354 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-10 19:18:59,179 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-10 19:18:59,363 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-10 19:19:42,333 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-10 19:19:42,536 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-10 19:19:42,659 | INFO | src.web.api | api.py:31 | query_endpoint | Received query: How do I know if oil is actually flowing or not? for docs=['CBU Mixing HF 440 HPP.pdf'] db=apollo tag=document
+2026-01-10 19:19:44,452 | INFO | LLMService | llm_service.py:134 | openai_invoke | Token usage: {'completion_tokens': 11, 'prompt_tokens': 532, 'total_tokens': 543, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-01-10 19:19:46,248 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-10 19:29:02,459 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-10 19:29:09,886 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-10 19:29:16,480 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-10 19:30:08,968 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-10 19:30:09,365 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-10 19:30:09,605 | INFO | src.web.api | api.py:31 | query_endpoint | Received query: Can low voltage stop the ram from moving? for docs=['CBU Mixing HF 440 HPP.pdf'] db=apollo tag=document
+2026-01-10 19:30:11,894 | INFO | LLMService | llm_service.py:134 | openai_invoke | Token usage: {'completion_tokens': 11, 'prompt_tokens': 529, 'total_tokens': 540, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-01-10 19:30:13,734 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-10 19:42:01,691 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-10 19:42:13,183 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-10 19:42:41,958 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-10 19:42:42,273 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-10 19:42:42,411 | INFO | src.web.api | api.py:31 | query_endpoint | Received query: Is the problem electrical or hydraulic? for docs=['CBU Mixing HF 440 HPP.pdf'] db=apollo tag=document
+2026-01-10 19:42:43,914 | INFO | LLMService | llm_service.py:134 | openai_invoke | Token usage: {'completion_tokens': 11, 'prompt_tokens': 527, 'total_tokens': 538, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-01-10 19:42:45,999 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-10 19:42:46,441 | ERROR | src.web.api | api.py:55 | event_stream | Error in streaming pipeline: 'pdf_url'
+Traceback (most recent call last):
+  File "/Users/maintwiz/Downloads/Document_retriver/src/web/api.py", line 42, in event_stream
+    async for chunk in process_query(
+  File "/Users/maintwiz/Downloads/Document_retriver/src/features/chat/service.py", line 248, in process_query
+    user_prompt, images = await generate_response_with_text(
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/maintwiz/Downloads/Document_retriver/src/features/chat/service.py", line 183, in generate_response_with_text
+    user_prompt = prompt_template.format(
+                  ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/maintwiz/Downloads/Document_retriver/.venv/lib/python3.12/site-packages/langchain_core/prompts/prompt.py", line 186, in format
+    return DEFAULT_FORMATTER_MAPPING[self.template_format](self.template, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.12/Frameworks/Python.framework/Versions/3.12/lib/python3.12/string.py", line 190, in format
+    return self.vformat(format_string, args, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/maintwiz/Downloads/Document_retriver/.venv/lib/python3.12/site-packages/langchain_core/utils/formatting.py", line 33, in vformat
+    return super().vformat(format_string, args, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.12/Frameworks/Python.framework/Versions/3.12/lib/python3.12/string.py", line 194, in vformat
+    result, _ = self._vformat(format_string, args, kwargs, used_args, 2)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.12/Frameworks/Python.framework/Versions/3.12/lib/python3.12/string.py", line 234, in _vformat
+    obj, arg_used = self.get_field(field_name, args, kwargs)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.12/Frameworks/Python.framework/Versions/3.12/lib/python3.12/string.py", line 299, in get_field
+    obj = self.get_value(first, args, kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.12/Frameworks/Python.framework/Versions/3.12/lib/python3.12/string.py", line 256, in get_value
+    return kwargs[key]
+           ~~~~~~^^^^^
+KeyError: 'pdf_url'
+2026-01-13 11:10:48,986 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-13 11:11:15,591 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-13 11:11:31,809 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-13 17:12:15,860 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-13 17:12:25,796 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-13 17:12:36,631 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-23 14:59:41,582 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-23 14:59:51,840 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-29 12:43:02,761 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-29 12:43:03,295 | WARNING | src.database.postgres | postgres.py:30 | get_postgres_connection | Error connecting to PostgreSQL: password authentication failed for user "Kishore"
+2026-01-29 12:43:12,324 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-29 12:43:12,513 | WARNING | src.database.postgres | postgres.py:30 | get_postgres_connection | Error connecting to PostgreSQL: password authentication failed for user "Kishore"
+2026-01-29 12:44:18,453 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-29 12:44:24,654 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-29 12:46:20,346 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-29 12:46:25,662 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-29 12:46:33,358 | INFO | src.features.chat.utils | utils.py:9 | s3client | Initializing S3 client
+2026-01-29 12:46:42,690 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-29 12:46:45,590 | INFO | src.database.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-01-29 12:46:45,702 | INFO | src.web.api | api.py:31 | query_endpoint | Received query: hi for docs=[] db=apollo tag=document
+2026-01-29 12:46:47,844 | INFO | LLMService | llm_service.py:134 | openai_invoke | Token usage: {'completion_tokens': 21, 'prompt_tokens': 522, 'total_tokens': 543, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-02-02 16:26:12,397 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-02 16:40:59,069 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-02 16:41:49,136 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-02 16:41:55,431 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-02 16:42:13,926 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-02 16:42:19,993 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-02 16:43:04,553 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-02 16:43:11,152 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-02 16:44:48,158 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-02 16:44:51,449 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-02 16:44:58,113 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-04 10:24:58,069 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-04 10:25:01,896 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-04 10:25:08,646 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-04 10:25:09,009 | INFO | src.web.api | api.py:28 | query_endpoint | Received query: hi for docs=['Mix Manual 11 12 14.pdf'] db=apollo tag=document
+2026-02-04 10:25:09,314 | ERROR | src.web.api | api.py:52 | event_stream | Error in streaming pipeline: name 'INTENT_CLASSIFICATION_PROMPT' is not defined
+Traceback (most recent call last):
+  File "/Users/maintwiz/Downloads/Document_retriver/src/web/api.py", line 39, in event_stream
+    async for chunk in process_query(
+  File "/Users/maintwiz/Downloads/Document_retriver/src/services/chat/service.py", line 287, in process_query
+    type, content = query_handler(query,ctx)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/maintwiz/Downloads/Document_retriver/src/services/chat/service.py", line 164, in query_handler
+    prompt = f"{INTENT_CLASSIFICATION_PROMPT}\n\nQuery: {query}\nAnswer:"
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+NameError: name 'INTENT_CLASSIFICATION_PROMPT' is not defined
+2026-02-04 10:34:03,320 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-04 10:34:09,185 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-04 10:34:12,777 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-04 10:42:44,783 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-04 10:42:45,118 | INFO | src.web.api | api.py:28 | query_endpoint | Received query: hi for docs=['Mix Manual 11 12 14.pdf'] db=apollo tag=document
+2026-02-04 10:42:47,551 | INFO | LLMService | llm_service.py:131 | openai_invoke | Token usage: {'completion_tokens': 21, 'prompt_tokens': 270, 'total_tokens': 291, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-02-04 10:43:18,725 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-04 10:43:26,274 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-04 10:45:13,547 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-04 10:45:15,006 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-04 10:45:22,710 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-04 10:45:24,507 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-04 10:45:25,081 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-04 10:45:25,232 | INFO | src.web.api | api.py:28 | query_endpoint | Received query: hi for docs=['CBU Mixing HF 440 HPP.pdf'] db=apollo tag=document
+2026-02-04 10:45:27,232 | INFO | LLMService | llm_service.py:131 | openai_invoke | Token usage: {'completion_tokens': 25, 'prompt_tokens': 270, 'total_tokens': 295, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-02-04 10:45:27,241 | ERROR | src.web.api | api.py:52 | event_stream | Error in streaming pipeline: Expecting value: line 1 column 1 (char 0)
+Traceback (most recent call last):
+  File "/Users/maintwiz/Downloads/Document_retriver/src/web/api.py", line 39, in event_stream
+    async for chunk in process_query(
+  File "/Users/maintwiz/Downloads/Document_retriver/src/services/chat/service.py", line 290, in process_query
+    type, content = query_handler(query,ctx)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/maintwiz/Downloads/Document_retriver/src/services/chat/service.py", line 170, in query_handler
+    response = json.loads(response)
+            ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.12/Frameworks/Python.framework/Versions/3.12/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.12/Frameworks/Python.framework/Versions/3.12/lib/python3.12/json/decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.12/Frameworks/Python.framework/Versions/3.12/lib/python3.12/json/decoder.py", line 356, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+2026-02-04 10:51:26,565 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-04 10:51:34,205 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-04 10:51:41,973 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-04 10:54:29,465 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-04 10:54:36,357 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-04 10:54:43,014 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-04 10:54:51,732 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-04 10:54:54,867 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-04 10:54:54,987 | INFO | src.web.api | api.py:28 | query_endpoint | Received query: hi for docs=[] db=apollo tag=document
+2026-02-04 10:54:57,344 | INFO | LLMService | llm_service.py:131 | openai_invoke | Token usage: {'completion_tokens': 21, 'prompt_tokens': 270, 'total_tokens': 291, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}

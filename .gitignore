@@ -1,6 +1,4 @@
-# ----------------------------
 # Python bytecode / caches
-# ----------------------------
 __pycache__/
 *.py[cod]
 *$py.class
@@ -14,44 +12,32 @@ htmlcov/
 *.log
 logs/
 
-# ----------------------------
 # Virtual environments
-# ----------------------------
+.venv
 .venv/
-venv/
 env/
 ENV/
 .conda/
 pip-wheel-metadata/
 
-# ----------------------------
 # Environment variables
-# ----------------------------
 .env
 
-# ----------------------------
 # IDE / Editor settings
-# ----------------------------
 .vscode/
 .idea/
 *.swp
 *.swo
 
-# ----------------------------
 # OS / filesystem junk
-# ----------------------------
 .DS_Store
 Thumbs.db
 
-# ----------------------------
 # Local databases and data files
-# ----------------------------
 *.db
 *.sqlite3
 
-# ----------------------------
 # Build / packaging artifacts
-# ----------------------------
 build/
 dist/
 *.egg-info/
@@ -59,12 +45,16 @@ dist/
 wheelhouse/
 pip-wheel-metadata/
 
-# ----------------------------
 # Jupyter / notebooks
-# ----------------------------
 .ipynb_checkpoints/
 
-# ----------------------------
 # Project specific (Scratch/Temp)
-# ----------------------------
 rush/
+
+# FILES
+*.pdf
+*.wal
+*.html
+
+#misc
+run.sh

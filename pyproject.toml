@@ -42,6 +42,7 @@ dependencies = [
     "easyocr==1.7.2",
     "en-core-web-sm",
     "et-xmlfile==2.0.0",
+    "evidently>=0.7.18",
     "executing==2.2.0",
     "fastapi==0.116.0",
     "filelock==3.18.0",

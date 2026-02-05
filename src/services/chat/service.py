@@ -1,18 +1,10 @@
-# ================================
-# OTEL BOOTSTRAP (MUST BE FIRST)
-# ================================
+#opentelemetry-Phoenix imports
 import os
 os.environ["OTEL_METRICS_EXPORTER"] = "none"
 os.environ["OTEL_LOGS_EXPORTER"] = "none"
 os.environ["PHOENIX_API_KEY"] = os.getenv("PHOENIX_API_KEY", "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiJBcGlLZXk6MyJ9.DuMr2DdcS-DhtgWjF8h7slSFE1AN6krBRX8TjxViZPY")
 
-import sys
-import pathlib
-sys.path.append(str(pathlib.Path(__file__).parent.parent.parent))
-
-# ================================
-# STANDARD IMPORTS
-# ================================
+#project imports
 import ast
 import json
 import time
@@ -22,14 +14,12 @@ from typing import Optional, List
 from itertools import chain
 from urllib.parse import urlparse
 
-# ================================
-# OPENTELEMETRY + PHOENIX
-# ================================
+#opentelemetry-Phoenix imports
 from opentelemetry import trace, metrics
 from opentelemetry.metrics import NoOpMeterProvider
 from opentelemetry.trace import SpanKind, Status, StatusCode
 from opentelemetry.trace import get_current_span,set_span_in_context
-from src.config.settings import COLLECTOR_ENDPOINT,COLLECTOR_PROJECT_NAME
+from src.config.settings import COLLECTOR_ENDPOINT,COLLECTOR_PROJECT_NAME, COLLECTOR_ENDPOINT_LOCAL
 from opentelemetry.sdk.trace.export import BatchSpanProcessor
 
 from phoenix.otel import register
@@ -67,35 +57,73 @@ OpenAIInstrumentor().instrument(
 
 tracer = trace.get_tracer(__name__)
 
-# ================================
-# PROJECT IMPORTS
-# ================================
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(PROJECT_ROOT))
-
-from src.features.llm.llm_service import LLMService
-from src.features.retriever.service import search_and_unpack_results
-from src.features.chat.experimental.followup import is_followup
-from src.features.llm.prompt_template import (
-    get_prompt_template,
-    INTENT_CLASSIFICATION_PROMPT,
-)
+#dependencies import
+from src.services.llm.llm_service import LLMService
+from src.services.retriever.service import search_and_unpack_results
+from src.services.chat.experimental.followup import is_followup
+from src.services.llm.prompt_factory import PromptFactory,IntentClassification
 from src.config.log import get_logger
-from .utils import s3client
+from src.services.chat.utils import s3client
 
-# ================================
-# GLOBALS
-# ================================
+#globals
 llm = LLMService()
+prompt_factory = PromptFactory()
+
 logger = get_logger(__name__)
 s3_client = s3client()
 
 TEMP_IMAGE_DIR = "/tmp/chatbot_images"
 os.makedirs(TEMP_IMAGE_DIR, exist_ok=True)
 
-# ================================
-# S3 IMAGE HANDLER
-# ================================
+def get_docs_from_s3(
+    bucket: str,
+    prefix: str,
+    expires: int = 3600
+):
+    """
+    Fetch documents from S3 and return named hyperlinks.
+    """
+    try:
+        response = s3_client.list_objects_v2(
+            Bucket=bucket,
+            Prefix=prefix
+        )
+
+        if "Contents" not in response:
+            return []
+
+        docs = []
+
+        for obj in response["Contents"]:
+            key = obj["Key"]
+
+            # skip folders
+            if key.endswith("/"):
+                continue
+
+            url = s3.generate_presigned_url(
+                "get_object",
+                Params={"Bucket": bucket, "Key": key},
+                ExpiresIn=expires,
+            )
+
+            name = key.split("/")[-1]
+
+            docs.append({
+                "name": name,
+                "path": key,
+                "url": url,
+                "html_link": f'<a href="{url}">{name}</a>',
+                "markdown_link": f'[{name}]({url})'
+            })
+
+        return docs
+
+    except Exception as e:
+        logger.error(f"S3 download failed: {e}")
+        return []
+    
+#s3_image_handler
 def download_s3_image_to_local(s3_uri: str) -> Optional[str]:
     try:
         parsed = urlparse(s3_uri)
@@ -116,10 +144,7 @@ def download_s3_image_to_local(s3_uri: str) -> Optional[str]:
         logger.error(f"S3 download failed: {e}")
         return None
 
-# ================================
-# INTENT CLASSIFICATION
-# ================================
-
+#intent classification
 def query_handler(query: str, ctx):
     """
     BUSINESS LOGIC span.
@@ -134,20 +159,18 @@ def query_handler(query: str, ctx):
             SpanAttributes.INPUT_VALUE: query,
         },
     ) as span:
-            prompt = f"{INTENT_CLASSIFICATION_PROMPT}\n\nQuery: {query}\nAnswer:"
+            prompt = f"{prompt_factory.build_intent_prompt()}\n\nQuery: {query}\nAnswer:"
             response = llm.openai_invoke(prompt)
             print(response)
-            response = json.loads(response)   
-            type = response.get("type")
-            content = response.get("content")
+            response = IntentClassification.parse(response)   
+            type = response.type
+            content = response.content
             span.set_attribute(SpanAttributes.OUTPUT_VALUE, type)
             span.set_attribute(SpanAttributes.OUTPUT_VALUE, content)
             span.set_status(Status(StatusCode.OK))
             return type, content
 
-# ================================
-# RETRIEVAL + PROMPT BUILDING
-# ================================
+#retrieval + prompt building
 async def generate_response_with_text(
     query: str,
     doc_name: str,
@@ -191,24 +214,35 @@ async def generate_response_with_text(
 
             vs = results["vector_search"]
             texts = vs["text"]
+            doc_name = vs["doc_name"]
+            page_number = vs["page_number"]
             images = vs.get("image_path")
 
-            context = "\n\n".join(texts)
-
-            prompt_template = get_prompt_template(promptTemplate_type=prompt_tag)
+            # context = "\n\n".join(texts)
+            context = "\n\n".join([f"Document_name : {doc_name}\n Page_number : {page_number}\n Text: {text}\n\n" for doc_name, page_number, text in zip(doc_name, page_number, texts)])
+            prompt_template = prompt_factory.build_main_prompt(template_type=prompt_tag)
             user_prompt = prompt_template.format(
                 context=context,
                 question=query,
                 history=str(history),
             )
-
+            span.set_attribute("retrieval.user_prompt", user_prompt)
             image_paths = None
             if images:
-                flat = list(set(chain.from_iterable(images)))
-                image_paths = [
-                    download_s3_image_to_local(p) for p in flat if p
-                ]
-
+                # Ensure we only iterate over lists and filter out None entries
+                valid_image_lists = [img_list for img_list in images if img_list]
+                flat = list(set(chain.from_iterable(valid_image_lists)))
+                
+                # Download images and filter out any failed downloads (None)
+                image_paths = []
+                for p in flat:
+                    if p:
+                        local_path = download_s3_image_to_local(p)
+                        if local_path:
+                            image_paths.append(local_path)
+                            
+            span.set_attribute(SpanAttributes.OUTPUT_VALUE, context)
+            span.set_attribute("retrieval.image_paths", image_paths)
             span.set_attribute("retrieval.chunk_count", len(texts))
             span.set_attribute(
                 "retrieval.time_seconds",
@@ -222,9 +256,7 @@ async def generate_response_with_text(
             span.set_status(Status(StatusCode.ERROR, str(e)))
             raise
 
-# ================================
-# ROOT CHAT PIPELINE
-# ================================
+#root chat pipeline
 async def process_query(
     query: str,
     doc_name: str,

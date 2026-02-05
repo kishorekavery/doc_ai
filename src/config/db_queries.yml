@@ -1,0 +1,13 @@
+db:
+  retrieve:
+    pdf:
+      query: |
+        SELECT doc_id, doc_name, text, image_path, page_number, embedding, chunk_number
+        FROM {schema}.{table_name}
+        WHERE doc_id = $1
+
+    text:
+      query: |
+        SELECT doc_id, doc_name, text, embedding, chunk_number
+        FROM {schema}.{table_name}
+        WHERE doc_id = $1
