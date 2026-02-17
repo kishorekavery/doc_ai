@@ -2590,3 +2590,325 @@ json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
 2026-02-04 10:54:54,867 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
 2026-02-04 10:54:54,987 | INFO | src.web.api | api.py:28 | query_endpoint | Received query: hi for docs=[] db=apollo tag=document
 2026-02-04 10:54:57,344 | INFO | LLMService | llm_service.py:131 | openai_invoke | Token usage: {'completion_tokens': 21, 'prompt_tokens': 270, 'total_tokens': 291, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-02-06 12:54:34,596 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-06 12:54:34,948 | INFO | LLMService | llm_service.py:131 | openai_invoke | Token usage: {'total_tokens': 10}
+2026-02-06 12:56:59,115 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-06 12:56:59,332 | INFO | LLMService | llm_service.py:131 | openai_invoke | Token usage: {'total_tokens': 10}
+2026-02-06 13:20:55,416 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-06 13:20:57,614 | INFO | src.web.api | api.py:28 | query_endpoint | Received query: What is TensorFlow? for docs=[] db= tag=document
+2026-02-06 13:21:02,704 | INFO | LLMService | llm_service.py:131 | openai_invoke | Token usage: {'completion_tokens': 66, 'prompt_tokens': 273, 'total_tokens': 339, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-02-06 13:23:53,180 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-06 13:24:04,168 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-06 13:24:05,517 | INFO | src.web.api | api.py:28 | query_endpoint | Received query: What is TensorFlow? for docs=[] db= tag=document
+2026-02-06 13:24:07,682 | INFO | LLMService | llm_service.py:131 | openai_invoke | Token usage: {'completion_tokens': 45, 'prompt_tokens': 273, 'total_tokens': 318, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-02-06 13:24:07,706 | INFO | LLMService | llm_service.py:131 | openai_invoke | Token usage: {'total_tokens': 10}
+2026-02-06 13:24:43,180 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-06 13:24:52,934 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-06 13:24:53,427 | INFO | src.web.api | api.py:28 | query_endpoint | Received query: What is TensorFlow? for docs=[] db= tag=document
+2026-02-06 13:24:56,968 | INFO | LLMService | llm_service.py:131 | openai_invoke | Token usage: {'completion_tokens': 70, 'prompt_tokens': 273, 'total_tokens': 343, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-02-06 13:24:56,992 | INFO | LLMService | llm_service.py:131 | openai_invoke | Token usage: {'total_tokens': 10}
+2026-02-12 17:19:42,365 | ERROR | src.utils.memory.memory_manager | memory_manager.py:97 | search_memories | Error searching memories: object list can't be used in 'await' expression
+2026-02-12 17:20:48,007 | INFO | src.utils.memory.memory_manager | memory_manager.py:74 | add_memory | Memory added for session session_123
+2026-02-12 17:21:19,949 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-12 17:21:32,467 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-12 17:24:47,518 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-12 17:26:37,917 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-12 17:26:38,106 | INFO | src.utils.memory.memory_manager | memory_manager.py:74 | add_memory | Memory added for session session_123
+2026-02-12 17:26:48,005 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-12 17:26:48,287 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-12 17:26:48,449 | ERROR | src.utils.memory.memory_manager | memory_manager.py:58 | setup | Error during memory setup: type "vector" does not exist
+2026-02-12 17:26:48,485 | INFO | src.web.api | api.py:23 | startup_event | Memory manager setup completed on startup.
+2026-02-12 17:26:50,191 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: What is TensorFlow? for docs=[] db= tag=document
+2026-02-12 17:26:52,659 | INFO | LLMService | llm_service.py:132 | openai_invoke | Token usage: {'completion_tokens': 58, 'prompt_tokens': 273, 'total_tokens': 331, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-02-12 17:29:02,769 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-12 17:29:02,971 | INFO | src.utils.memory.memory_manager | memory_manager.py:74 | add_memory | Memory added for session session_123
+2026-02-12 17:29:12,418 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-12 17:29:12,782 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-12 17:29:12,956 | ERROR | src.utils.memory.memory_manager | memory_manager.py:58 | setup | Error during memory setup: type "vector" does not exist
+2026-02-12 17:29:13,006 | INFO | src.web.api | api.py:23 | startup_event | Memory manager setup completed on startup.
+2026-02-12 17:29:13,062 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: What is TensorFlow? for docs=[] db= tag=document
+2026-02-12 17:29:15,457 | INFO | LLMService | llm_service.py:132 | openai_invoke | Token usage: {'completion_tokens': 52, 'prompt_tokens': 273, 'total_tokens': 325, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-02-12 17:41:45,770 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-12 17:41:49,451 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-12 17:41:52,916 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-12 17:41:53,317 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-12 17:41:53,439 | ERROR | src.utils.memory.memory_manager | memory_manager.py:58 | setup | Error during memory setup: type "vector" does not exist
+2026-02-12 17:41:53,475 | INFO | src.web.api | api.py:23 | startup_event | Memory manager setup completed on startup.
+2026-02-12 17:41:56,906 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-12 17:41:57,062 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: what is apple for docs=['Mix Manual 11 12 14.pdf'] db=apollo tag=document
+2026-02-12 17:41:59,623 | INFO | LLMService | llm_service.py:132 | openai_invoke | Token usage: {'completion_tokens': 52, 'prompt_tokens': 272, 'total_tokens': 324, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-02-12 17:42:09,939 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-12 17:42:10,061 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: who is the ceo of it for docs=['Mix Manual 11 12 14.pdf'] db=apollo tag=document
+2026-02-12 17:42:12,345 | INFO | LLMService | llm_service.py:132 | openai_invoke | Token usage: {'completion_tokens': 40, 'prompt_tokens': 276, 'total_tokens': 316, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-02-12 17:42:40,318 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-12 17:42:40,424 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: ok what is my previous questions  for docs=['Mix Manual 11 12 14.pdf'] db=apollo tag=document
+2026-02-12 17:42:41,619 | INFO | LLMService | llm_service.py:132 | openai_invoke | Token usage: {'completion_tokens': 34, 'prompt_tokens': 275, 'total_tokens': 309, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-02-12 17:56:56,141 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-12 17:56:56,558 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-12 17:56:56,735 | ERROR | src.utils.memory.memory_manager | memory_manager.py:251 | setup | Error during memory setup: type "vector" does not exist
+2026-02-12 17:56:56,783 | INFO | src.web.api | api.py:23 | startup_event | Memory manager setup completed on startup.
+2026-02-12 17:57:31,926 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-12 17:57:32,268 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-12 17:57:32,397 | ERROR | src.utils.memory.memory_manager | memory_manager.py:251 | setup | Error during memory setup: type "vector" does not exist
+2026-02-12 17:57:32,432 | INFO | src.web.api | api.py:23 | startup_event | Memory manager setup completed on startup.
+2026-02-12 18:00:10,785 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-12 18:00:11,162 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-12 18:00:11,280 | ERROR | src.utils.memory.memory_manager | memory_manager.py:251 | setup | Error during memory setup: type "vector" does not exist
+2026-02-12 18:00:11,316 | INFO | src.web.api | api.py:23 | startup_event | Memory manager setup completed on startup.
+2026-02-12 18:00:26,723 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-12 18:00:27,071 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-12 18:00:27,213 | ERROR | src.utils.memory.memory_manager | memory_manager.py:251 | setup | Error during memory setup: type "vector" does not exist
+2026-02-12 18:00:27,252 | INFO | src.web.api | api.py:23 | startup_event | Memory manager setup completed on startup.
+2026-02-12 18:00:55,490 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-12 18:00:55,753 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: What is TensorFlow? for docs=[] db= tag=document
+2026-02-12 18:00:59,527 | INFO | LLMService | llm_service.py:132 | openai_invoke | Token usage: {'completion_tokens': 87, 'prompt_tokens': 273, 'total_tokens': 360, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-02-12 18:01:05,330 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-12 18:01:05,637 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-12 18:01:05,775 | ERROR | src.utils.memory.memory_manager | memory_manager.py:251 | setup | Error during memory setup: type "vector" does not exist
+2026-02-12 18:01:05,815 | INFO | src.web.api | api.py:23 | startup_event | Memory manager setup completed on startup.
+2026-02-12 18:01:38,194 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-12 18:01:38,548 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-12 18:01:38,721 | ERROR | src.utils.memory.memory_manager | memory_manager.py:251 | setup | Error during memory setup: type "vector" does not exist
+2026-02-12 18:01:38,773 | INFO | src.web.api | api.py:23 | startup_event | Memory manager setup completed on startup.
+2026-02-12 18:01:56,111 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-12 18:01:56,399 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-12 18:01:56,515 | ERROR | src.utils.memory.memory_manager | memory_manager.py:251 | setup | Error during memory setup: type "vector" does not exist
+2026-02-12 18:01:56,548 | INFO | src.web.api | api.py:23 | startup_event | Memory manager setup completed on startup.
+2026-02-12 18:02:19,095 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-12 18:02:19,424 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-12 18:02:19,545 | ERROR | src.utils.memory.memory_manager | memory_manager.py:251 | setup | Error during memory setup: type "vector" does not exist
+2026-02-12 18:02:19,581 | INFO | src.web.api | api.py:23 | startup_event | Memory manager setup completed on startup.
+2026-02-12 18:02:30,873 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-12 18:02:31,152 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-12 18:02:31,278 | ERROR | src.utils.memory.memory_manager | memory_manager.py:251 | setup | Error during memory setup: type "vector" does not exist
+2026-02-12 18:02:31,315 | INFO | src.web.api | api.py:23 | startup_event | Memory manager setup completed on startup.
+2026-02-12 18:05:42,552 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-12 18:05:42,801 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: What is TensorFlow? for docs=[] db= tag=document
+2026-02-12 18:05:45,174 | INFO | LLMService | llm_service.py:132 | openai_invoke | Token usage: {'completion_tokens': 43, 'prompt_tokens': 273, 'total_tokens': 316, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-02-12 18:05:52,844 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-12 18:05:53,157 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-12 18:05:53,279 | ERROR | src.utils.memory.memory_manager | memory_manager.py:251 | setup | Error during memory setup: type "vector" does not exist
+2026-02-12 18:05:53,314 | INFO | src.web.api | api.py:23 | startup_event | Memory manager setup completed on startup.
+2026-02-12 18:06:41,128 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-12 18:06:48,626 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-12 18:06:48,958 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-12 18:06:49,025 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-12 18:06:49,084 | ERROR | src.utils.memory.memory_manager | memory_manager.py:251 | setup | Error during memory setup: type "vector" does not exist
+2026-02-12 18:06:49,120 | INFO | src.web.api | api.py:23 | startup_event | Memory manager setup completed on startup.
+2026-02-12 18:06:50,361 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-12 18:06:53,189 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-12 18:06:53,355 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: hi for docs=[] db=apollo tag=document
+2026-02-12 18:06:54,816 | INFO | LLMService | llm_service.py:132 | openai_invoke | Token usage: {'completion_tokens': 21, 'prompt_tokens': 270, 'total_tokens': 291, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-02-12 18:07:05,758 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-12 18:07:05,918 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: what is my previous question  for docs=[] db=apollo tag=document
+2026-02-12 18:07:07,691 | INFO | LLMService | llm_service.py:132 | openai_invoke | Token usage: {'completion_tokens': 29, 'prompt_tokens': 274, 'total_tokens': 303, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-02-12 18:07:18,293 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-12 18:07:18,411 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: what is apple inc for docs=[] db=apollo tag=document
+2026-02-12 18:07:20,462 | INFO | LLMService | llm_service.py:132 | openai_invoke | Token usage: {'completion_tokens': 87, 'prompt_tokens': 273, 'total_tokens': 360, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-02-12 18:07:31,160 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-12 18:07:31,273 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: who is the CEO of it for docs=[] db=apollo tag=document
+2026-02-12 18:07:32,850 | INFO | LLMService | llm_service.py:132 | openai_invoke | Token usage: {'completion_tokens': 45, 'prompt_tokens': 275, 'total_tokens': 320, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-02-12 18:22:06,120 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-12 18:22:06,515 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-12 18:22:06,689 | ERROR | src.utils.memory.memory_manager | memory_manager.py:251 | setup | Error during memory setup: type "vector" does not exist
+2026-02-12 18:22:06,736 | INFO | src.web.api | api.py:23 | startup_event | Memory manager setup completed on startup.
+2026-02-12 18:22:34,091 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-12 18:22:34,383 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-12 18:22:34,502 | ERROR | src.utils.memory.memory_manager | memory_manager.py:251 | setup | Error during memory setup: type "vector" does not exist
+2026-02-12 18:22:34,541 | INFO | src.web.api | api.py:23 | startup_event | Memory manager setup completed on startup.
+2026-02-12 18:23:26,604 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-12 18:23:26,929 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-12 18:23:27,047 | ERROR | src.utils.memory.memory_manager | memory_manager.py:251 | setup | Error during memory setup: type "vector" does not exist
+2026-02-12 18:23:27,083 | INFO | src.web.api | api.py:23 | startup_event | Memory manager setup completed on startup.
+2026-02-12 18:24:22,590 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-12 18:24:22,956 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: What is TensorFlow? for docs=[] db= tag=document
+2026-02-12 18:24:23,216 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-12 18:24:23,298 | ERROR | src.utils.memory.memory_manager | memory_manager.py:46 | get_messages | Error retrieving chat history: relation "ai.chat_history" does not exist
+2026-02-12 18:24:23,345 | ERROR | src.web.api | api.py:60 | event_stream | Error in streaming pipeline: '"type"'
+Traceback (most recent call last):
+  File "/Users/maintwiz/Downloads/document_intelligent/document_retriever/src/web/api.py", line 46, in event_stream
+    async for chunk in process_query(
+  File "/Users/maintwiz/Downloads/document_intelligent/document_retriever/src/services/chat/service.py", line 327, in process_query
+    type, content = query_handler(query, short_term_context, ctx)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/maintwiz/Downloads/document_intelligent/document_retriever/src/services/chat/service.py", line 166, in query_handler
+    prompt = prompt_template.format(query=query, history=history)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/maintwiz/Downloads/document_intelligent/document_retriever/.venv/lib/python3.12/site-packages/langchain_core/prompts/prompt.py", line 186, in format
+    return DEFAULT_FORMATTER_MAPPING[self.template_format](self.template, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.12/Frameworks/Python.framework/Versions/3.12/lib/python3.12/string.py", line 190, in format
+    return self.vformat(format_string, args, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/maintwiz/Downloads/document_intelligent/document_retriever/.venv/lib/python3.12/site-packages/langchain_core/utils/formatting.py", line 33, in vformat
+    return super().vformat(format_string, args, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.12/Frameworks/Python.framework/Versions/3.12/lib/python3.12/string.py", line 194, in vformat
+    result, _ = self._vformat(format_string, args, kwargs, used_args, 2)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.12/Frameworks/Python.framework/Versions/3.12/lib/python3.12/string.py", line 234, in _vformat
+    obj, arg_used = self.get_field(field_name, args, kwargs)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.12/Frameworks/Python.framework/Versions/3.12/lib/python3.12/string.py", line 299, in get_field
+    obj = self.get_value(first, args, kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.12/Frameworks/Python.framework/Versions/3.12/lib/python3.12/string.py", line 256, in get_value
+    return kwargs[key]
+           ~~~~~~^^^^^
+KeyError: '"type"'
+2026-02-12 18:24:32,541 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-12 18:24:32,909 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-12 18:24:33,075 | ERROR | src.utils.memory.memory_manager | memory_manager.py:251 | setup | Error during memory setup: type "vector" does not exist
+2026-02-12 18:24:33,123 | INFO | src.web.api | api.py:23 | startup_event | Memory manager setup completed on startup.
+2026-02-12 18:25:29,051 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-12 18:26:55,486 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-12 18:26:55,722 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: What is TensorFlow? for docs=[] db= tag=document
+2026-02-12 18:26:55,939 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-12 18:26:55,997 | ERROR | src.utils.memory.memory_manager | memory_manager.py:46 | get_messages | Error retrieving chat history: relation "ai.chat_history" does not exist
+2026-02-12 18:26:56,050 | ERROR | src.web.api | api.py:60 | event_stream | Error in streaming pipeline: '"type"'
+Traceback (most recent call last):
+  File "/Users/maintwiz/Downloads/document_intelligent/document_retriever/src/web/api.py", line 46, in event_stream
+    async for chunk in process_query(
+  File "/Users/maintwiz/Downloads/document_intelligent/document_retriever/src/services/chat/service.py", line 327, in process_query
+    type, content = query_handler(query, short_term_context, ctx)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/maintwiz/Downloads/document_intelligent/document_retriever/src/services/chat/service.py", line 166, in query_handler
+    prompt = prompt_template.format(query=query, history=history)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/maintwiz/Downloads/document_intelligent/document_retriever/.venv/lib/python3.12/site-packages/langchain_core/prompts/prompt.py", line 186, in format
+    return DEFAULT_FORMATTER_MAPPING[self.template_format](self.template, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.12/Frameworks/Python.framework/Versions/3.12/lib/python3.12/string.py", line 190, in format
+    return self.vformat(format_string, args, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/maintwiz/Downloads/document_intelligent/document_retriever/.venv/lib/python3.12/site-packages/langchain_core/utils/formatting.py", line 33, in vformat
+    return super().vformat(format_string, args, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.12/Frameworks/Python.framework/Versions/3.12/lib/python3.12/string.py", line 194, in vformat
+    result, _ = self._vformat(format_string, args, kwargs, used_args, 2)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.12/Frameworks/Python.framework/Versions/3.12/lib/python3.12/string.py", line 234, in _vformat
+    obj, arg_used = self.get_field(field_name, args, kwargs)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.12/Frameworks/Python.framework/Versions/3.12/lib/python3.12/string.py", line 299, in get_field
+    obj = self.get_value(first, args, kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.12/Frameworks/Python.framework/Versions/3.12/lib/python3.12/string.py", line 256, in get_value
+    return kwargs[key]
+           ~~~~~~^^^^^
+KeyError: '"type"'
+2026-02-12 18:27:04,944 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-12 18:27:05,229 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-12 18:27:05,347 | ERROR | src.utils.memory.memory_manager | memory_manager.py:251 | setup | Error during memory setup: type "vector" does not exist
+2026-02-12 18:27:05,379 | INFO | src.web.api | api.py:23 | startup_event | Memory manager setup completed on startup.
+2026-02-12 18:29:02,974 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-12 18:29:10,063 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-12 18:29:10,430 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-12 18:29:10,565 | ERROR | src.utils.memory.memory_manager | memory_manager.py:251 | setup | Error during memory setup: type "vector" does not exist
+2026-02-12 18:29:10,609 | INFO | src.web.api | api.py:23 | startup_event | Memory manager setup completed on startup.
+2026-02-12 18:29:11,561 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-12 18:29:11,702 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: what is apple for docs=[] db=apollo tag=document
+2026-02-12 18:29:11,907 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-12 18:29:11,977 | ERROR | src.utils.memory.memory_manager | memory_manager.py:46 | get_messages | Error retrieving chat history: relation "ai.chat_history" does not exist
+2026-02-12 18:29:14,121 | INFO | LLMService | llm_service.py:132 | openai_invoke | Token usage: {'completion_tokens': 28, 'prompt_tokens': 216, 'total_tokens': 244, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-02-12 18:29:14,342 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-12 18:29:14,408 | ERROR | src.utils.memory.memory_manager | memory_manager.py:75 | add_message | Error adding message: relation "ai.chat_history" does not exist
+2026-02-12 18:29:14,654 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-12 18:29:14,721 | ERROR | src.utils.memory.memory_manager | memory_manager.py:75 | add_message | Error adding message: relation "ai.chat_history" does not exist
+2026-02-12 18:29:15,006 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-12 18:29:15,916 | ERROR | src.utils.memory.memory_manager | memory_manager.py:130 | aadd_texts | Error adding texts to vector store: An error occurred (UnrecognizedClientException) when calling the InvokeModel operation: The security token included in the request is invalid.
+2026-02-12 18:29:20,928 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-12 18:29:21,078 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: who is the founder of it for docs=[] db=apollo tag=document
+2026-02-12 18:29:21,304 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-12 18:29:21,374 | ERROR | src.utils.memory.memory_manager | memory_manager.py:46 | get_messages | Error retrieving chat history: relation "ai.chat_history" does not exist
+2026-02-12 18:29:22,872 | INFO | LLMService | llm_service.py:132 | openai_invoke | Token usage: {'completion_tokens': 30, 'prompt_tokens': 216, 'total_tokens': 246, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-02-12 18:29:23,132 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-12 18:29:23,223 | ERROR | src.utils.memory.memory_manager | memory_manager.py:75 | add_message | Error adding message: relation "ai.chat_history" does not exist
+2026-02-12 18:29:23,532 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-12 18:29:23,619 | ERROR | src.utils.memory.memory_manager | memory_manager.py:75 | add_message | Error adding message: relation "ai.chat_history" does not exist
+2026-02-12 18:29:23,860 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-12 18:29:24,162 | ERROR | src.utils.memory.memory_manager | memory_manager.py:130 | aadd_texts | Error adding texts to vector store: An error occurred (UnrecognizedClientException) when calling the InvokeModel operation: The security token included in the request is invalid.
+2026-02-12 18:30:00,365 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-12 18:30:21,492 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-12 18:30:21,618 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: what are the topics are in the selected CBU Manual for docs=['CBU Mixing HF 440 HPP.pdf'] db=apollo tag=document
+2026-02-12 18:30:21,804 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-12 18:30:21,863 | ERROR | src.utils.memory.memory_manager | memory_manager.py:46 | get_messages | Error retrieving chat history: relation "ai.chat_history" does not exist
+2026-02-12 18:30:24,111 | INFO | LLMService | llm_service.py:132 | openai_invoke | Token usage: {'completion_tokens': 19, 'prompt_tokens': 216, 'total_tokens': 235, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-02-12 18:30:24,312 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-12 18:30:24,382 | ERROR | src.utils.memory.memory_manager | memory_manager.py:75 | add_message | Error adding message: relation "ai.chat_history" does not exist
+2026-02-12 18:30:24,664 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-12 18:30:24,750 | ERROR | src.utils.memory.memory_manager | memory_manager.py:75 | add_message | Error adding message: relation "ai.chat_history" does not exist
+2026-02-12 18:30:25,004 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-12 18:30:25,308 | ERROR | src.utils.memory.memory_manager | memory_manager.py:130 | aadd_texts | Error adding texts to vector store: An error occurred (UnrecognizedClientException) when calling the InvokeModel operation: The security token included in the request is invalid.
+2026-02-12 18:34:37,644 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-12 18:34:37,983 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-12 18:34:38,141 | ERROR | src.utils.memory.memory_manager | memory_manager.py:252 | setup | Error during memory setup: type "vector" does not exist
+2026-02-12 18:34:38,177 | INFO | src.web.api | api.py:23 | startup_event | Memory manager setup completed on startup.
+2026-02-12 18:35:25,834 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-12 18:35:25,971 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: summarise the index of the document cbu mixer manual for docs=['CBU Mixing HF 440 HPP.pdf'] db=apollo tag=document
+2026-02-12 18:35:26,174 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-12 18:35:26,233 | ERROR | src.utils.memory.memory_manager | memory_manager.py:46 | get_messages | Error retrieving chat history: relation "ai.chat_history" does not exist
+2026-02-12 18:35:27,323 | INFO | LLMService | llm_service.py:132 | openai_invoke | Token usage: {'completion_tokens': 11, 'prompt_tokens': 216, 'total_tokens': 227, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-02-12 18:35:27,534 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-12 18:35:27,600 | ERROR | src.utils.memory.memory_manager | memory_manager.py:75 | add_message | Error adding message: relation "ai.chat_history" does not exist
+2026-02-12 18:35:27,828 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-12 18:35:27,885 | ERROR | src.utils.memory.memory_manager | memory_manager.py:75 | add_message | Error adding message: relation "ai.chat_history" does not exist
+2026-02-12 18:35:28,118 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-12 18:35:29,148 | ERROR | src.utils.memory.memory_manager | memory_manager.py:130 | aadd_texts | Error adding texts to vector store: An error occurred (UnrecognizedClientException) when calling the InvokeModel operation: The security token included in the request is invalid.
+2026-02-12 18:35:58,972 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-12 18:35:59,086 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: what is apple  for docs=['CBU Mixing HF 440 HPP.pdf'] db=apollo tag=document
+2026-02-12 18:35:59,267 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-12 18:35:59,325 | ERROR | src.utils.memory.memory_manager | memory_manager.py:46 | get_messages | Error retrieving chat history: relation "ai.chat_history" does not exist
+2026-02-12 18:36:00,310 | INFO | LLMService | llm_service.py:132 | openai_invoke | Token usage: {'completion_tokens': 22, 'prompt_tokens': 216, 'total_tokens': 238, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-02-12 18:36:00,500 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-12 18:36:00,558 | ERROR | src.utils.memory.memory_manager | memory_manager.py:75 | add_message | Error adding message: relation "ai.chat_history" does not exist
+2026-02-12 18:36:00,787 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-12 18:36:00,845 | ERROR | src.utils.memory.memory_manager | memory_manager.py:75 | add_message | Error adding message: relation "ai.chat_history" does not exist
+2026-02-12 18:36:01,086 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-12 18:36:01,387 | ERROR | src.utils.memory.memory_manager | memory_manager.py:130 | aadd_texts | Error adding texts to vector store: An error occurred (UnrecognizedClientException) when calling the InvokeModel operation: The security token included in the request is invalid.
+2026-02-12 18:39:44,130 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-12 18:39:44,457 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-12 18:39:44,458 | INFO | src.utils.memory.memory_manager | memory_manager.py:207 | setup | Starting memory setup for database: asianpaints.ai, schema: ai
+2026-02-12 18:39:44,611 | ERROR | src.utils.memory.memory_manager | memory_manager.py:254 | setup | Error during memory setup: type "vector" does not exist
+Traceback (most recent call last):
+  File "/Users/maintwiz/Downloads/document_intelligent/document_retriever/src/utils/memory/memory_manager.py", line 215, in setup
+    await conn.execute(f"""
+  File "/Users/maintwiz/Downloads/document_intelligent/document_retriever/.venv/lib/python3.12/site-packages/asyncpg/connection.py", line 349, in execute
+    result = await self._protocol.query(query, timeout)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "asyncpg/protocol/protocol.pyx", line 375, in query
+asyncpg.exceptions.UndefinedObjectError: type "vector" does not exist
+2026-02-12 18:39:44,718 | INFO | src.web.api | api.py:23 | startup_event | Memory manager setup completed on startup.
+2026-02-12 18:47:59,967 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-12 18:48:00,121 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: explain apple for docs=['CBU Mixing HF 440 HPP.pdf'] db=apollo tag=document
+2026-02-12 18:48:00,350 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-12 18:48:00,422 | ERROR | src.utils.memory.memory_manager | memory_manager.py:46 | get_messages | Error retrieving chat history: relation "ai.chat_history" does not exist
+2026-02-12 18:48:02,776 | INFO | LLMService | llm_service.py:132 | openai_invoke | Token usage: {'completion_tokens': 21, 'prompt_tokens': 216, 'total_tokens': 237, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-02-12 18:48:02,955 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-12 18:48:03,014 | ERROR | src.utils.memory.memory_manager | memory_manager.py:75 | add_message | Error adding message: relation "ai.chat_history" does not exist
+2026-02-12 18:48:03,236 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-12 18:48:03,298 | ERROR | src.utils.memory.memory_manager | memory_manager.py:75 | add_message | Error adding message: relation "ai.chat_history" does not exist
+2026-02-12 18:48:03,520 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-12 18:48:04,435 | ERROR | src.utils.memory.memory_manager | memory_manager.py:130 | aadd_texts | Error adding texts to vector store: An error occurred (UnrecognizedClientException) when calling the InvokeModel operation: The security token included in the request is invalid.
+2026-02-12 18:51:12,286 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-12 18:51:12,419 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: what is python  for docs=['CBU Mixing HF 440 HPP.pdf'] db=apollo tag=document
+2026-02-12 18:51:12,618 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-12 18:51:12,679 | ERROR | src.utils.memory.memory_manager | memory_manager.py:46 | get_messages | Error retrieving chat history: relation "ai.chat_history" does not exist
+2026-02-12 18:51:14,167 | INFO | LLMService | llm_service.py:132 | openai_invoke | Token usage: {'completion_tokens': 28, 'prompt_tokens': 216, 'total_tokens': 244, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-02-12 18:51:14,394 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-12 18:51:14,460 | ERROR | src.utils.memory.memory_manager | memory_manager.py:75 | add_message | Error adding message: relation "ai.chat_history" does not exist
+2026-02-12 18:51:14,707 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-12 18:51:14,777 | ERROR | src.utils.memory.memory_manager | memory_manager.py:75 | add_message | Error adding message: relation "ai.chat_history" does not exist
+2026-02-12 18:51:15,033 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-12 18:51:15,338 | ERROR | src.utils.memory.memory_manager | memory_manager.py:130 | aadd_texts | Error adding texts to vector store: An error occurred (UnrecognizedClientException) when calling the InvokeModel operation: The security token included in the request is invalid.
+2026-02-12 18:51:28,447 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-12 18:51:28,575 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: what is the previous question  for docs=['CBU Mixing HF 440 HPP.pdf'] db=apollo tag=document
+2026-02-12 18:51:28,780 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-12 18:51:28,841 | ERROR | src.utils.memory.memory_manager | memory_manager.py:46 | get_messages | Error retrieving chat history: relation "ai.chat_history" does not exist
+2026-02-12 18:51:29,825 | INFO | LLMService | llm_service.py:132 | openai_invoke | Token usage: {'completion_tokens': 11, 'prompt_tokens': 216, 'total_tokens': 227, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-02-12 18:51:30,034 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-12 18:51:30,100 | ERROR | src.utils.memory.memory_manager | memory_manager.py:75 | add_message | Error adding message: relation "ai.chat_history" does not exist
+2026-02-12 18:51:30,338 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-12 18:51:30,406 | ERROR | src.utils.memory.memory_manager | memory_manager.py:75 | add_message | Error adding message: relation "ai.chat_history" does not exist
+2026-02-12 18:51:30,653 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-12 18:51:30,949 | ERROR | src.utils.memory.memory_manager | memory_manager.py:130 | aadd_texts | Error adding texts to vector store: An error occurred (UnrecognizedClientException) when calling the InvokeModel operation: The security token included in the request is invalid.

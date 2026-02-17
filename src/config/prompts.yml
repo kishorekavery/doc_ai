@@ -125,6 +125,9 @@ intent_classification:
       1. Domain (maintenance-related)
       2. Non-domain (general or unrelated)
 
+      History:
+      {history}
+
       You must return a JSON object with exactly two keys:
       - "type"
       - "content"
@@ -140,14 +143,14 @@ intent_classification:
       - Return content as null
 
       Output:
-      {"type": "domain", "content": null}
+      {{"type": "domain", "content": null}}
 
       NON-DOMAIN QUERIES:
       - General or unrelated questions
       - You MUST answer the user
 
       Output:
-      {"type": "non_domain", "content": "<your answer here>"}
+      {{"type": "non_domain", "content": "<your answer here>"}}
 
       ----------------------------------
       IMPORTANT CONSTRAINTS

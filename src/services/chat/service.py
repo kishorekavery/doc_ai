@@ -64,10 +64,13 @@ from src.services.chat.experimental.followup import is_followup
 from src.services.llm.prompt_factory import PromptFactory,IntentClassification
 from src.config.log import get_logger
 from src.services.chat.utils import s3client
+from src.utils.memory.memory_manager import MemoryManager
+from langchain_core.messages import HumanMessage, AIMessage
 
 #globals
 llm = LLMService()
 prompt_factory = PromptFactory()
+memory_manager = MemoryManager()
 
 logger = get_logger(__name__)
 s3_client = s3client()
@@ -145,7 +148,7 @@ def download_s3_image_to_local(s3_uri: str) -> Optional[str]:
         return None
 
 #intent classification
-def query_handler(query: str, ctx):
+def query_handler(query: str, history: str, ctx):
     """
     BUSINESS LOGIC span.
     NOT an LLM span.
@@ -159,7 +162,8 @@ def query_handler(query: str, ctx):
             SpanAttributes.INPUT_VALUE: query,
         },
     ) as span:
-            prompt = f"{prompt_factory.build_intent_prompt()}\n\nQuery: {query}\nAnswer:"
+            prompt_template = prompt_factory.build_intent_prompt()
+            prompt = prompt_template.format(query=query, history=history)
             response = llm.openai_invoke(prompt)
             print(response)
             response = IntentClassification.parse(response)   
@@ -178,6 +182,7 @@ async def generate_response_with_text(
     db_name: Optional[str] = None,
     prompt_tag: Optional[str] = None,
     ctx=None,
+    session_id: Optional[str] = None,
 ):
     with tracer.start_as_current_span(
         "retrieval",
@@ -219,7 +224,36 @@ async def generate_response_with_text(
             images = vs.get("image_path")
 
             # context = "\n\n".join(texts)
-            context = "\n\n".join([f"Document_name : {doc_name}\n Page_number : {page_number}\n Text: {text}\n\n" for doc_name, page_number, text in zip(doc_name, page_number, texts)])
+            # Retrieve long-term memories
+            # context = "\n\n".join(texts)
+            
+            # Retrieve long-term memories (Vector Store)
+            current_session = session_id or str(doc_name)
+            vector_store = memory_manager.get_vector_store()
+            # We filter by session_id to get relevant past interactions from this session (or potentially others if cross-session memory is desired, but let's stick to session for now)
+            # Actually, long term memory usually implies cross-session, but for now we index by session_id.
+            # Let's search generally or filtered by session. The previous impl filtered by session.
+            # search_memories was: WHERE session_id = $1
+            results = await vector_store.asimilarity_search(query, k=3, filter={"session_id": current_session})
+            memories = [doc.page_content for doc in results]
+            
+            # Retrieve short-term history (Chat History)
+            chat_history_obj = memory_manager.get_chat_history(current_session)
+            short_term_messages = await chat_history_obj.get_messages()
+            # Format short-term history for prompt (e.g. last 5 pairs)
+            short_term_context = "\n".join([f"{m.type}: {m.content}" for m in short_term_messages[-10:]])
+            
+            memory_context = "\n".join([f"Past Memory: {m}" for m in memories]) if memories else ""
+            
+            doc_context = "\n\n".join([f"Document_name : {doc_name}\n Page_number : {page_number}\n Text: {text}\n\n" for doc_name, page_number, text in zip(doc_name, page_number, texts)])
+            
+            full_context_parts = []
+            if memory_context: full_context_parts.append(f"Long Term Memory:\n{memory_context}")
+            if short_term_context: full_context_parts.append(f"Recent Chat History:\n{short_term_context}")
+            full_context_parts.append(f"Retrieved Documents:\n{doc_context}")
+            
+            context = "\n\n".join(full_context_parts)
+            
             prompt_template = prompt_factory.build_main_prompt(template_type=prompt_tag)
             user_prompt = prompt_template.format(
                 context=context,
@@ -263,6 +297,7 @@ async def process_query(
     chat_history,
     db_name: Optional[str],
     prompt_tag: Optional[str],
+    session_id: Optional[str] = None,
 ):
     """
     IMPORTANT:
@@ -281,8 +316,15 @@ async def process_query(
         start_time = time.time()
 
         try:
+            # Fetch short-term history for intent classification
+            current_session = session_id or str(doc_name)
+            chat_history_obj = memory_manager.get_chat_history(current_session)
+            short_term_messages = await chat_history_obj.get_messages()
+            # Format last 5 messages for intent context
+            short_term_context = "\n".join([f"{m.type}: {m.content}" for m in short_term_messages[-5:]])
+
             ctx = set_span_in_context(root_span)
-            type, content = query_handler(query,ctx)
+            type, content = query_handler(query, short_term_context, ctx)
             root_span.set_attribute("chat.intent", type)
 
             if type == "domain":
@@ -293,6 +335,7 @@ async def process_query(
                     db_name=db_name,
                     prompt_tag=prompt_tag,
                     ctx=ctx,
+                    session_id=session_id
                 )
 
                 # LLM GENERATION (semantic span)
@@ -323,7 +366,35 @@ async def process_query(
                 root_span.set_attribute("chat.llm_reponse",final_reponse)
                 root_span.set_attribute(SpanAttributes.OUTPUT_VALUE,final_reponse)
                 root_span.set_status(Status(StatusCode.OK))
+                
+                # Save to long-term memory
+                # Save to long-term memory (Vector Store) and short-term memory (Chat History)
+                current_session = session_id or str(doc_name)
+                
+                # Save to Chat History
+                chat_history_obj = memory_manager.get_chat_history(current_session)
+                await chat_history_obj.add_message(HumanMessage(content=query))
+                await chat_history_obj.add_message(AIMessage(content=final_reponse))
+                
+                # Save to Vector Store (Long Term)
+                vector_store = memory_manager.get_vector_store()
+                await vector_store.aadd_texts(
+                    texts=[f"User: {query}\nAI: {final_reponse}"],
+                    metadatas=[{"session_id": current_session}]
+                )
             else:
+                # Save to memory for non-domain interactions as well
+                chat_history_obj = memory_manager.get_chat_history(current_session)
+                await chat_history_obj.add_message(HumanMessage(content=query))
+                await chat_history_obj.add_message(AIMessage(content=content))
+                
+                # Optional: Save to vector store if we want to retrieve non-domain Q&A later
+                vector_store = memory_manager.get_vector_store()
+                await vector_store.aadd_texts(
+                    texts=[f"User: {query}\nAI: {content}"],
+                    metadatas=[{"session_id": current_session}]
+                )
+
                 yield content
                 root_span.set_attribute("chat.intent", type)
                 root_span.set_attribute(SpanAttributes.OUTPUT_VALUE, content)

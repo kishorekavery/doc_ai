@@ -7,7 +7,7 @@ os.environ["OTEL_LOGS_EXPORTER"] = "none"
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import StreamingResponse, FileResponse
 from pydantic import BaseModel
-from typing import List
+from typing import List, Optional
 
 from src.services.chat.service import process_query
 from src.config.log import get_logger
@@ -16,11 +16,18 @@ logger = get_logger(__name__)
 
 app = FastAPI(title="RAG Chat API with Phoenix Tracing")
 
+@app.on_event("startup")
+async def startup_event():
+    from src.services.chat.service import memory_manager
+    await memory_manager.setup()
+    logger.info("Memory manager setup completed on startup.")
+
 class Query(BaseModel):
     user_input: str
     doc_names: List[str] = []
     database_name: str
     tag: str
+    session_id: Optional[str] = "default_session"
 
 
 @app.post("/query")
@@ -42,6 +49,7 @@ async def query_endpoint(query: Query):
                 [],  # chat_history placeholder
                 query.database_name,
                 query.tag,
+                session_id=query.session_id
             ):
                 # Ensure each chunk is bytes/str for StreamingResponse
                 if isinstance(chunk, str):

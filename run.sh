@@ -27,14 +27,14 @@ export OTEL_EXPORTER_OTLP_TRACES_ENDPOINT="http://maintverse.com:6006/v1/traces"
 
 # Start Backend
 echo "Starting FastAPI Backend on port 8001..."
-uvicorn src.web.api:app --reload --port 8001 &
+python -m uvicorn src.web.api:app --reload --port 8001 &
 
 # Wait a moment for backend to initialize
 sleep 2
 
 # Start Frontend
 echo "Starting Streamlit Frontend..."
-streamlit run src/web/ui.py
+python -m streamlit run src/web/ui.py
 
 
 # # Wait a moment for frontend to initialize

@@ -1,274 +1,264 @@
-#library imports
-import asyncio
-import os
-from typing import List, Tuple
-from urllib.parse import quote_plus
-from langchain_openai import ChatOpenAI
 import asyncpg
-from pgvector.asyncpg import register_vector
-from sentence_transformers import SentenceTransformer
-import sys
-from pathlib import Path
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(PROJECT_ROOT))
-from src.services.utils.base import BaseUserMemory
-from src.services.config.settings import DB_HOST, DB_PORT, DB_USERNAME, DB_PASSWORD
+import json
+from typing import List, Optional, Any
+from langchain_core.chat_history import BaseChatMessageHistory
+from langchain_core.messages import BaseMessage, HumanMessage, AIMessage
+from langchain_core.vectorstores import VectorStore
+from langchain_core.embeddings import Embeddings
+from langchain_core.documents import Document
 
-#models 
-EMODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"  # 384 dimss
-MODEL_NAME = "gpt-5-nano" # gpt_low_level_model
+from src.services.llm.llm_service import LLMService
+from src.db.postgres import get_postgres_connection
+from src.config.settings import DB_NAME, SCHEMA
+from src.config.log import get_logger
 
-#database connection
-host = DB_HOST
-port = DB_PORT
-db = "apollo"
-user = DB_USERNAME
-pwd = DB_PASSWORD
-sslmode = "disable"
+logger = get_logger(__name__)
 
-PG_DSN = (
-    f"postgresql://{quote_plus(user)}:{quote_plus(pwd)}@{host}:{port}/{db}"
-    f"?sslmode={quote_plus(sslmode)}"
-)
+class AsyncPostgresChatMessageHistory(BaseChatMessageHistory):
+    """
+    Async implementation of chat message history using PostgreSQL.
+    """
+    def __init__(self, session_id: str, db_name: str = DB_NAME):
+        self.session_id = session_id
+        self.db_name = db_name
 
-class HybridMemoryManager:
-    def __init__(self, dsn: str = PG_DSN, language_model_name: str = MODEL_NAME, embedding_model_name: str = EMODEL_NAME):
-        self.dsn = dsn
-        self.language_model = ChatOpenAI(model_name=language_model_name)
-        self.embedding_model = SentenceTransformer(embedding_model_name)
-        self.pool: asyncpg.Pool | None = None
+    async def get_messages(self) -> List[BaseMessage]:
+        """Retrieve messages from the database."""
+        conn = await get_postgres_connection(self.db_name)
+        if not conn:
+            return []
+        try:
+            rows = await conn.fetch(f"""
+                SELECT message_type, content
+                FROM {SCHEMA}.chat_history
+                WHERE session_id = $1
+                ORDER BY created_at ASC;
+            """, self.session_id)
+            
+            messages = []
+            for row in rows:
+                if row['message_type'] == 'human':
+                    messages.append(HumanMessage(content=row['content']))
+                elif row['message_type'] == 'ai':
+                    messages.append(AIMessage(content=row['content']))
+            return messages
+        except Exception as e:
+            logger.error(f"Error retrieving chat history: {e}")
+            return []
+        finally:
+            await conn.close()
+            
+    # Sync method required by BaseChatMessageHistory, but we can't fully support it without blocking.
+    # We will rely on the async version `get_messages` mainly.
+    @property
+    def messages(self) -> List[BaseMessage]:
+        # Using a sync wrapper around async call might need a running loop or new loop.
+        # Ideally, we should use the async interface. 
+        # For now returning empty to satisfy abstract property if accessed via sync property.
+        # But we will expose `get_messages` for async usage.
+        return []
 
-    async def start(self) -> None:
-        async def _init_conn(conn: asyncpg.Connection):
-            # Register vector type + adapters for this connection [web:32]
-            await register_vector(conn)
+    async def add_message(self, message: BaseMessage) -> None:
+        """Add a message to the history."""
+        conn = await get_postgres_connection(self.db_name)
+        if not conn:
+            return
+        
+        msg_type = "human" if isinstance(message, HumanMessage) else "ai"
+        
+        try:
+            await conn.execute(f"""
+                INSERT INTO {SCHEMA}.chat_history (session_id, message_type, content)
+                VALUES ($1, $2, $3);
+            """, self.session_id, msg_type, message.content)
+        except Exception as e:
+            logger.error(f"Error adding message: {e}")
+        finally:
+            await conn.close()
 
-        self.pool = await asyncpg.create_pool(dsn=self.dsn, min_size=1, max_size=10, init=_init_conn)
+    def clear(self) -> None:
+        """Clear session memory."""
+        # Async clear
+        raise NotImplementedError("Use a clear_async method")
 
-    async def stop(self) -> None:
-        if self.pool:
-            await self.pool.close()
-            self.pool = None
+    async def clear_async(self) -> None:
+        conn = await get_postgres_connection(self.db_name)
+        if not conn:
+            return
+        try:
+            await conn.execute(f"DELETE FROM {SCHEMA}.chat_history WHERE session_id = $1", self.session_id)
+        finally:
+            await conn.close()
 
-    async def _embed(self, text: str) -> List[float]:
-        emb = await asyncio.to_thread(self.embedding_model.encode, [text], normalize_embeddings=True)
-        return emb[0].tolist()
+class AsyncPGVectorStore(VectorStore):
+    """
+    Async wrapper for pgvector storage implementing LangChain VectorStore interface.
+    """
+    def __init__(self, db_name: str, embedding_service: LLMService):
+        self.db_name = db_name
+        self.embedding_service = embedding_service
+
+    @property
+    def embeddings(self) -> Optional[Embeddings]:
+        return None  # We use internal service
+
+    async def aadd_texts(
+        self,
+        texts: List[str],
+        metadatas: Optional[List[dict]] = None,
+        **kwargs: Any,
+    ) -> List[str]:
+        """Add texts to the vector store."""
+        conn = await get_postgres_connection(self.db_name)
+        if not conn:
+            return []
+        
+        ids = []
+        try:
+            for text in texts:
+                embedding = await self.embedding_service.abedrock_embedding(text)
+                # We assume session_id is passed in kwargs or metadatas for now using 'session_id' key
+                session_id = metadatas[0].get("session_id", "default") if metadatas else "default"
+                
+                row = await conn.fetchrow(f"""
+                    INSERT INTO {SCHEMA}.user_memories (session_id, content, embedding)
+                    VALUES ($1, $2, $3)
+                    RETURNING id;
+                """, session_id, text, embedding)
+                ids.append(str(row['id']))
+        except Exception as e:
+            logger.error(f"Error adding texts to vector store: {e}")
+        finally:
+            await conn.close()
+        return ids
+
+    async def asimilarity_search(
+        self, query: str, k: int = 4, **kwargs: Any
+    ) -> List[Document]:
+        """Return docs most similar to query."""
+        embedding = await self.embedding_service.abedrock_embedding(query)
+        conn = await get_postgres_connection(self.db_name)
+        if not conn:
+            return []
+        
+        session_id = kwargs.get("filter", {}).get("session_id")
+        
+        try:
+            if session_id:
+                sql = f"""
+                    SELECT content, session_id
+                    FROM {SCHEMA}.user_memories
+                    WHERE session_id = $1
+                    ORDER BY embedding <=> $2
+                    LIMIT $3;
+                """
+                params = [session_id, embedding, k]
+            else:
+                 sql = f"""
+                    SELECT content, session_id
+                    FROM {SCHEMA}.user_memories
+                    ORDER BY embedding <=> $1
+                    LIMIT $2;
+                """
+                 params = [embedding, k]
+
+            rows = await conn.fetch(sql, *params)
+            
+            return [
+                Document(page_content=row['content'], metadata={"session_id": row['session_id']}) 
+                for row in rows
+            ]
+        except Exception as e:
+            logger.error(f"Error searching vector store: {e}")
+            return []
+        finally:
+            await conn.close()
+
+    # Required abstract methods stub
+    def add_texts(self, texts, metadatas=None, **kwargs):
+        raise NotImplementedError("Use async add_texts")
+        
+    def similarity_search(self, query, k=4, **kwargs):
+        raise NotImplementedError("Use async similarity_search")
+
+    @classmethod
+    def from_texts(cls, texts, embedding, metadatas=None, **kwargs):
+        raise NotImplementedError("Not supported")
+
+
+class MemoryManager:
+    """
+    Manages long-term and short-term user memory using PostgreSQL and pgvector.
+    Exposes LangChain compatible memory objects.
+    """
+
+    def __init__(self, db_name: str = DB_NAME):
+        self.db_name = db_name
+        self.llm = LLMService()
+        self.vector_store = AsyncPGVectorStore(db_name, self.llm)
 
     async def setup(self) -> None:
-        assert self.pool is not None
-        async with self.pool.acquire() as conn:
-            await conn.execute("CREATE EXTENSION IF NOT EXISTS vector;")  # [web:32]
-            await conn.execute(
-                """
-                CREATE TABLE IF NOT EXISTS long_term_user_memory (
-                  id BIGSERIAL PRIMARY KEY,
-                  session_id TEXT NOT NULL,
-                  memory_type TEXT NOT NULL DEFAULT 'summary',
-                  content TEXT NOT NULL,
-                  embedding vector(384) NOT NULL,
-                  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
-                );
-                """
-            )
+        """Initialize database tables and extensions."""
+        conn = await get_postgres_connection(self.db_name)
+        if not conn:
+            logger.error("Failed to connect to database for memory setup.")
+            return
 
-            await conn.execute(
-                """
-                CREATE TABLE IF NOT EXISTS document_memory (
-                id BIGSERIAL PRIMARY KEY,
-                session_id TEXT NOT NULL,
-                memory_type TEXT NOT NULL DEFAULT 'summary',
-                content TEXT NOT NULL,
-                embedding vector(384) NOT NULL,
-                created_at TIMESTAMPTZ NOT NULL DEFAULT now()
-            );
-                """
-            )
-            await conn.execute(
-                """
-                CREATE INDEX IF NOT EXISTS session_memory_embedding_ivfflat
-                ON session_memory
-                USING ivfflat (embedding vector_cosine_ops)
-                WITH (lists = 100);
-                """
-            )
-            await conn.execute(
-                "CREATE INDEX IF NOT EXISTS session_memory_session_id_idx ON session_memory(session_id);"
-            )
+        logger.info(f"Starting memory setup for database: {self.db_name}, schema: {SCHEMA}")
 
-    async def insert_memory(self, session_id: str, content: str, memory_type: str = "summary") -> int:
-        assert self.pool is not None
-        emb = await self._embed(content)
-        async with self.pool.acquire() as conn:
-            row = await conn.fetchrow(
-                """
-                INSERT INTO session_memory (session_id, memory_type, content, embedding)
-                VALUES ($1, $2, $3, $4)
-                RETURNING id;
-                """,
-                session_id,
-                memory_type,
-                content,
-                emb,
-            )
-            return int(row["id"])
-    
-    async def insert_summarized_memory(self, session_id: str, content: str, memory_type: str = "summarized") -> int:
-        async with self.pool.acquire() as conn:
-            rows = await conn.fetch(
-                """
-                SELECT content
-                FROM session_memory
-                WHERE session_id = $1
-                """,
-                session_id,
-            )
-        assert self.pool is not None
-        emb = await self._embed(content)
-        async with self.pool.acquire() as conn:
-            row = await conn.fetchrow(
-                """
-                INSERT INTO long_term_user_memory (session_id, memory_type, content, embedding)
-                VALUES ($1, $2, $3, $4)
-                RETURNING id;
-                """,
-                session_id,
-                memory_type,
-                content,
-                emb,
-            )
-            return int(row["id"])
+        try:
+            async with conn.transaction():
+                await conn.execute(f"CREATE SCHEMA IF NOT EXISTS {SCHEMA};")
+                await conn.execute("CREATE EXTENSION IF NOT EXISTS vector;")
+                
+                # Long-term memory table
+                await conn.execute(f"""
+                    CREATE TABLE IF NOT EXISTS {SCHEMA}.user_memories (
+                        id BIGSERIAL PRIMARY KEY,
+                        session_id TEXT NOT NULL,
+                        content TEXT NOT NULL,
+                        embedding vector(1024) NOT NULL,
+                        created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+                    );
+                """)
+                
+                await conn.execute(f"""
+                    CREATE INDEX IF NOT EXISTS user_memories_embedding_idx 
+                    ON {SCHEMA}.user_memories 
+                    USING hnsw (embedding vector_cosine_ops);
+                """)
+                
+                await conn.execute(f"""
+                    CREATE INDEX IF NOT EXISTS user_memories_session_id_idx 
+                    ON {SCHEMA}.user_memories (session_id);
+                """)
 
-    async def search(self, session_id: str, query: str, k: int = 5) -> List[Tuple[int, str, float]]:
-        assert self.pool is not None
-        qemb = await self._embed(query)
-        async with self.pool.acquire() as conn:
-            rows = await conn.fetch(
-                """
-                SELECT id, content, (embedding <=> $1) AS cosine_distance
-                FROM session_memory
-                WHERE session_id = $2
-                ORDER BY embedding <=> $1
-                LIMIT $3;
-                """,
-                qemb,
-                session_id,
-                k,
-            )
-            return [(int(r["id"]), r["content"], float(r["cosine_distance"])) for r in rows]
+                # Short-term chat history table
+                await conn.execute(f"""
+                    CREATE TABLE IF NOT EXISTS {SCHEMA}.chat_history (
+                        id BIGSERIAL PRIMARY KEY,
+                        session_id TEXT NOT NULL,
+                        message_type TEXT NOT NULL, -- 'human' or 'ai'
+                        content TEXT NOT NULL,
+                        created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+                    );
+                """)
+                
+                await conn.execute(f"""
+                    CREATE INDEX IF NOT EXISTS chat_history_session_id_idx 
+                    ON {SCHEMA}.chat_history (session_id);
+                """)
 
+            logger.info("Memory database setup completed successfully.")
+        except Exception as e:
+            logger.error(f"Error during memory setup: {e}", exc_info=True)
+        finally:
+            await conn.close()
 
-#---------------------------------------------------------------------------------------------------------------------
-# import asyncio
-# from typing import List, Tuple
-# import os
-# from urllib.parse import quote_plus
-# import psycopg
-# from pgvector.psycopg import register_vector_async
-# from sentence_transformers import SentenceTransformer
-# import sys
-# sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-# from config.settings import DB_HOST, DB_PORT, DB_USERNAME, DB_PASSWORD
+    def get_chat_history(self, session_id: str) -> AsyncPostgresChatMessageHistory:
+        """Get the chat history object for a session."""
+        return AsyncPostgresChatMessageHistory(session_id, self.db_name)
 
-# MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"  # 384 dims
-# from dotenv import load_dotenv
-
-# load_dotenv()  
-
-# host = DB_HOST
-# port = DB_PORT
-# db   = "apollo"
-# user = DB_USERNAME 
-# pwd  = DB_PASSWORD
-# sslmode = "disable"
-
-# # URI DSN (recommended)
-# PG_DSN = (
-#     f"postgresql://{quote_plus(user)}:{quote_plus(pwd)}@{host}:{port}/{db}"
-#     f"?sslmode={quote_plus(sslmode)}"
-# )
-# class AsyncMemoryVectorStore:
-#     def __init__(self, dsn: str, model_name: str = MODEL_NAME):
-#         self.dsn = dsn
-#         self.model = SentenceTransformer(model_name)
-
-#     async def _embed(self, text: str) -> List[float]:
-#         # Offload sync embedding to a worker thread to keep asyncio responsive
-#         emb = await asyncio.to_thread(self.model.encode, [text], normalize_embeddings=True)
-#         return emb[0].tolist()
-
-#     async def setup(self) -> None:
-#         conn = await psycopg.AsyncConnection.connect(self.dsn)
-#         try:
-#             await register_vector_async(conn)  # required for pgvector types [web:32][web:36]
-#             async with conn.cursor() as cur:
-#                 await cur.execute("CREATE EXTENSION IF NOT EXISTS vector;")
-#                 await cur.execute(
-#                     """
-#                     CREATE TABLE IF NOT EXISTS session_memory (
-#                       id BIGSERIAL PRIMARY KEY,
-#                       session_id TEXT NOT NULL,
-#                       memory_type TEXT NOT NULL DEFAULT 'summary',
-#                       content TEXT NOT NULL,
-#                       embedding vector(384) NOT NULL,
-#                       created_at TIMESTAMPTZ NOT NULL DEFAULT now()
-#                     );
-#                     """
-#                 )
-#                 await cur.execute(
-#                     """
-#                     CREATE INDEX IF NOT EXISTS session_memory_embedding_ivfflat
-#                     ON session_memory
-#                     USING ivfflat (embedding vector_cosine_ops)
-#                     WITH (lists = 100);
-#                     """
-#                 )
-#                 await cur.execute(
-#                     "CREATE INDEX IF NOT EXISTS session_memory_session_id_idx ON session_memory(session_id);"
-#                 )
-#             await conn.commit()
-#         finally:
-#             await conn.close()
-
-#     async def insert_memory(self, session_id: str, content: str, memory_type: str = "summary") -> int:
-#         emb = await self._embed(content)
-#         conn = await psycopg.AsyncConnection.connect(self.dsn)
-#         try:
-#             await register_vector_async(conn)  # ensure vector adaptation 
-#             async with conn.cursor() as cur:
-#                 await cur.execute(
-#                     """
-#                     INSERT INTO session_memory (session_id, memory_type, content, embedding)
-#                     VALUES (%s, %s, %s, %s)
-#                     RETURNING id;
-#                     """,
-#                     (session_id, memory_type, content, emb),
-#                 )
-#                 row = await cur.fetchone()
-#             await conn.commit()
-#             return int(row[0])
-#         finally:
-#             await conn.close()
-
-#     async def search(self, session_id: str, query: str, k: int = 5) -> List[Tuple[int, str, float]]:
-#         qemb = await self._embed(query)
-#         conn = await psycopg.AsyncConnection.connect(self.dsn)
-#         try:
-#             await register_vector_async(conn)  
-#             async with conn.cursor() as cur:
-#                 # cosine distance: smaller => more similar
-#                 await cur.execute(
-#                     """
-#                     SELECT id, content, (embedding <=> %s) AS cosine_distance
-#                     FROM session_memory
-#                     WHERE session_id = %s
-#                     ORDER BY embedding <=> %s
-#                     LIMIT %s;
-#                     """,
-#                     (qemb, session_id, qemb, k),
-#                 )
-#                 rows = await cur.fetchall()
-#             return [(int(r[0]), r[1], float(r[2])) for r in rows]
-#         finally:
-#             await conn.close()
-
-
+    def get_vector_store(self) -> AsyncPGVectorStore:
+        """Get the vector store object."""
+        return self.vector_store

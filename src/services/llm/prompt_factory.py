@@ -86,6 +86,6 @@ class PromptFactory:
         version = self.active["intent_classification"]
         template = self.config["intent_classification"][version]["system"]
 
-        return self._build_prompt(template, ["query"])
+        return self._build_prompt(template, ["query", "history"])
     
 

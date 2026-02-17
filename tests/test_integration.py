@@ -11,6 +11,9 @@ from typing import Generator
 # Configuration
 # ---------------------------
 
+import os
+import sys
+
 API_HOST = "http://127.0.0.1"
 API_PORT = 8001
 API_BASE_URL = f"{API_HOST}:{API_PORT}"
@@ -18,9 +21,10 @@ HEALTH_ENDPOINT = f"{API_BASE_URL}/health"
 QUERY_ENDPOINT = f"{API_BASE_URL}/query"
 
 API_CMD = [
+    sys.executable,
+    "-m",
     "uvicorn",
     "src.web.api:app",
-    "--reload",
     "--port",
     str(API_PORT),
 ]

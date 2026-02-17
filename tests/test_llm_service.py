@@ -15,7 +15,7 @@ sys.modules["phoenix"] = mock.MagicMock()
 sys.modules["opentelemetry.exporter.otlp.proto.http.trace_exporter"] = mock.MagicMock()
 sys.modules["openinference.instrumentation.openai"] = mock.MagicMock()
 
-from src.features.llm.llm_service import LLMService
+from src.services.llm.llm_service import LLMService
 
 @pytest.fixture(autouse=True)
 def mock_openai_and_bedrock(monkeypatch):
@@ -27,17 +27,17 @@ def mock_openai_and_bedrock(monkeypatch):
     # invoke returns an object with .content and .response_metadata
     mock_response = mock.MagicMock(content="Result", response_metadata={"token_usage": {"total_tokens": 10}})
     mock_chat.return_value.invoke.return_value = mock_response
-    monkeypatch.setattr("src.features.llm.llm_service.ChatOpenAI", mock_chat)
+    monkeypatch.setattr("src.services.llm.llm_service.ChatOpenAI", mock_chat)
 
     # Mock boto3 client for Bedrock
     mock_boto_client = mock.MagicMock()
     # bedrock embedding returns a fake body with embedding list
     mock_body = mock.MagicMock(read=mock.MagicMock(return_value=b"{\"embedding\": [0.1, 0.2]}"))
     mock_boto_client.invoke_model.return_value = {"body": mock_body}
-    monkeypatch.setattr("src.features.llm.llm_service.boto3.client", lambda *a, **kw: mock_boto_client)
+    monkeypatch.setattr("src.services.llm.llm_service.boto3.client", lambda *a, **kw: mock_boto_client)
 
     # Mock image loading to avoid file system access
-    monkeypatch.setattr("src.features.llm.llm_service.Image.open", lambda path: mock.MagicMock())
+    monkeypatch.setattr("src.services.llm.llm_service.Image.open", lambda path: mock.MagicMock())
 
 def test_openai_stream():
     service = LLMService()

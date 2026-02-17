@@ -3,14 +3,14 @@ from unittest.mock import AsyncMock, MagicMock, patch
 import sys
 import pathlib
 sys.path.append(str(pathlib.Path(__file__).parent.parent))
-from src.features.retriever.service import search_and_unpack_results
+from src.services.retriever.service import search_and_unpack_results
 
 
 def test_search_and_unpack_results_success():
     """Validate that the function returns correctly unpacked results."""
 
-    with patch("src.features.retriever.service.llm") as mock_llm, \
-         patch("src.features.retriever.service.search_vector_store", new_callable=AsyncMock) as mock_search_vector_store:
+    with patch("src.services.retriever.service.llm") as mock_llm, \
+         patch("src.services.retriever.service.search_vector_store", new_callable=AsyncMock) as mock_search_vector_store:
 
         # ----------------------------
         # Mock embedding generation
