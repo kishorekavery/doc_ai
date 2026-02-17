@@ -19,10 +19,11 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install uv
+      - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
           python -m pip install uv
+          uv sync
 
       - name: Run API and Tests via script (using prelive DB)
         env:
@@ -50,7 +51,7 @@ jobs:
           echo "API started with PID $API_PID"
 
           # Wait for health endpoint
-          timeout 30s bash -c 'until curl -fsS http://127.0.0.1:8001/health > /dev/null; do sleep 1; done' || {
+          timeout 60s bash -c 'until curl -fsS http://127.0.0.1:8001/health > /dev/null; do sleep 1; done' || {
             echo "API did not become healthy in time"; kill $API_PID; exit 1;
           }
           echo "API is healthy, running tests..."
