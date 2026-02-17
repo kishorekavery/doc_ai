@@ -2912,3 +2912,4 @@ asyncpg.exceptions.UndefinedObjectError: type "vector" does not exist
 2026-02-12 18:51:30,406 | ERROR | src.utils.memory.memory_manager | memory_manager.py:75 | add_message | Error adding message: relation "ai.chat_history" does not exist
 2026-02-12 18:51:30,653 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
 2026-02-12 18:51:30,949 | ERROR | src.utils.memory.memory_manager | memory_manager.py:130 | aadd_texts | Error adding texts to vector store: An error occurred (UnrecognizedClientException) when calling the InvokeModel operation: The security token included in the request is invalid.
+2026-02-17 12:58:30,602 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client

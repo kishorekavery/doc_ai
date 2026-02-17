@@ -45,7 +45,7 @@ jobs:
           OTEL_METRICS_EXPORTER: none
           OTEL_LOGS_EXPORTER: none
         run: |
-          uv run python tests/run_test.pyapi:app --host 127.0.0.1 --port 8001 &
+          uv run uvicorn src.web.api:app --host 127.0.0.1 --port 8001 &
           API_PID=$!
           echo "API started with PID $API_PID"
 
@@ -89,5 +89,5 @@ jobs:
           file: ./Dockerfile
           push: true
           tags: |
-            ${{ secrets.DOCKERHUB_USERNAME }}/document_retriever:1.0.2
+            ${{ secrets.DOCKERHUB_USERNAME }}/document_retriever:1.0.3
             ${{ secrets.DOCKERHUB_USERNAME }}/document_retriever:${{ github.sha }}
