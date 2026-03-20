@@ -58,3 +58,6 @@ rush/
 
 #misc
 run.sh
+
+#notebooks
+*.ipynb

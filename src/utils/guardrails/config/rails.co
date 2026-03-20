@@ -1,0 +1,16 @@
+# Dialogue flows and rails
+
+define user ask off topic
+  "What is the weather like?"
+  "Can you write a poem for me?"
+  "How do I bake a cake?"
+  "Tell me a joke."
+  "Who won the world cup?"
+  "What is your favorite color?"
+
+define bot refuse to answer
+  "I'm sorry, I can only assist with questions related to the documents provided. Please ask something on-topic."
+
+define flow
+  user ask off topic
+  bot refuse to answer

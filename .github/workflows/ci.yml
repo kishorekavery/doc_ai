@@ -1,80 +1,100 @@
-name: CI
+name: Document Retriever CI
 
 on:
   push:
-    branches: ["main"]
+    branches: [main]
+    paths:
+      - "document_retriever/**"
+      - ".github/workflows/ci.yml"   # re-run if the workflow itself changes
   pull_request:
+    branches: [main]
+    paths:
+      - "document_retriever/**"
+
+# Cancel in-progress runs for the same branch/PR
+concurrency:
+  group: retriever-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  IMAGE_NAME: ${{ secrets.DOCKERHUB_USERNAME }}/document-retriever
 
 jobs:
+  # ──────────────────────────────────────────────
+  # 1. TEST
+  # ──────────────────────────────────────────────
   test:
+    name: Test
     runs-on: ubuntu-latest
     environment: CI SECRETS
+    defaults:
+      run:
+        working-directory: document_retriever
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Set up Python
-        uses: actions/setup-python@v4
+      - name: Set up Python + uv (with cache)
+        uses: astral-sh/setup-uv@v5
         with:
           python-version: "3.12"
+          enable-cache: true
 
       - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          python -m pip install uv
-          uv sync
+        run: uv sync --frozen
 
-      - name: Run API and Tests via script (using prelive DB)
+      - name: Start API and run tests
         env:
-          # Prelive DB (store these in GitHub Environment/Repo Secrets)
-
-          DB_USERNAME: ${{ secrets.PRELIVE_DB_USERNAME }}
-          DB_PASSWORD: ${{ secrets.PRELIVE_DB_PASSWORD }}
-          DB_HOST: ${{ secrets.PRELIVE_DB_HOST }}
-          DB_PORT: ${{ secrets.PRELIVE_DB_PORT }}
-
-          # Secrets
-          AWS_ACCESS_KEY: ${{ secrets.AWS_ACCESS_KEY }}
-          AWS_SECRET_KEY: ${{ secrets.AWS_SECRET_KEY }}
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-
-          # Configuration
-          AWS_REGION: ${{ secrets.AWS_REGION }}
-          AWS_S3_REGION: ${{ secrets.AWS_S3_REGION }}
-
+          DB_USERNAME:  ${{ secrets.PRELIVE_DB_USERNAME }}
+          DB_PASSWORD:  ${{ secrets.PRELIVE_DB_PASSWORD }}
+          DB_HOST:      ${{ secrets.PRELIVE_DB_HOST }}
+          DB_PORT:      ${{ secrets.PRELIVE_DB_PORT }}
+          DB_NAME:      ${{ secrets.PRELIVE_DB_NAME }}
+          AWS_ACCESS_KEY:   ${{ secrets.AWS_ACCESS_KEY }}
+          AWS_SECRET_KEY:   ${{ secrets.AWS_SECRET_KEY }}
+          AWS_REGION:       ${{ secrets.AWS_REGION }}
+          AWS_S3_REGION:    ${{ secrets.AWS_S3_REGION }}
+          OPENAI_API_KEY:   ${{ secrets.OPENAI_API_KEY }}
           OTEL_METRICS_EXPORTER: none
-          OTEL_LOGS_EXPORTER: none
+          OTEL_LOGS_EXPORTER:    none
         run: |
           uv run uvicorn src.web.api:app --host 127.0.0.1 --port 8001 &
           API_PID=$!
           echo "API started with PID $API_PID"
 
-          # Wait for health endpoint
+          # Wait up to 60 s for /health to respond
           timeout 60s bash -c 'until curl -fsS http://127.0.0.1:8001/health > /dev/null; do sleep 1; done' || {
-            echo "API did not become healthy in time"; kill $API_PID; exit 1;
+            echo "API did not become healthy in time"
+            kill $API_PID
+            exit 1
           }
-          echo "API is healthy, running tests..."
+          echo "API is healthy — running test suite..."
 
-          # Run full test suite
           uv run pytest -q
           TEST_EXIT=$?
 
-          # Stop API
           kill $API_PID || true
           exit $TEST_EXIT
 
+  # ──────────────────────────────────────────────
+  # 2. BUILD & PUSH TO DOCKER HUB
+  # ──────────────────────────────────────────────
   docker:
+    name: Build & Push Docker Image
     needs: test
     runs-on: ubuntu-latest
     environment: CI SECRETS
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    defaults:
+      run:
+        working-directory: document_retriever
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Login to Docker Hub
+      - name: Log in to Docker Hub
         uses: docker/login-action@v3
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
@@ -83,12 +103,22 @@ jobs:
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
 
+      - name: Extract Docker metadata (tags & labels)
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ env.IMAGE_NAME }}
+          tags: |
+            type=sha,prefix=sha-
+            type=raw,value=latest,enable=${{ github.ref == 'refs/heads/main' }}
+
       - name: Build and push
         uses: docker/build-push-action@v6
         with:
-          context: .
-          file: ./Dockerfile
+          context: ./document_retriever
+          file: ./document_retriever/Dockerfile
           push: true
-          tags: |
-            ${{ secrets.DOCKERHUB_USERNAME }}/document_retriever:1.0.3
-            ${{ secrets.DOCKERHUB_USERNAME }}/document_retriever:${{ github.sha }}
+          tags:    ${{ steps.meta.outputs.tags }}
+          labels:  ${{ steps.meta.outputs.labels }}
+          cache-from: type=registry,ref=${{ env.IMAGE_NAME }}:buildcache
+          cache-to:   type=registry,ref=${{ env.IMAGE_NAME }}:buildcache,mode=max

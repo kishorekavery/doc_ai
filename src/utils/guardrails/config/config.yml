@@ -1,0 +1,13 @@
+# NeMo Guardrails Configuration
+
+models:
+  - type: main
+    engine: openai
+    model: gpt-4o
+
+instructions:
+  - type: general
+    content: |
+      You are a Document QA Assistant. You provide helpful and accurate answers based on the provided documents.
+      You must not answer questions that are not related to the documents or are off-topic.
+      If a user asks something off-topic, politely refuse.

@@ -21,7 +21,9 @@ from src.config.settings import (
     AWS_ACCESS_KEY,
     AWS_SECRET_KEY,
     AWS_REGION,
-    LLAMA_MODEL
+    LLAMA_MODEL,
+    MAX_TOKENS,
+    TEMPERATURE
 )
 
 class LLMService:
@@ -87,8 +89,8 @@ class LLMService:
 
         llm = ChatOpenAI(
             model=MODEL_NAME,
-            temperature=0.7,
-            max_tokens=4096,
+            temperature=TEMPERATURE,
+            max_tokens=MAX_TOKENS,
             streaming=True,
             stream_options={"include_usage": True},
             api_key=OPENAI_API_KEY
@@ -122,8 +124,8 @@ class LLMService:
 
         llm = ChatOpenAI(
             model=MODEL_NAME,
-            temperature=0.7,
-            max_tokens=4096,
+            temperature=TEMPERATURE,
+            max_tokens=MAX_TOKENS,
             api_key=OPENAI_API_KEY
         )
 
@@ -149,12 +151,13 @@ class LLMService:
     def bedrock_client(self):
         """Lazy-init Bedrock client."""
         if not self._bedrock_client:
-            self._bedrock_client = boto3.client(
-                "bedrock-runtime",
+            session = boto3.Session(
                 aws_access_key_id=AWS_ACCESS_KEY,
                 aws_secret_access_key=AWS_SECRET_KEY,
-                region_name=AWS_REGION
+                region_name=AWS_REGION,
+                aws_session_token=None # Explicitly no token
             )
+            self._bedrock_client = session.client("bedrock-runtime")
         return self._bedrock_client
 
     #bedrock_embedding
@@ -193,8 +196,8 @@ class LLMService:
 
         messages = [{"role": "user", "content": content}]
         inference_config = {
-            "maxTokens": 4096,
-            "temperature": 0.7,
+            "maxTokens": MAX_TOKENS,
+            "temperature": TEMPERATURE,
             "topP": 0.3
         }
 
@@ -220,8 +223,8 @@ class LLMService:
 
         payload = {
             "prompt": prompt,
-            "temperature": 0.1,
-            "max_gen_len": 512
+            "temperature": TEMPERATURE,
+            "max_gen_len": MAX_TOKENS
         }
 
         try:
@@ -302,3 +305,4 @@ class LLMService:
 
         for chunk in chunks:
             yield chunk
+    

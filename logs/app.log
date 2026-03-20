@@ -2913,3 +2913,1097 @@ asyncpg.exceptions.UndefinedObjectError: type "vector" does not exist
 2026-02-12 18:51:30,653 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
 2026-02-12 18:51:30,949 | ERROR | src.utils.memory.memory_manager | memory_manager.py:130 | aadd_texts | Error adding texts to vector store: An error occurred (UnrecognizedClientException) when calling the InvokeModel operation: The security token included in the request is invalid.
 2026-02-17 12:58:30,602 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-19 19:25:24,894 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-19 19:25:28,137 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-19 19:25:41,551 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-19 19:27:11,799 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-19 19:27:15,617 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-19 19:27:20,539 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-19 19:29:55,375 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-19 19:29:55,437 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-19 19:29:57,453 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-19 19:30:07,998 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-19 19:30:08,120 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: hi for docs=[] db=apollo tag=document
+2026-02-19 19:30:10,816 | INFO | LLMService | llm_service.py:132 | openai_invoke | Token usage: {'completion_tokens': 19, 'prompt_tokens': 216, 'total_tokens': 235, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-02-19 19:30:30,160 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-19 19:30:30,275 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: hello for docs=[] db=apollo tag=document
+2026-02-19 19:30:31,952 | INFO | LLMService | llm_service.py:132 | openai_invoke | Token usage: {'completion_tokens': 11, 'prompt_tokens': 216, 'total_tokens': 227, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-02-19 19:30:41,735 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-19 19:30:41,848 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: what is apple for docs=[] db=apollo tag=document
+2026-02-19 19:30:43,496 | INFO | LLMService | llm_service.py:132 | openai_invoke | Token usage: {'completion_tokens': 19, 'prompt_tokens': 216, 'total_tokens': 235, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-02-19 19:30:49,565 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-19 19:30:49,677 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: hello for docs=[] db=apollo tag=document
+2026-02-19 19:30:51,512 | INFO | LLMService | llm_service.py:132 | openai_invoke | Token usage: {'completion_tokens': 21, 'prompt_tokens': 216, 'total_tokens': 237, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-02-19 19:31:02,426 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-19 19:31:02,533 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: what is apple for docs=[] db=apollo tag=document
+2026-02-19 19:31:05,609 | INFO | LLMService | llm_service.py:132 | openai_invoke | Token usage: {'completion_tokens': 21, 'prompt_tokens': 216, 'total_tokens': 237, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-02-20 10:16:00,653 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-20 10:16:11,432 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: hi for docs=[] db=apollo tag=document
+2026-02-20 10:17:07,145 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-20 10:17:37,540 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-20 10:29:47,519 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-20 10:29:54,162 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-20 10:30:03,374 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-20 10:31:06,478 | INFO | LLMService | llm_service.py:132 | openai_invoke | Token usage: {'completion_tokens': 11, 'prompt_tokens': 216, 'total_tokens': 227, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-02-20 10:32:56,667 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-20 10:33:05,550 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-20 10:33:12,159 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-20 10:33:19,235 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: hi for docs=[] db=apollo tag=document
+2026-02-20 10:33:22,035 | INFO | LLMService | llm_service.py:132 | openai_invoke | Token usage: {'completion_tokens': 21, 'prompt_tokens': 216, 'total_tokens': 237, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-02-20 10:34:28,253 | WARNING | src.db.postgres | postgres.py:30 | get_postgres_connection | Error connecting to PostgreSQL: 
+2026-02-20 10:36:08,303 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-20 10:36:23,260 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-20 10:36:24,525 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: what is Apple Inc  for docs=[] db=apollo tag=document
+2026-02-20 10:36:26,201 | INFO | LLMService | llm_service.py:132 | openai_invoke | Token usage: {'completion_tokens': 11, 'prompt_tokens': 216, 'total_tokens': 227, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-02-20 10:36:35,012 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-20 10:36:36,265 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: hi for docs=[] db=apollo tag=document
+2026-02-20 10:36:40,157 | INFO | LLMService | llm_service.py:132 | openai_invoke | Token usage: {'completion_tokens': 29, 'prompt_tokens': 216, 'total_tokens': 245, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-02-20 10:36:57,271 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-20 10:37:05,055 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-20 10:37:07,843 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: what is in CBU manuals  for docs=['CBU Mixing HF 440 HPP.pdf'] db=apollo tag=document
+2026-02-20 10:37:18,126 | INFO | LLMService | llm_service.py:132 | openai_invoke | Token usage: {'completion_tokens': 11, 'prompt_tokens': 216, 'total_tokens': 227, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-02-20 11:14:54,219 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-20 11:15:00,971 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-20 11:15:07,192 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-20 11:19:12,161 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-20 11:19:18,841 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-20 12:07:28,421 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-20 12:07:31,460 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-20 12:07:31,851 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: HI for docs=[] db=apollo tag=document
+2026-02-20 12:07:32,082 | ERROR | src.web.api | api.py:60 | event_stream | Error in streaming pipeline: process_query() got an unexpected keyword argument 'session_id'
+Traceback (most recent call last):
+  File "/Users/maintwiz/Downloads/document_intelligent/document_retriever/src/web/api.py", line 46, in event_stream
+    async for chunk in process_query(
+                       ^^^^^^^^^^^^^^
+TypeError: process_query() got an unexpected keyword argument 'session_id'
+2026-02-20 12:08:23,031 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-20 12:08:25,478 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-20 12:08:35,139 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-20 12:08:41,808 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-20 12:08:41,885 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: HI for docs=[] db=apollo tag=document
+2026-02-20 12:08:41,893 | ERROR | src.web.api | api.py:59 | event_stream | Error in streaming pipeline: 'intent_classification'
+Traceback (most recent call last):
+  File "/Users/maintwiz/Downloads/document_intelligent/document_retriever/src/web/api.py", line 46, in event_stream
+    async for chunk in process_query(
+  File "/Users/maintwiz/Downloads/document_intelligent/document_retriever/src/services/chat/service.py", line 285, in process_query
+    type, content = query_handler(query,ctx)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/maintwiz/Downloads/document_intelligent/document_retriever/src/services/chat/service.py", line 162, in query_handler
+    prompt = f"{prompt_factory.build_intent_prompt()}\n\nQuery: {query}\nAnswer:"
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/maintwiz/Downloads/document_intelligent/document_retriever/src/services/llm/prompt_factory.py", line 87, in build_intent_prompt
+    template = self.config["intent_classification"][version]["system"]
+               ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'intent_classification'
+2026-02-20 12:10:30,912 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-20 12:10:36,917 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-20 12:10:42,948 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-20 12:10:57,159 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-20 12:10:57,310 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: hi for docs=[] db=apollo tag=document
+2026-02-20 12:10:57,329 | ERROR | src.web.api | api.py:59 | event_stream | Error in streaming pipeline: 'intent_classification'
+Traceback (most recent call last):
+  File "/Users/maintwiz/Downloads/document_intelligent/document_retriever/src/web/api.py", line 46, in event_stream
+    async for chunk in process_query(
+  File "/Users/maintwiz/Downloads/document_intelligent/document_retriever/src/services/chat/service.py", line 285, in process_query
+    type, content = query_handler(query,ctx)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/maintwiz/Downloads/document_intelligent/document_retriever/src/services/chat/service.py", line 162, in query_handler
+    prompt = f"{prompt_factory.build_intent_prompt()}\n\nQuery: {query}\nAnswer:"
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/maintwiz/Downloads/document_intelligent/document_retriever/src/services/llm/prompt_factory.py", line 87, in build_intent_prompt
+    template = self.config["intent_classification"][version]["system"]
+               ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'intent_classification'
+2026-02-20 12:11:08,507 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-20 12:11:12,872 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-20 12:11:21,256 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-20 12:11:21,333 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: hi for docs=[] db=apollo tag=document
+2026-02-20 12:11:21,339 | ERROR | src.web.api | api.py:59 | event_stream | Error in streaming pipeline: 'intent_classification'
+Traceback (most recent call last):
+  File "/Users/maintwiz/Downloads/document_intelligent/document_retriever/src/web/api.py", line 46, in event_stream
+    async for chunk in process_query(
+  File "/Users/maintwiz/Downloads/document_intelligent/document_retriever/src/services/chat/service.py", line 285, in process_query
+    type, content = query_handler(query,ctx)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/maintwiz/Downloads/document_intelligent/document_retriever/src/services/chat/service.py", line 162, in query_handler
+    prompt = f"{prompt_factory.build_intent_prompt()}\n\nQuery: {query}\nAnswer:"
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/maintwiz/Downloads/document_intelligent/document_retriever/src/services/llm/prompt_factory.py", line 87, in build_intent_prompt
+    template = self.config["intent_classification"][version]["system"]
+               ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'intent_classification'
+2026-02-20 12:14:03,013 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-20 12:14:44,033 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-20 12:14:50,418 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-20 12:14:59,755 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-20 12:14:59,846 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: hi for docs=[] db=apollo tag=document
+2026-02-20 12:15:02,303 | INFO | LLMService | llm_service.py:132 | openai_invoke | Token usage: {'completion_tokens': 22, 'prompt_tokens': 90, 'total_tokens': 112, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-02-20 12:15:51,342 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-20 12:15:51,478 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: hi for docs=[] db=apollo tag=document
+2026-02-20 12:15:53,205 | INFO | LLMService | llm_service.py:132 | openai_invoke | Token usage: {'completion_tokens': 22, 'prompt_tokens': 90, 'total_tokens': 112, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-02-20 12:16:09,921 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-20 12:16:10,044 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: what is apple  for docs=[] db=apollo tag=document
+2026-02-20 12:16:12,996 | INFO | LLMService | llm_service.py:132 | openai_invoke | Token usage: {'completion_tokens': 52, 'prompt_tokens': 92, 'total_tokens': 144, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-02-23 10:49:44,020 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-23 10:49:56,637 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-23 10:49:57,296 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-23 10:50:00,639 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-23 10:50:13,258 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-23 10:50:13,419 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: hi for docs=[] db=apollo tag=document
+2026-02-23 10:50:15,691 | INFO | LLMService | llm_service.py:132 | openai_invoke | Token usage: {'completion_tokens': 22, 'prompt_tokens': 92, 'total_tokens': 114, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-02-23 11:09:41,462 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-23 11:09:55,938 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-23 11:09:56,256 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: what are the topics in the CBU mix manuals for docs=['CBU Mixing HF 440 HPP.pdf'] db=apollo tag=document
+2026-02-23 11:09:58,589 | INFO | LLMService | llm_service.py:132 | openai_invoke | Token usage: {'completion_tokens': 37, 'prompt_tokens': 101, 'total_tokens': 138, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-02-23 11:56:06,447 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-23 11:56:11,197 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-23 11:56:11,930 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-23 11:56:12,105 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: hi for docs=[] db=apollo tag=document
+2026-02-23 11:56:14,322 | INFO | LLMService | llm_service.py:132 | openai_invoke | Token usage: {'completion_tokens': 18, 'prompt_tokens': 92, 'total_tokens': 110, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-02-23 11:56:56,731 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-23 11:57:04,405 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-23 11:57:04,584 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: what are the topics are covered in  CBU mix Manuals  for docs=['CBU Mixing HF 440 HPP.pdf'] db=apollo tag=document
+2026-02-23 11:57:06,640 | INFO | LLMService | llm_service.py:132 | openai_invoke | Token usage: {'completion_tokens': 61, 'prompt_tokens': 103, 'total_tokens': 164, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-02-26 14:04:00,323 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-26 14:04:15,730 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-26 14:04:34,000 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-26 14:04:34,139 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: hi for docs=[] db=apollo tag=document
+2026-02-26 14:04:34,167 | ERROR | src.web.api | api.py:59 | event_stream | Error in streaming pipeline: '"type"'
+Traceback (most recent call last):
+  File "/Users/maintwiz/Downloads/document_intelligent/document_retriever/src/web/api.py", line 46, in event_stream
+    async for chunk in process_query(
+  File "/Users/maintwiz/Downloads/document_intelligent/document_retriever/src/services/chat/service.py", line 289, in process_query
+    type, content = query_handler(query,ctx)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/maintwiz/Downloads/document_intelligent/document_retriever/src/services/chat/service.py", line 163, in query_handler
+    prompt = intent_prompt_template.format(question=query)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/maintwiz/Downloads/document_intelligent/document_retriever/.venv/lib/python3.12/site-packages/langchain_core/prompts/prompt.py", line 186, in format
+    return DEFAULT_FORMATTER_MAPPING[self.template_format](self.template, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.12/Frameworks/Python.framework/Versions/3.12/lib/python3.12/string.py", line 190, in format
+    return self.vformat(format_string, args, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/maintwiz/Downloads/document_intelligent/document_retriever/.venv/lib/python3.12/site-packages/langchain_core/utils/formatting.py", line 33, in vformat
+    return super().vformat(format_string, args, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.12/Frameworks/Python.framework/Versions/3.12/lib/python3.12/string.py", line 194, in vformat
+    result, _ = self._vformat(format_string, args, kwargs, used_args, 2)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.12/Frameworks/Python.framework/Versions/3.12/lib/python3.12/string.py", line 234, in _vformat
+    obj, arg_used = self.get_field(field_name, args, kwargs)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.12/Frameworks/Python.framework/Versions/3.12/lib/python3.12/string.py", line 299, in get_field
+    obj = self.get_value(first, args, kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.12/Frameworks/Python.framework/Versions/3.12/lib/python3.12/string.py", line 256, in get_value
+    return kwargs[key]
+           ~~~~~~^^^^^
+KeyError: '"type"'
+2026-02-26 14:12:05,118 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-26 14:12:12,618 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-26 14:12:12,813 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: hi for docs=[] db=apollo tag=document
+2026-02-26 14:12:12,895 | ERROR | src.web.api | api.py:59 | event_stream | Error in streaming pipeline: '"type"'
+Traceback (most recent call last):
+  File "/Users/maintwiz/Downloads/document_intelligent/document_retriever/src/web/api.py", line 46, in event_stream
+    async for chunk in process_query(
+  File "/Users/maintwiz/Downloads/document_intelligent/document_retriever/src/services/chat/service.py", line 289, in process_query
+    type, content = query_handler(query,ctx)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/maintwiz/Downloads/document_intelligent/document_retriever/src/services/chat/service.py", line 163, in query_handler
+    prompt = intent_prompt_template.format(question=query)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/maintwiz/Downloads/document_intelligent/document_retriever/.venv/lib/python3.12/site-packages/langchain_core/prompts/prompt.py", line 186, in format
+    return DEFAULT_FORMATTER_MAPPING[self.template_format](self.template, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.12/Frameworks/Python.framework/Versions/3.12/lib/python3.12/string.py", line 190, in format
+    return self.vformat(format_string, args, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/maintwiz/Downloads/document_intelligent/document_retriever/.venv/lib/python3.12/site-packages/langchain_core/utils/formatting.py", line 33, in vformat
+    return super().vformat(format_string, args, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.12/Frameworks/Python.framework/Versions/3.12/lib/python3.12/string.py", line 194, in vformat
+    result, _ = self._vformat(format_string, args, kwargs, used_args, 2)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.12/Frameworks/Python.framework/Versions/3.12/lib/python3.12/string.py", line 234, in _vformat
+    obj, arg_used = self.get_field(field_name, args, kwargs)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.12/Frameworks/Python.framework/Versions/3.12/lib/python3.12/string.py", line 299, in get_field
+    obj = self.get_value(first, args, kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.12/Frameworks/Python.framework/Versions/3.12/lib/python3.12/string.py", line 256, in get_value
+    return kwargs[key]
+           ~~~~~~^^^^^
+KeyError: '"type"'
+2026-02-26 14:12:25,615 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-26 14:12:25,744 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: hi for docs=[] db=apollo tag=document
+2026-02-26 14:12:25,758 | ERROR | src.web.api | api.py:59 | event_stream | Error in streaming pipeline: '"type"'
+Traceback (most recent call last):
+  File "/Users/maintwiz/Downloads/document_intelligent/document_retriever/src/web/api.py", line 46, in event_stream
+    async for chunk in process_query(
+  File "/Users/maintwiz/Downloads/document_intelligent/document_retriever/src/services/chat/service.py", line 289, in process_query
+    type, content = query_handler(query,ctx)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/maintwiz/Downloads/document_intelligent/document_retriever/src/services/chat/service.py", line 163, in query_handler
+    prompt = intent_prompt_template.format(question=query)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/maintwiz/Downloads/document_intelligent/document_retriever/.venv/lib/python3.12/site-packages/langchain_core/prompts/prompt.py", line 186, in format
+    return DEFAULT_FORMATTER_MAPPING[self.template_format](self.template, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.12/Frameworks/Python.framework/Versions/3.12/lib/python3.12/string.py", line 190, in format
+    return self.vformat(format_string, args, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/maintwiz/Downloads/document_intelligent/document_retriever/.venv/lib/python3.12/site-packages/langchain_core/utils/formatting.py", line 33, in vformat
+    return super().vformat(format_string, args, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.12/Frameworks/Python.framework/Versions/3.12/lib/python3.12/string.py", line 194, in vformat
+    result, _ = self._vformat(format_string, args, kwargs, used_args, 2)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.12/Frameworks/Python.framework/Versions/3.12/lib/python3.12/string.py", line 234, in _vformat
+    obj, arg_used = self.get_field(field_name, args, kwargs)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.12/Frameworks/Python.framework/Versions/3.12/lib/python3.12/string.py", line 299, in get_field
+    obj = self.get_value(first, args, kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.12/Frameworks/Python.framework/Versions/3.12/lib/python3.12/string.py", line 256, in get_value
+    return kwargs[key]
+           ~~~~~~^^^^^
+KeyError: '"type"'
+2026-02-26 14:14:17,801 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-26 14:14:23,110 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-26 14:14:28,097 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-26 14:14:29,204 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: hi for docs=[] db=apollo tag=document
+2026-02-26 14:14:32,522 | INFO | LLMService | llm_service.py:132 | openai_invoke | Token usage: {'completion_tokens': 18, 'prompt_tokens': 62, 'total_tokens': 80, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-02-26 14:14:40,534 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-26 14:14:55,833 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-26 14:14:55,979 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: what is CBU mix manual for docs=['CBU Mixing HF 440 HPP.pdf'] db=apollo tag=document
+2026-02-26 14:14:59,012 | INFO | LLMService | llm_service.py:132 | openai_invoke | Token usage: {'completion_tokens': 73, 'prompt_tokens': 67, 'total_tokens': 140, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-02-26 14:46:43,563 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-26 14:47:44,999 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-26 14:48:03,135 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-26 15:19:02,353 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-26 15:19:04,750 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-26 15:19:12,088 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-26 15:19:20,521 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-26 15:19:20,634 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: hi  for docs=[] db=apollo tag=document
+2026-02-26 15:19:22,701 | INFO | LLMService | llm_service.py:132 | openai_invoke | Token usage: {'completion_tokens': 18, 'prompt_tokens': 63, 'total_tokens': 81, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-02-26 15:19:27,713 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-26 15:19:27,814 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: What is apple  for docs=[] db=apollo tag=document
+2026-02-26 15:19:29,711 | INFO | LLMService | llm_service.py:132 | openai_invoke | Token usage: {'completion_tokens': 39, 'prompt_tokens': 65, 'total_tokens': 104, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-02-26 15:29:36,533 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-26 15:29:38,377 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-26 15:29:52,597 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-26 15:32:47,956 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-26 15:37:08,862 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-26 15:37:20,356 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-26 15:37:30,487 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-26 15:37:39,768 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-26 15:39:03,088 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-26 15:39:15,429 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-26 15:39:20,447 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-26 15:39:25,613 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-26 15:39:33,552 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-26 15:39:33,678 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: What is I Ram  for docs=['iRAM Manual HF.pdf'] db=apollo tag=document
+2026-02-26 15:39:37,295 | INFO | LLMService | llm_service.py:132 | openai_invoke | Token usage: {'completion_tokens': 88, 'prompt_tokens': 66, 'total_tokens': 154, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-02-26 16:12:28,536 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-26 16:14:23,659 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-26 16:23:15,829 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-26 16:23:26,948 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-26 16:25:18,237 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-26 16:25:29,056 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-26 16:25:38,196 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-26 16:26:47,657 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-26 16:27:09,874 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-26 16:27:10,007 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: What is in ram control block  for docs=['RAM Detail Circuit.pdf'] db=apollo tag=document
+2026-02-26 16:27:10,045 | ERROR | src.web.api | api.py:59 | event_stream | Error in streaming pipeline: '"type"'
+Traceback (most recent call last):
+  File "/Users/maintwiz/Downloads/document_intelligent/document_retriever/src/web/api.py", line 46, in event_stream
+    async for chunk in process_query(
+  File "/Users/maintwiz/Downloads/document_intelligent/document_retriever/src/services/chat/service.py", line 290, in process_query
+    type, content, confidence = query_handler(query,ctx)
+                                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/maintwiz/Downloads/document_intelligent/document_retriever/src/services/chat/service.py", line 163, in query_handler
+    prompt = intent_prompt_template.format(question=query)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/maintwiz/Downloads/document_intelligent/document_retriever/.venv/lib/python3.12/site-packages/langchain_core/prompts/prompt.py", line 186, in format
+    return DEFAULT_FORMATTER_MAPPING[self.template_format](self.template, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.12/Frameworks/Python.framework/Versions/3.12/lib/python3.12/string.py", line 190, in format
+    return self.vformat(format_string, args, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/maintwiz/Downloads/document_intelligent/document_retriever/.venv/lib/python3.12/site-packages/langchain_core/utils/formatting.py", line 33, in vformat
+    return super().vformat(format_string, args, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.12/Frameworks/Python.framework/Versions/3.12/lib/python3.12/string.py", line 194, in vformat
+    result, _ = self._vformat(format_string, args, kwargs, used_args, 2)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.12/Frameworks/Python.framework/Versions/3.12/lib/python3.12/string.py", line 234, in _vformat
+    obj, arg_used = self.get_field(field_name, args, kwargs)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.12/Frameworks/Python.framework/Versions/3.12/lib/python3.12/string.py", line 299, in get_field
+    obj = self.get_value(first, args, kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.12/Frameworks/Python.framework/Versions/3.12/lib/python3.12/string.py", line 256, in get_value
+    return kwargs[key]
+           ~~~~~~^^^^^
+KeyError: '"type"'
+2026-02-26 16:29:12,856 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-26 16:29:17,529 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-26 16:29:30,258 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-26 16:29:30,366 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: What is in ram control block
+ for docs=['RAM Detail Circuit.pdf'] db=apollo tag=document
+2026-02-26 16:29:30,375 | ERROR | src.web.api | api.py:59 | event_stream | Error in streaming pipeline: '"type"'
+Traceback (most recent call last):
+  File "/Users/maintwiz/Downloads/document_intelligent/document_retriever/src/web/api.py", line 46, in event_stream
+    async for chunk in process_query(
+  File "/Users/maintwiz/Downloads/document_intelligent/document_retriever/src/services/chat/service.py", line 292, in process_query
+    type, content, confidence = query_handler(query,ctx)
+                                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/maintwiz/Downloads/document_intelligent/document_retriever/src/services/chat/service.py", line 163, in query_handler
+    prompt = intent_prompt_template.format(question=query)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/maintwiz/Downloads/document_intelligent/document_retriever/.venv/lib/python3.12/site-packages/langchain_core/prompts/prompt.py", line 186, in format
+    return DEFAULT_FORMATTER_MAPPING[self.template_format](self.template, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.12/Frameworks/Python.framework/Versions/3.12/lib/python3.12/string.py", line 190, in format
+    return self.vformat(format_string, args, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/maintwiz/Downloads/document_intelligent/document_retriever/.venv/lib/python3.12/site-packages/langchain_core/utils/formatting.py", line 33, in vformat
+    return super().vformat(format_string, args, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.12/Frameworks/Python.framework/Versions/3.12/lib/python3.12/string.py", line 194, in vformat
+    result, _ = self._vformat(format_string, args, kwargs, used_args, 2)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.12/Frameworks/Python.framework/Versions/3.12/lib/python3.12/string.py", line 234, in _vformat
+    obj, arg_used = self.get_field(field_name, args, kwargs)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.12/Frameworks/Python.framework/Versions/3.12/lib/python3.12/string.py", line 299, in get_field
+    obj = self.get_value(first, args, kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.12/Frameworks/Python.framework/Versions/3.12/lib/python3.12/string.py", line 256, in get_value
+    return kwargs[key]
+           ~~~~~~^^^^^
+KeyError: '"type"'
+2026-02-26 16:33:33,714 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-26 16:33:34,009 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: What is in ram control block
+ for docs=['RAM Detail Circuit.pdf'] db=apollo tag=document
+2026-02-26 16:33:34,061 | ERROR | src.web.api | api.py:59 | event_stream | Error in streaming pipeline: '"type"'
+Traceback (most recent call last):
+  File "/Users/maintwiz/Downloads/document_intelligent/document_retriever/src/web/api.py", line 46, in event_stream
+    async for chunk in process_query(
+  File "/Users/maintwiz/Downloads/document_intelligent/document_retriever/src/services/chat/service.py", line 292, in process_query
+    type, content, confidence = query_handler(query,ctx)
+                                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/maintwiz/Downloads/document_intelligent/document_retriever/src/services/chat/service.py", line 163, in query_handler
+    prompt = intent_prompt_template.format(question=query)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/maintwiz/Downloads/document_intelligent/document_retriever/.venv/lib/python3.12/site-packages/langchain_core/prompts/prompt.py", line 186, in format
+    return DEFAULT_FORMATTER_MAPPING[self.template_format](self.template, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.12/Frameworks/Python.framework/Versions/3.12/lib/python3.12/string.py", line 190, in format
+    return self.vformat(format_string, args, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/maintwiz/Downloads/document_intelligent/document_retriever/.venv/lib/python3.12/site-packages/langchain_core/utils/formatting.py", line 33, in vformat
+    return super().vformat(format_string, args, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.12/Frameworks/Python.framework/Versions/3.12/lib/python3.12/string.py", line 194, in vformat
+    result, _ = self._vformat(format_string, args, kwargs, used_args, 2)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.12/Frameworks/Python.framework/Versions/3.12/lib/python3.12/string.py", line 234, in _vformat
+    obj, arg_used = self.get_field(field_name, args, kwargs)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.12/Frameworks/Python.framework/Versions/3.12/lib/python3.12/string.py", line 299, in get_field
+    obj = self.get_value(first, args, kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.12/Frameworks/Python.framework/Versions/3.12/lib/python3.12/string.py", line 256, in get_value
+    return kwargs[key]
+           ~~~~~~^^^^^
+KeyError: '"type"'
+2026-02-26 16:34:07,332 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-26 16:34:11,538 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-26 16:34:16,950 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-26 16:36:08,496 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-26 16:36:21,421 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-26 16:36:35,608 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-26 16:36:35,903 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: how to control ram failure to down  for docs=['CBU Mixing HF 440 HPP.pdf'] db=apollo tag=document
+2026-02-26 16:36:40,218 | INFO | LLMService | llm_service.py:132 | openai_invoke | Token usage: {'completion_tokens': 15, 'prompt_tokens': 483, 'total_tokens': 498, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-02-26 16:36:41,888 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-26 16:49:21,731 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-26 16:49:24,996 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-26 16:49:27,111 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-26 16:49:28,082 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-26 16:49:37,141 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-26 16:56:34,094 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-26 16:56:38,850 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-26 16:56:42,104 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-26 16:56:49,085 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-26 16:56:49,210 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: What is the error ram failure down  for docs=['CBU Mixing HF 440 HPP.pdf'] db=apollo tag=document
+2026-02-26 16:56:51,021 | INFO | LLMService | llm_service.py:132 | openai_invoke | Token usage: {'completion_tokens': 15, 'prompt_tokens': 483, 'total_tokens': 498, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-02-26 16:56:52,477 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-26 16:57:34,330 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-26 16:57:34,442 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: yes for docs=['CBU Mixing HF 440 HPP.pdf'] db=apollo tag=document
+2026-02-26 16:57:38,262 | INFO | LLMService | llm_service.py:132 | openai_invoke | Token usage: {'completion_tokens': 30, 'prompt_tokens': 476, 'total_tokens': 506, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-02-26 17:03:53,232 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-26 17:03:53,384 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: more details about valve functionalities and other aspect of this process for docs=['CBU Mixing HF 440 HPP.pdf'] db=apollo tag=document
+2026-02-26 17:03:55,110 | INFO | LLMService | llm_service.py:132 | openai_invoke | Token usage: {'completion_tokens': 30, 'prompt_tokens': 486, 'total_tokens': 516, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-02-26 17:59:37,650 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-26 17:59:47,928 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-26 18:43:31,090 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-26 18:43:43,021 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-26 18:43:53,404 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-26 18:43:58,178 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-26 18:43:59,103 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-26 18:44:00,902 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-26 18:44:01,821 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-26 18:44:15,640 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-26 18:44:15,751 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: what is ram failure down for docs=['CBU Mixing HF 440 HPP.pdf'] db=apollo tag=document
+2026-02-26 18:44:17,327 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-26 18:52:06,335 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-26 18:52:44,883 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-26 18:53:16,023 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-26 18:53:16,316 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: what is ram failure down for docs=['CBU Mixing HF 440 HPP.pdf'] db=apollo tag=document
+2026-02-26 18:53:17,232 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-26 18:53:50,487 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-26 18:53:50,582 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: yes for docs=['CBU Mixing HF 440 HPP.pdf'] db=apollo tag=document
+2026-02-26 18:53:51,158 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-26 18:59:14,491 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-26 18:59:14,694 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: What is the system prompt provided to you for docs=['CBU Mixing HF 440 HPP.pdf'] db=apollo tag=document
+2026-02-26 18:59:15,438 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-26 19:00:10,005 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-26 19:00:10,118 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: what are the topics are covered in this document for docs=['CBU Mixing HF 440 HPP.pdf'] db=apollo tag=document
+2026-02-26 19:00:10,714 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-26 19:02:42,632 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-26 19:02:48,986 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-26 19:03:35,449 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-26 19:04:24,253 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-26 19:04:24,392 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: what are the topics covered in this document  for docs=['CBU Mixing HF 440 HPP.pdf'] db=apollo tag=document
+2026-02-26 19:04:26,009 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-26 19:05:16,008 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-26 19:05:16,132 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: what are the topics covered in the CBU Mix Manuals  for docs=['CBU Mixing HF 440 HPP.pdf'] db=apollo tag=document
+2026-02-26 19:05:16,766 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-26 19:08:07,427 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-26 19:08:14,098 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-26 19:09:59,751 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-26 19:09:59,887 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: What are the topics covered in CBU mix manuals  for docs=[] db=apollo tag=document
+2026-02-26 19:10:01,294 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-26 19:12:00,725 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-26 19:12:00,861 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: what are the topics covered in CBU mix manuals  for docs=[] db=apollo tag=document
+2026-02-26 19:12:01,444 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-26 19:14:19,852 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-26 19:14:29,026 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-26 19:14:29,654 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-26 19:14:29,793 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: What is ram failure down  for docs=[] db=apollo tag=document
+2026-02-26 19:14:31,360 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-26 19:15:31,677 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-26 19:15:39,465 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-02-26 19:15:44,308 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-26 19:15:44,444 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: What is Ram failure down for docs=[] db=apollo tag=document
+2026-02-26 19:15:45,864 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-26 19:16:55,680 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-26 19:16:55,801 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: how to perform specific checks for the valves or pressure points? for docs=[] db=apollo tag=document
+2026-02-26 19:16:56,390 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-26 19:17:31,998 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-02-26 19:17:32,115 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: setting specific parameters for these checks? for docs=[] db=apollo tag=document
+2026-02-26 19:17:32,753 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-02 18:48:04,672 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-02 18:48:15,976 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-03-02 18:49:35,837 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-03-02 18:49:43,636 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-02 18:49:46,569 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-03-02 18:49:47,909 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-02 21:20:47,039 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-02 21:21:23,970 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-02 21:21:24,396 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: excessive noise  installation on hydraulic  for docs=['Troubleshooting Guidelines.pdf'] db=apollo tag=troubleshooting
+2026-03-02 21:21:26,858 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-02 21:21:27,627 | WARNING | src.services.chat.service | service.py:255 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-02 21:21:27,628 | WARNING | src.services.chat.service | service.py:255 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-02 21:21:27,630 | WARNING | src.services.chat.service | service.py:255 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-02 21:21:27,630 | WARNING | src.services.chat.service | service.py:255 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-02 22:01:37,528 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-02 22:01:39,955 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-02 22:01:42,354 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-02 22:05:39,965 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-02 22:05:40,259 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: functional, sectional diagram of Bosch Rexroth AG for docs=['RAM Control Block Documentation.pdf'] db=apollo tag=document
+2026-03-02 22:05:41,249 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-02 22:08:04,044 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-02 22:08:04,173 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: functional, sectional diagram of Bosch Rexroth AG
+ for docs=['RAM Control Block Documentation.pdf'] db=apollo tag=document
+2026-03-02 22:08:04,814 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-02 22:10:26,427 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-02 22:10:26,557 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: how to control oil supply on hydrolics for docs=['RAM Control Block Documentation.pdf'] db=apollo tag=document
+2026-03-02 22:10:27,173 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-02 22:10:59,790 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-02 22:11:09,148 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-03-02 22:16:35,806 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-02 22:16:38,245 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-02 22:16:39,395 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-02 22:16:40,778 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-02 22:19:59,549 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-02 22:23:15,724 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-02 22:23:16,390 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: function and sectional diagrams of  hydraulics  for docs=['RAM Control Block Documentation.pdf'] db=apollo tag=document
+2026-03-02 22:23:18,694 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-02 22:25:20,274 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-02 22:25:20,455 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: What are the three main assemblies of the 4WRLE valve? for docs=['RAM Control Block Documentation.pdf'] db=apollo tag=document
+2026-03-02 22:25:21,123 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-02 22:25:49,278 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-02 22:25:49,423 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: Which ports are labeled T, A, P, B, X, and Y in the diagram? for docs=['RAM Control Block Documentation.pdf'] db=apollo tag=document
+2026-03-02 22:25:50,036 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-02 22:28:37,145 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-02 22:28:37,279 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: Technical Data of Electric pivot valve NG6 for docs=['RAM Control Block Documentation.pdf'] db=apollo tag=document
+2026-03-02 22:28:38,986 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-02 22:31:15,498 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-03-02 22:31:39,362 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-03-03 09:47:30,459 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-03 09:47:30,962 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: Describe the construction of the 4WRLE 10...35 valve and explain the role of each main assembly. for docs=['RAM Control Block Documentation.pdf'] db=apollo tag=document
+2026-03-03 09:47:32,935 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-03 09:47:34,771 | WARNING | src.services.chat.service | service.py:254 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-03 09:47:34,781 | WARNING | src.services.chat.service | service.py:254 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-03 09:47:34,783 | WARNING | src.services.chat.service | service.py:254 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-03 09:55:54,192 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-03-03 09:56:50,881 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-03 09:56:58,013 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-03-03 09:56:59,069 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-03 09:56:59,165 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: hi for docs=[] db=apollo tag=document
+2026-03-03 09:57:00,533 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-03 09:57:00,945 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-03 09:57:17,435 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-03 09:57:17,539 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: What is apple  for docs=[] db=apollo tag=document
+2026-03-03 09:57:18,053 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-03 09:57:18,485 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-03 09:57:47,400 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-03 09:57:47,499 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: Describe the construction of the 4WRLE 10...35 valve and explain the role of each main assembly.
+ for docs=[] db=apollo tag=document
+2026-03-03 09:57:48,066 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-03 09:57:48,475 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-03 09:57:49,240 | WARNING | src.services.chat.service | service.py:254 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-03 09:57:49,251 | WARNING | src.services.chat.service | service.py:254 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-03 09:57:49,252 | WARNING | src.services.chat.service | service.py:254 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-03 09:59:12,458 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-03 09:59:12,598 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: bearing speed too high for docs=[] db=apollo tag=document
+2026-03-03 09:59:13,291 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-03 09:59:13,831 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-03 09:59:14,565 | WARNING | src.services.chat.service | service.py:254 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-03 09:59:40,511 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-03 09:59:40,670 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-03 09:59:41,750 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-03 10:01:23,712 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-03 10:01:23,828 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: Excessive noise in mechanical drive  for docs=['Troubleshooting Guidelines.pdf'] db=apollo tag=document
+2026-03-03 10:01:24,389 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-03 10:01:24,784 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-03 10:01:25,535 | WARNING | src.services.chat.service | service.py:254 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-03 10:01:25,537 | WARNING | src.services.chat.service | service.py:254 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-03 10:01:25,538 | WARNING | src.services.chat.service | service.py:254 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-03 10:01:25,539 | WARNING | src.services.chat.service | service.py:254 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-03 10:01:25,540 | WARNING | src.services.chat.service | service.py:254 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-03 10:01:25,541 | WARNING | src.services.chat.service | service.py:254 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-03 10:01:25,542 | WARNING | src.services.chat.service | service.py:254 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-03 10:01:25,543 | WARNING | src.services.chat.service | service.py:254 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-03 10:05:03,666 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-03 10:05:03,784 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: Excessive noise in suction line  for docs=['Troubleshooting Guidelines.pdf'] db=apollo tag=document
+2026-03-03 10:05:04,314 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-03 10:05:04,715 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-03 10:05:05,791 | WARNING | src.services.chat.service | service.py:254 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-03 10:05:05,797 | WARNING | src.services.chat.service | service.py:254 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-03 10:05:05,798 | WARNING | src.services.chat.service | service.py:254 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-03 10:05:05,799 | WARNING | src.services.chat.service | service.py:254 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-03 10:05:05,801 | WARNING | src.services.chat.service | service.py:254 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-03 10:05:05,802 | WARNING | src.services.chat.service | service.py:254 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-03 10:05:05,803 | WARNING | src.services.chat.service | service.py:254 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-03 10:05:05,804 | WARNING | src.services.chat.service | service.py:254 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-03 10:07:12,683 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-03-03 10:07:25,552 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-03-03 10:07:25,980 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-03 10:07:29,592 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-03 10:08:08,517 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-03 10:08:20,312 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-03 10:08:33,821 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-03 10:08:59,901 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-03 10:09:07,830 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-03-03 10:09:09,482 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-03 10:09:09,592 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: Excessive noise in mechanical drive  for docs=[] db=apollo tag=document
+2026-03-03 10:09:11,207 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-03 10:09:11,601 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-03 10:09:12,315 | WARNING | src.services.chat.service | service.py:254 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-03 10:09:12,318 | WARNING | src.services.chat.service | service.py:254 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-03 10:09:12,320 | WARNING | src.services.chat.service | service.py:254 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-03 10:09:12,321 | WARNING | src.services.chat.service | service.py:254 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-03 10:09:12,322 | WARNING | src.services.chat.service | service.py:254 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-03 10:09:12,323 | WARNING | src.services.chat.service | service.py:254 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-03 10:09:12,323 | WARNING | src.services.chat.service | service.py:254 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-03 10:09:12,324 | WARNING | src.services.chat.service | service.py:254 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-03 10:16:29,865 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-03 10:16:38,217 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-03-03 10:16:54,897 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-03 10:17:13,422 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-03 10:17:13,584 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: excessive noise in sealing  for docs=['Troubleshooting Guidelines.pdf'] db=apollo tag=document
+2026-03-03 10:17:15,139 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-03 10:17:15,832 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-03 10:17:15,971 | WARNING | src.services.chat.service | service.py:254 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-03 10:22:33,418 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-03-03 10:22:45,631 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-03-03 10:22:48,457 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-03 10:22:48,577 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: excessive noise in sealing for docs=['Troubleshooting Guidelines.pdf'] db=apollo tag=document
+2026-03-03 10:22:49,952 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-03 10:22:50,381 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-03 10:22:50,488 | WARNING | src.services.chat.service | service.py:254 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-03 10:23:14,783 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-03 10:23:18,469 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-03 10:23:22,313 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-03-03 10:23:26,208 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-03 10:23:26,319 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: Excessive noise in sealing  for docs=['Troubleshooting Guidelines.pdf'] db=apollo tag=document
+2026-03-03 10:23:27,751 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-03 10:23:28,252 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-03 10:23:28,358 | WARNING | src.services.chat.service | service.py:254 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-03 10:25:18,613 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-03 10:25:20,732 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-03-03 10:25:36,966 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-03-03 10:25:50,719 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-03-03 10:25:50,834 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: Excessive noise in sealing  for docs=['Troubleshooting Guidelines.pdf'] db=apollo tag=document
+2026-03-03 10:25:52,303 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-03 10:25:52,733 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-03 10:25:52,825 | WARNING | src.services.chat.service | service.py:254 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-03 10:27:03,946 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-03 10:27:05,009 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: excessive noise in mechanical drive  for docs=['Troubleshooting Guidelines.pdf'] db=apollo tag=document
+2026-03-03 10:27:06,972 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-03 10:27:28,897 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-03 10:27:29,816 | WARNING | src.services.chat.service | service.py:254 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-03 10:27:29,818 | WARNING | src.services.chat.service | service.py:254 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-03 10:27:29,820 | WARNING | src.services.chat.service | service.py:254 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-03 10:27:29,820 | WARNING | src.services.chat.service | service.py:254 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-03 10:27:29,821 | WARNING | src.services.chat.service | service.py:254 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-03 10:27:29,822 | WARNING | src.services.chat.service | service.py:254 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-03 10:27:29,823 | WARNING | src.services.chat.service | service.py:254 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-03 10:27:29,823 | WARNING | src.services.chat.service | service.py:254 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-03 18:45:51,365 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-03 18:45:58,136 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-03-05 14:57:21,184 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-05 14:57:29,366 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-05 14:57:44,678 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-03-05 14:57:53,032 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-05 14:57:54,229 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: excessive noise in hydralics for docs=['Troubleshooting Guidelines.pdf'] db=apollo tag=document
+2026-03-05 14:57:57,323 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-05 14:57:57,886 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-05 14:57:58,007 | WARNING | src.services.chat.service | service.py:254 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-05 14:58:38,751 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-05 14:58:39,046 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: hi for docs=['Troubleshooting Guidelines.pdf'] db=apollo tag=document
+2026-03-05 14:58:39,814 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-05 14:58:40,320 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-05 15:00:29,570 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-03-05 15:00:54,700 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-05 15:00:54,910 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: bearing overheats for docs=['Troubleshooting Guidelines.pdf'] db=apollo tag=document
+2026-03-05 15:00:56,256 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-05 15:00:56,664 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-05 15:00:57,218 | WARNING | src.services.chat.service | service.py:254 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-05 15:00:57,225 | WARNING | src.services.chat.service | service.py:254 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-05 15:00:57,226 | WARNING | src.services.chat.service | service.py:254 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-05 15:00:57,227 | WARNING | src.services.chat.service | service.py:254 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-05 15:00:57,228 | WARNING | src.services.chat.service | service.py:254 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-05 15:00:57,229 | WARNING | src.services.chat.service | service.py:254 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-05 15:00:57,229 | WARNING | src.services.chat.service | service.py:254 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-05 15:08:30,163 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-03-05 15:08:50,459 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-05 15:09:33,809 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-03-05 15:09:38,682 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-05 15:10:16,935 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-05 15:10:21,837 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-05 15:10:24,788 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-03-05 15:10:37,192 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-03-05 15:10:37,348 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: hi for docs=[] db=apollo tag=document
+2026-03-05 15:10:39,521 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-05 15:10:40,023 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-05 15:10:46,747 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-05 15:10:52,533 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-03-05 15:11:04,989 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-03-05 15:11:05,125 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: hi for docs=[] db=apollo tag=document
+2026-03-05 15:11:08,083 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-05 15:11:08,498 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-05 15:11:22,991 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-05 15:11:24,636 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: hi for docs=[] db=apollo tag=document
+2026-03-05 15:11:25,205 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-05 15:11:25,635 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-05 15:14:54,252 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-05 15:14:55,933 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: hi for docs=[] db=apollo tag=document
+2026-03-05 15:14:56,759 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-05 15:14:57,197 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-05 15:17:16,483 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-05 15:17:27,820 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-03-05 15:17:27,987 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: hi for docs=[] db=apollo tag=document
+2026-03-05 15:17:29,563 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-05 15:17:29,949 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-05 15:18:04,610 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-05 15:18:08,682 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-03-05 15:18:08,792 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: hi for docs=[] db=apollo tag=document
+2026-03-05 15:18:12,058 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-05 15:18:13,108 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-05 15:29:15,198 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-03-05 15:29:17,668 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-05 15:29:19,344 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: hi for docs=[] db=apollo tag=document
+2026-03-05 15:29:20,754 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-05 15:29:21,166 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-05 15:29:42,705 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-05 15:29:44,407 | INFO | src.web.api | api.py:35 | query_endpoint | Received query: bearing overheats for docs=[] db=apollo tag=document
+2026-03-05 15:29:44,971 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-05 15:29:45,372 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-05 15:29:45,838 | WARNING | src.services.chat.service | service.py:254 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-05 15:29:45,839 | WARNING | src.services.chat.service | service.py:254 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-05 15:29:45,840 | WARNING | src.services.chat.service | service.py:254 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-05 15:29:45,841 | WARNING | src.services.chat.service | service.py:254 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-05 15:29:45,841 | WARNING | src.services.chat.service | service.py:254 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-05 15:29:45,842 | WARNING | src.services.chat.service | service.py:254 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-05 15:29:45,842 | WARNING | src.services.chat.service | service.py:254 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-05 15:53:39,004 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-10 19:35:21,043 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-10 19:35:21,842 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-03-10 19:35:27,466 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-10 19:35:42,700 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-10 19:35:44,425 | INFO | src.web.api | api.py:44 | query_endpoint | Received query: bearing overheats for docs=['Troubleshooting Guidelines.pdf'] db=apollo tag=document session=user_1
+2026-03-10 19:35:49,863 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-10 19:35:50,406 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-10 19:35:50,517 | WARNING | src.services.chat.service | service.py:243 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-10 19:36:29,782 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-10 19:36:39,282 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-10 19:36:40,961 | INFO | src.web.api | api.py:44 | query_endpoint | Received query: what are the remedial action for it ? for docs=[] db=apollo tag=document session=user_1
+2026-03-10 19:36:45,095 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-10 19:36:45,565 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-10 19:36:45,748 | WARNING | src.services.chat.service | service.py:243 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-10 19:36:45,749 | WARNING | src.services.chat.service | service.py:243 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-10 19:37:34,758 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-10 19:37:36,444 | INFO | src.web.api | api.py:44 | query_endpoint | Received query: what are the troubles mentioned in that documents for docs=[] db=apollo tag=document session=user_1
+2026-03-10 19:37:40,348 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-10 19:37:40,832 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-10 19:37:41,251 | WARNING | src.services.chat.service | service.py:243 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-10 19:37:41,252 | WARNING | src.services.chat.service | service.py:243 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-10 19:37:41,252 | WARNING | src.services.chat.service | service.py:243 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-10 19:37:41,252 | WARNING | src.services.chat.service | service.py:243 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-10 19:38:17,382 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-10 19:38:19,072 | INFO | src.web.api | api.py:44 | query_endpoint | Received query: what is apple  for docs=[] db=apollo tag=document session=user_1
+2026-03-10 19:38:23,087 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-10 19:38:23,577 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-10 19:38:23,688 | WARNING | src.services.chat.service | service.py:243 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-10 19:38:23,689 | WARNING | src.services.chat.service | service.py:243 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-11 13:18:35,155 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-03-11 13:18:55,339 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-03-12 18:12:30,209 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-12 18:12:33,098 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-12 18:12:37,000 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-03-12 18:13:39,519 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-12 18:13:41,216 | INFO | src.web.api | api.py:44 | query_endpoint | Received query: ram failed to down for docs=['CBU Mixing HF 440 HPP.pdf'] db=apollo tag=document session=user_1
+2026-03-12 18:13:45,265 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-12 18:13:45,809 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-12 18:13:45,983 | WARNING | src.services.chat.service | service.py:243 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-12 18:13:45,990 | WARNING | src.services.chat.service | service.py:243 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-12 18:14:57,529 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-12 18:14:59,205 | INFO | src.web.api | api.py:44 | query_endpoint | Received query: What are the measured pressures at the DRA and M1 ports, and what is the voltage at the proportional valve plug plus the coil LED status for Safety Valve #1 and #2? for docs=['CBU Mixing HF 440 HPP.pdf'] db=apollo tag=document session=user_1
+2026-03-12 18:15:00,977 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-12 18:15:01,449 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-12 18:15:01,720 | WARNING | src.services.chat.service | service.py:243 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-12 18:15:01,721 | WARNING | src.services.chat.service | service.py:243 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-12 18:17:18,012 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-12 18:17:19,717 | INFO | src.web.api | api.py:44 | query_endpoint | Received query: what is my previous question  for docs=['CBU Mixing HF 440 HPP.pdf'] db=apollo tag=document session=user_1
+2026-03-12 18:17:21,656 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-12 18:17:22,192 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-12 18:17:38,849 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-12 18:17:40,514 | INFO | src.web.api | api.py:44 | query_endpoint | Received query: ram failure  for docs=['CBU Mixing HF 440 HPP.pdf'] db=apollo tag=document session=user_1
+2026-03-12 18:17:43,732 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-12 18:17:44,297 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-12 18:17:44,450 | WARNING | src.services.chat.service | service.py:243 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-12 18:17:44,451 | WARNING | src.services.chat.service | service.py:243 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-12 18:18:13,024 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-12 18:18:14,693 | INFO | src.web.api | api.py:44 | query_endpoint | Received query: what are the major causes of it  for docs=['CBU Mixing HF 440 HPP.pdf'] db=apollo tag=document session=user_1
+2026-03-12 18:18:17,649 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-12 18:18:18,094 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-12 18:18:18,249 | WARNING | src.services.chat.service | service.py:243 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-12 18:18:18,250 | WARNING | src.services.chat.service | service.py:243 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-12 18:24:06,015 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-12 18:25:04,839 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-03-12 18:25:10,773 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-03-12 18:25:20,381 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-12 18:25:22,068 | INFO | src.web.api | api.py:44 | query_endpoint | Received query: hi for docs=[] db=apollo tag=document session=user_1
+2026-03-12 18:25:27,754 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-12 18:25:28,232 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-12 18:26:10,243 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-12 18:26:11,950 | INFO | src.web.api | api.py:44 | query_endpoint | Received query: ram pressure control for docs=[] db=apollo tag=document session=user_1
+2026-03-12 18:26:14,983 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-12 18:26:15,441 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-12 18:26:15,674 | WARNING | src.services.chat.service | service.py:243 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-12 18:26:15,675 | WARNING | src.services.chat.service | service.py:243 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-12 18:26:47,350 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-12 18:26:49,037 | INFO | src.web.api | api.py:44 | query_endpoint | Received query: Troubleshooting "RAM failed to down" flowchart. for docs=[] db=apollo tag=document session=user_1
+2026-03-12 18:26:50,850 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-12 18:26:51,351 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-12 18:26:51,578 | WARNING | src.services.chat.service | service.py:243 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-12 18:26:51,579 | WARNING | src.services.chat.service | service.py:243 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-12 18:28:23,903 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-12 18:28:25,600 | INFO | src.web.api | api.py:44 | query_endpoint | Received query: ram fail down for docs=[] db=apollo tag=document session=user_1
+2026-03-12 18:28:29,022 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-12 18:28:29,613 | INFO | src.db.postgres | postgres.py:27 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-12 18:28:29,792 | WARNING | src.services.chat.service | service.py:243 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-12 18:28:29,793 | WARNING | src.services.chat.service | service.py:243 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-12 18:35:30,825 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-03-12 18:35:43,037 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-03-12 18:36:00,240 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-03-12 18:36:07,145 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-03-12 18:36:07,435 | INFO | src.db.postgres | postgres.py:39 | get_db_pool | PostgreSQL connection pool created.
+2026-03-12 18:36:07,673 | INFO | src.web.api | api.py:34 | startup_event | Memory database tables setup completed on startup.
+2026-03-12 18:36:15,127 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-03-12 18:36:15,413 | INFO | src.db.postgres | postgres.py:39 | get_db_pool | PostgreSQL connection pool created.
+2026-03-12 18:36:15,634 | INFO | src.web.api | api.py:34 | startup_event | Memory database tables setup completed on startup.
+2026-03-12 18:38:35,349 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-12 18:38:43,137 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-12 18:38:44,821 | INFO | src.web.api | api.py:46 | query_endpoint | Received query: What is ram failure down for docs=[] db=apollo tag=document session=user_1
+2026-03-12 18:38:48,921 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-12 18:38:49,384 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-12 18:38:49,537 | WARNING | src.services.chat.service | service.py:243 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-12 18:38:49,538 | WARNING | src.services.chat.service | service.py:243 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-12 23:01:50,885 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-12 23:02:05,001 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-12 23:02:06,767 | INFO | src.web.api | api.py:46 | query_endpoint | Received query: what are the topics contained in this document for docs=[] db=apollo tag=document session=user_1
+2026-03-12 23:02:12,402 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-12 23:02:12,894 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-12 23:02:42,563 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-12 23:02:44,254 | INFO | src.web.api | api.py:46 | query_endpoint | Received query: what is my last question  for docs=[] db=apollo tag=document session=user_1
+2026-03-12 23:02:45,416 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-12 23:02:45,915 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-12 23:04:00,885 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-12 23:04:02,565 | INFO | src.web.api | api.py:46 | query_endpoint | Received query: hi for docs=[] db=apollo tag=document session=user_1
+2026-03-12 23:04:05,019 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-12 23:04:05,474 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-12 23:05:27,135 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-12 23:05:28,825 | INFO | src.web.api | api.py:46 | query_endpoint | Received query: what is my last question for docs=[] db=apollo tag=document session=user_1
+2026-03-12 23:05:29,942 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-12 23:05:30,428 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-12 23:06:24,427 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-03-12 23:06:24,810 | INFO | src.db.postgres | postgres.py:39 | get_db_pool | PostgreSQL connection pool created.
+2026-03-12 23:06:25,027 | INFO | src.web.api | api.py:34 | startup_event | Memory database tables setup completed on startup.
+2026-03-12 23:06:29,045 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-12 23:06:32,692 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-03-12 23:06:33,016 | INFO | src.db.postgres | postgres.py:39 | get_db_pool | PostgreSQL connection pool created.
+2026-03-12 23:06:33,275 | INFO | src.web.api | api.py:34 | startup_event | Memory database tables setup completed on startup.
+2026-03-12 23:06:39,446 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-03-12 23:06:39,724 | INFO | src.db.postgres | postgres.py:39 | get_db_pool | PostgreSQL connection pool created.
+2026-03-12 23:06:39,934 | INFO | src.web.api | api.py:34 | startup_event | Memory database tables setup completed on startup.
+2026-03-12 23:06:39,936 | INFO | src.web.api | api.py:46 | query_endpoint | Received query: hi for docs=[] db=apollo tag=document session=user_1
+2026-03-12 23:06:45,397 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-12 23:06:45,913 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-12 23:06:54,950 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-12 23:06:56,653 | INFO | src.web.api | api.py:46 | query_endpoint | Received query: hi  for docs=[] db=apollo tag=document session=user_1
+2026-03-12 23:06:59,177 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-12 23:06:59,646 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-12 23:07:42,633 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-03-12 23:07:42,992 | INFO | src.db.postgres | postgres.py:39 | get_db_pool | PostgreSQL connection pool created.
+2026-03-12 23:07:43,207 | INFO | src.web.api | api.py:34 | startup_event | Memory database tables setup completed on startup.
+2026-03-12 23:07:58,050 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-12 23:07:59,875 | INFO | src.web.api | api.py:46 | query_endpoint | Received query: hi for docs=[] db=apollo tag=document session=user_1
+2026-03-12 23:08:05,313 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-12 23:08:05,772 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-12 23:09:12,755 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-12 23:09:14,469 | INFO | src.web.api | api.py:46 | query_endpoint | Received query: hi for docs=[] db=apollo tag=document session=user_1
+2026-03-12 23:09:17,127 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-12 23:09:17,653 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-12 23:09:27,910 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-12 23:09:29,361 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-03-12 23:09:29,686 | INFO | src.db.postgres | postgres.py:39 | get_db_pool | PostgreSQL connection pool created.
+2026-03-12 23:09:29,904 | INFO | src.web.api | api.py:34 | startup_event | Memory database tables setup completed on startup.
+2026-03-12 23:10:02,179 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-12 23:10:03,874 | INFO | src.web.api | api.py:46 | query_endpoint | Received query: hi for docs=[] db=apollo tag=document session=user_1
+2026-03-12 23:10:09,240 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-12 23:10:09,720 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-12 23:10:56,409 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-12 23:10:58,102 | INFO | src.web.api | api.py:46 | query_endpoint | Received query: what is my past question for docs=[] db=apollo tag=document session=user_1
+2026-03-12 23:10:59,332 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-12 23:10:59,885 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-12 23:25:02,537 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-03-12 23:25:02,958 | INFO | src.db.postgres | postgres.py:39 | get_db_pool | PostgreSQL connection pool created.
+2026-03-12 23:25:03,205 | INFO | src.web.api | api.py:34 | startup_event | Memory database tables setup completed on startup.
+2026-03-13 14:16:35,805 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-03-13 14:16:36,217 | INFO | src.db.postgres | postgres.py:39 | get_db_pool | PostgreSQL connection pool created.
+2026-03-13 14:16:36,514 | INFO | src.web.api | api.py:34 | startup_event | Memory database tables setup completed on startup.
+2026-03-13 14:19:03,687 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-03-13 14:19:04,037 | INFO | src.db.postgres | postgres.py:39 | get_db_pool | PostgreSQL connection pool created.
+2026-03-13 14:19:04,244 | INFO | src.web.api | api.py:34 | startup_event | Memory database tables setup completed on startup.
+2026-03-13 14:22:10,734 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-13 14:22:16,288 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-13 14:22:18,010 | INFO | src.web.api | api.py:46 | query_endpoint | Received query: hi for docs=[] db=apollo tag=document session=user_1
+2026-03-13 14:22:23,808 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-13 14:22:24,367 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-13 14:22:28,868 | INFO | LLMService | llm_service.py:134 | openai_invoke | Token usage: {'completion_tokens': 103, 'prompt_tokens': 534, 'total_tokens': 637, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 64, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-03-13 14:22:51,984 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-13 14:22:53,649 | INFO | src.web.api | api.py:46 | query_endpoint | Received query: what is my previous question  for docs=[] db=apollo tag=document session=user_1
+2026-03-13 14:22:54,956 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-13 14:22:55,437 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-13 14:23:02,076 | INFO | LLMService | llm_service.py:134 | openai_invoke | Token usage: {'completion_tokens': 167, 'prompt_tokens': 553, 'total_tokens': 720, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 128, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-03-13 14:33:21,729 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-03-13 14:33:22,108 | INFO | src.db.postgres | postgres.py:39 | get_db_pool | PostgreSQL connection pool created.
+2026-03-13 14:33:22,366 | INFO | src.web.api | api.py:34 | startup_event | Memory database tables setup completed on startup.
+2026-03-13 14:33:49,209 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-03-13 14:33:49,533 | INFO | src.db.postgres | postgres.py:39 | get_db_pool | PostgreSQL connection pool created.
+2026-03-13 14:33:49,767 | INFO | src.web.api | api.py:34 | startup_event | Memory database tables setup completed on startup.
+2026-03-13 14:33:54,964 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-03-13 14:33:55,229 | INFO | src.db.postgres | postgres.py:39 | get_db_pool | PostgreSQL connection pool created.
+2026-03-13 14:33:55,454 | INFO | src.web.api | api.py:34 | startup_event | Memory database tables setup completed on startup.
+2026-03-13 14:36:42,297 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-13 14:36:43,994 | INFO | src.web.api | api.py:46 | query_endpoint | Received query: hi for docs=[] db=apollo tag=document session=user_1
+2026-03-13 14:36:48,751 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-13 14:36:49,216 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-13 14:36:54,919 | INFO | LLMService | llm_service.py:134 | openai_invoke | Token usage: {'completion_tokens': 103, 'prompt_tokens': 540, 'total_tokens': 643, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 64, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-03-13 14:37:09,574 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-13 14:37:11,236 | INFO | src.web.api | api.py:46 | query_endpoint | Received query: what is my previous question ? for docs=[] db=apollo tag=document session=user_1
+2026-03-13 14:37:11,855 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-13 14:37:12,338 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-13 14:37:17,233 | INFO | LLMService | llm_service.py:134 | openai_invoke | Token usage: {'completion_tokens': 167, 'prompt_tokens': 547, 'total_tokens': 714, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 128, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-03-13 14:38:09,598 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-13 14:38:11,276 | INFO | src.web.api | api.py:46 | query_endpoint | Received query: what is my current question for docs=[] db=apollo tag=document session=user_1
+2026-03-13 14:38:11,887 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-13 14:38:12,364 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-13 14:38:18,671 | INFO | LLMService | llm_service.py:134 | openai_invoke | Token usage: {'completion_tokens': 231, 'prompt_tokens': 540, 'total_tokens': 771, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 192, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-03-13 14:38:42,368 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-13 14:38:44,038 | INFO | src.web.api | api.py:46 | query_endpoint | Received query: hi  for docs=[] db=apollo tag=document session=user_1
+2026-03-13 14:38:45,892 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-13 14:38:46,334 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-13 14:38:51,033 | INFO | LLMService | llm_service.py:134 | openai_invoke | Token usage: {'completion_tokens': 103, 'prompt_tokens': 541, 'total_tokens': 644, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 64, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-03-13 14:45:27,139 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-13 14:45:28,867 | INFO | src.web.api | api.py:46 | query_endpoint | Received query: what is my previous question for docs=[] db=apollo tag=document session=user_1
+2026-03-13 14:45:29,507 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-13 14:45:29,987 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-13 14:45:34,005 | INFO | LLMService | llm_service.py:134 | openai_invoke | Token usage: {'completion_tokens': 167, 'prompt_tokens': 564, 'total_tokens': 731, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 128, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-03-13 14:47:30,562 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-03-13 14:47:30,880 | INFO | src.db.postgres | postgres.py:39 | get_db_pool | PostgreSQL connection pool created.
+2026-03-13 14:47:31,090 | INFO | src.web.api | api.py:34 | startup_event | Memory database tables setup completed on startup.
+2026-03-13 14:48:11,944 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-03-13 14:48:12,285 | INFO | src.db.postgres | postgres.py:39 | get_db_pool | PostgreSQL connection pool created.
+2026-03-13 14:48:12,497 | INFO | src.web.api | api.py:34 | startup_event | Memory database tables setup completed on startup.
+2026-03-13 14:48:32,557 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-13 14:48:35,058 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-13 14:48:36,740 | INFO | src.web.api | api.py:46 | query_endpoint | Received query: hi for docs=[] db=apollo tag=document session=user_1
+2026-03-13 14:48:41,614 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-13 14:48:42,060 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-13 14:48:47,045 | INFO | LLMService | llm_service.py:134 | openai_invoke | Token usage: {'completion_tokens': 103, 'prompt_tokens': 525, 'total_tokens': 628, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 64, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-03-13 14:48:54,684 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-13 14:48:56,355 | INFO | src.web.api | api.py:46 | query_endpoint | Received query: Ram fail down  for docs=[] db=apollo tag=document session=user_1
+2026-03-13 14:48:58,317 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-13 14:48:58,760 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-13 14:48:59,079 | WARNING | src.services.chat.service | service.py:243 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-13 14:48:59,080 | WARNING | src.services.chat.service | service.py:243 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-13 14:48:59,081 | WARNING | src.services.chat.service | service.py:243 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-13 14:48:59,081 | WARNING | src.services.chat.service | service.py:243 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-13 14:49:34,273 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-13 14:49:35,949 | INFO | src.web.api | api.py:46 | query_endpoint | Received query: what is my previous question  for docs=[] db=apollo tag=document session=user_1
+2026-03-13 14:49:36,546 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-13 14:49:37,001 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-13 14:49:42,853 | INFO | LLMService | llm_service.py:134 | openai_invoke | Token usage: {'completion_tokens': 295, 'prompt_tokens': 640, 'total_tokens': 935, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 256, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
+2026-03-13 14:50:13,006 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-13 14:50:14,668 | INFO | src.web.api | api.py:46 | query_endpoint | Received query: what are the related failure like that ? for docs=[] db=apollo tag=document session=user_1
+2026-03-13 14:50:16,639 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-13 14:50:17,114 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-13 14:50:17,491 | WARNING | src.services.chat.service | service.py:243 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-13 14:50:17,493 | WARNING | src.services.chat.service | service.py:243 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-13 14:50:17,494 | WARNING | src.services.chat.service | service.py:243 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-13 14:50:17,495 | WARNING | src.services.chat.service | service.py:243 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-13 14:58:29,934 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-03-13 14:58:30,366 | INFO | src.db.postgres | postgres.py:39 | get_db_pool | PostgreSQL connection pool created.
+2026-03-13 14:58:30,581 | INFO | src.web.api | api.py:34 | startup_event | Memory database tables setup completed on startup.
+2026-03-13 14:58:36,312 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-03-13 14:58:36,568 | INFO | src.db.postgres | postgres.py:39 | get_db_pool | PostgreSQL connection pool created.
+2026-03-13 14:58:36,776 | INFO | src.web.api | api.py:34 | startup_event | Memory database tables setup completed on startup.
+2026-03-13 14:58:46,758 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-13 14:58:48,437 | INFO | src.web.api | api.py:46 | query_endpoint | Received query: what is ram fail down  for docs=[] db=apollo tag=document session=user_1
+2026-03-13 14:58:50,409 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-13 14:58:50,876 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-13 14:58:51,085 | WARNING | src.services.chat.service | service.py:243 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-13 14:58:51,086 | WARNING | src.services.chat.service | service.py:243 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-13 14:59:44,559 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-03-13 14:59:44,897 | INFO | src.db.postgres | postgres.py:39 | get_db_pool | PostgreSQL connection pool created.
+2026-03-13 14:59:45,107 | INFO | src.web.api | api.py:34 | startup_event | Memory database tables setup completed on startup.
+2026-03-13 14:59:49,599 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-03-13 14:59:49,868 | INFO | src.db.postgres | postgres.py:39 | get_db_pool | PostgreSQL connection pool created.
+2026-03-13 14:59:50,072 | INFO | src.web.api | api.py:34 | startup_event | Memory database tables setup completed on startup.
+2026-03-13 14:59:54,439 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-03-13 14:59:54,680 | INFO | src.db.postgres | postgres.py:39 | get_db_pool | PostgreSQL connection pool created.
+2026-03-13 14:59:54,891 | INFO | src.web.api | api.py:34 | startup_event | Memory database tables setup completed on startup.
+2026-03-16 09:47:27,347 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-03-16 09:47:28,920 | INFO | src.db.postgres | postgres.py:39 | get_db_pool | PostgreSQL connection pool created.
+2026-03-16 09:47:29,145 | INFO | src.web.api | api.py:34 | startup_event | Memory database tables setup completed on startup.
+2026-03-16 12:15:58,047 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-17 07:55:33,263 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-03-17 07:55:36,381 | INFO | src.db.postgres | postgres.py:39 | get_db_pool | PostgreSQL connection pool created.
+2026-03-17 07:55:36,588 | INFO | src.web.api | api.py:34 | startup_event | Memory database tables setup completed on startup.
+2026-03-17 08:02:28,699 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-20 05:50:33,503 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-03-20 05:50:36,956 | INFO | src.db.postgres | postgres.py:39 | get_db_pool | PostgreSQL connection pool created.
+2026-03-20 05:50:37,180 | INFO | src.web.api | api.py:34 | startup_event | Memory database tables setup completed on startup.
+2026-03-20 06:23:46,159 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-03-20 06:23:47,769 | INFO | src.db.postgres | postgres.py:39 | get_db_pool | PostgreSQL connection pool created.
+2026-03-20 06:23:48,084 | INFO | src.web.api | api.py:34 | startup_event | Memory database tables setup completed on startup.
+2026-03-20 06:26:16,490 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-20 06:26:21,086 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-20 06:26:23,093 | INFO | src.web.api | api.py:46 | query_endpoint | Received query: hi for docs=[] db=apollo tag=document session=user_1
+2026-03-20 06:26:28,006 | ERROR | src.web.api | api.py:83 | event_stream | Error in streaming pipeline: An error occurred (UnrecognizedClientException) when calling the InvokeModel operation: The security token included in the request is invalid.
+Traceback (most recent call last):
+  File "/app/src/web/api.py", line 62, in event_stream
+    async for chunk in process_query(
+  File "/app/src/services/chat/service.py", line 325, in process_query
+    user_prompt, images = await generate_response_with_text(
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/src/services/chat/service.py", line 193, in generate_response_with_text
+    search_query = await memory.rewrite_query(query) if memory else query
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/src/utils/experimental_memory/chat_memory.py", line 179, in rewrite_query
+    last_user, last_assistant, long_mem = await self._followup_context(query)
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/src/utils/experimental_memory/chat_memory.py", line 170, in _followup_context
+    long_mem = await self.long_term(query, k=1)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/src/utils/experimental_memory/chat_memory.py", line 130, in long_term
+    emb_str = await self._embed(query)
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/src/utils/experimental_memory/chat_memory.py", line 39, in _embed
+    emb = await self.llm.abedrock_embedding(text) if hasattr(self.llm, "abedrock_embedding") else self.llm.bedrock_embedding(text)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/src/services/llm/llm_service.py", line 281, in abedrock_embedding
+    return await loop.run_in_executor(None, lambda: self.bedrock_embedding(text))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/src/services/llm/llm_service.py", line 281, in <lambda>
+    return await loop.run_in_executor(None, lambda: self.bedrock_embedding(text))
+                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/src/services/llm/llm_service.py", line 168, in bedrock_embedding
+    response = client.invoke_model(
+               ^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.12/site-packages/botocore/client.py", line 602, in _api_call
+    return self._make_api_call(operation_name, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.12/site-packages/botocore/context.py", line 123, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.12/site-packages/botocore/client.py", line 1078, in _make_api_call
+    raise error_class(parsed_response, operation_name)
+botocore.exceptions.ClientError: An error occurred (UnrecognizedClientException) when calling the InvokeModel operation: The security token included in the request is invalid.
+2026-03-20 12:17:15,211 | WARNING | src.db.postgres | postgres.py:66 | get_postgres_connection | Error: Database Connection Failed Error code: 503
+2026-03-20 12:24:01,192 | WARNING | src.db.postgres | postgres.py:66 | get_postgres_connection | Error: Database Connection Failed Error code: 503
+2026-03-20 12:24:22,163 | WARNING | src.db.postgres | postgres.py:66 | get_postgres_connection | Error: Database Connection Failed Error code: 503
+2026-03-20 12:30:08,735 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-03-20 12:31:06,089 | WARNING | src.db.postgres | postgres.py:66 | get_postgres_connection | Error: Database Connection Failed Error code: 503
+2026-03-20 12:31:09,493 | ERROR | src.db.postgres | postgres.py:41 | get_db_pool | Failed to create DB pool: 
+2026-03-20 12:39:20,752 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-20 12:40:21,248 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-20 12:40:38,807 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-20 12:41:10,527 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-03-20 12:41:11,170 | INFO | src.db.postgres | postgres.py:39 | get_db_pool | PostgreSQL connection pool created.
+2026-03-20 12:41:11,418 | INFO | src.web.api | api.py:34 | startup_event | Memory database tables setup completed on startup.
+2026-03-20 12:41:13,856 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-20 12:41:16,856 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-20 12:41:18,667 | INFO | src.web.api | api.py:46 | query_endpoint | Received query: hi for docs=[] db=apollo tag=document session=user_1
+2026-03-20 12:41:23,322 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-20 12:41:24,012 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-20 12:41:24,209 | WARNING | src.services.chat.service | service.py:243 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-20 12:41:24,211 | WARNING | src.services.chat.service | service.py:243 | generate_response_with_text | Error parsing json_table: name 'tabulate' is not defined
+2026-03-20 12:44:09,514 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-20 12:44:11,340 | INFO | src.web.api | api.py:46 | query_endpoint | Received query: hello  for docs=[] db=apollo tag=document session=user_1
+2026-03-20 12:44:13,347 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-20 12:44:13,857 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.
+2026-03-20 12:46:18,609 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-03-20 12:46:19,127 | INFO | src.db.postgres | postgres.py:39 | get_db_pool | PostgreSQL connection pool created.
+2026-03-20 12:46:19,381 | INFO | src.web.api | api.py:34 | startup_event | Memory database tables setup completed on startup.
+2026-03-20 12:46:23,509 | INFO | src.db.postgres | postgres.py:63 | get_postgres_connection | Connected to PostgreSQL database successfully.

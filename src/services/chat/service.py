@@ -2,9 +2,6 @@
 import os
 os.environ["OTEL_METRICS_EXPORTER"] = "none"
 os.environ["OTEL_LOGS_EXPORTER"] = "none"
-os.environ["PHOENIX_API_KEY"] = os.getenv("PHOENIX_API_KEY", "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiJBcGlLZXk6MyJ9.DuMr2DdcS-DhtgWjF8h7slSFE1AN6krBRX8TjxViZPY")
-
-#project imports
 import ast
 import json
 import time
@@ -60,17 +57,13 @@ tracer = trace.get_tracer(__name__)
 #dependencies import
 from src.services.llm.llm_service import LLMService
 from src.services.retriever.service import search_and_unpack_results
-from src.services.chat.experimental.followup import is_followup
 from src.services.llm.prompt_factory import PromptFactory,IntentClassification
 from src.config.log import get_logger
 from src.services.chat.utils import s3client
-from src.utils.memory.memory_manager import MemoryManager
-from langchain_core.messages import HumanMessage, AIMessage
 
 #globals
 llm = LLMService()
 prompt_factory = PromptFactory()
-memory_manager = MemoryManager()
 
 logger = get_logger(__name__)
 s3_client = s3client()
@@ -147,42 +140,43 @@ def download_s3_image_to_local(s3_uri: str) -> Optional[str]:
         logger.error(f"S3 download failed: {e}")
         return None
 
-#intent classification
-def query_handler(query: str, history: str, ctx):
-    """
-    BUSINESS LOGIC span.
-    NOT an LLM span.
-    """
-    with tracer.start_as_current_span(
-        "intent_classification",
-        kind=SpanKind.INTERNAL,
-        context=ctx,
-        attributes={
-            SpanAttributes.OPENINFERENCE_SPAN_KIND: OpenInferenceSpanKindValues.CHAIN.value,
-            SpanAttributes.INPUT_VALUE: query,
-        },
-    ) as span:
-            prompt_template = prompt_factory.build_intent_prompt()
-            prompt = prompt_template.format(query=query, history=history)
-            response = llm.openai_invoke(prompt)
-            print(response)
-            response = IntentClassification.parse(response)   
-            type = response.type
-            content = response.content
-            span.set_attribute(SpanAttributes.OUTPUT_VALUE, type)
-            span.set_attribute(SpanAttributes.OUTPUT_VALUE, content)
-            span.set_status(Status(StatusCode.OK))
-            return type, content
+# #intent classification
+# def query_handler(query: str, ctx):
+#     """
+#     BUSINESS LOGIC span.
+#     NOT an LLM span.
+#     """
+#     with tracer.start_as_current_span(
+#         "intent_classification",
+#         kind=SpanKind.INTERNAL,
+#         context=ctx,
+#         attributes={
+#             SpanAttributes.OPENINFERENCE_SPAN_KIND: OpenInferenceSpanKindValues.CHAIN.value,
+#             SpanAttributes.INPUT_VALUE: query,
+#         },
+#     ) as span:
+#             intent_prompt_template = prompt_factory.build_intent_prompt()
+#             prompt = intent_prompt_template.format(question=query)
+#             response = llm.openai_invoke(prompt)
+#             print(f"DEBUG: Intent response: {response}")
+#             response = IntentClassification.parse(response)   
+#             type = response.type
+#             content = response.content
+#             confidence = response.confidence
+#             span.set_attribute(SpanAttributes.OUTPUT_VALUE, type)
+#             span.set_attribute("intent.content", content)
+#             span.set_attribute("intent.confidence", confidence)
+#             span.set_status(Status(StatusCode.OK))
+#             return type, content, confidence
 
 #retrieval + prompt building
 async def generate_response_with_text(
     query: str,
     doc_name: str,
-    chat_history=None,
+    memory=None,
     db_name: Optional[str] = None,
     prompt_tag: Optional[str] = None,
     ctx=None,
-    session_id: Optional[str] = None,
 ):
     with tracer.start_as_current_span(
         "retrieval",
@@ -196,17 +190,7 @@ async def generate_response_with_text(
         try:
             start_time = time.time()
 
-            history = (
-                ast.literal_eval(chat_history)
-                if isinstance(chat_history, str)
-                else chat_history or []
-            )
-
-            search_query = (
-                is_followup(history[-3], query)
-                if len(history) >= 3
-                else query
-            )
+            search_query = await memory.rewrite_query(query) if memory else query
 
             span.set_attribute("retrieval.search_query", search_query)
 
@@ -214,51 +198,68 @@ async def generate_response_with_text(
                 search_query, doc_name, db_name,span=span,ctx=ctx
             )
 
-            if not results:
-                return query, None
+            if not results or not results["vector_search"]["text"]:
+                return None, None
 
             vs = results["vector_search"]
-            texts = vs["text"]
-            doc_name = vs["doc_name"]
-            page_number = vs["page_number"]
+            res_texts = vs["text"]
+            res_doc_names = vs["doc_name"]
+            res_page_numbers = vs["page_number"]
+            res_content_types = vs.get("content_type", [])
+            res_topic_keywords = vs.get("topic_keywords", [])
+            res_json_tables = vs.get("json_table", [])
             images = vs.get("image_path")
 
-            # context = "\n\n".join(texts)
-            # Retrieve long-term memories
-            # context = "\n\n".join(texts)
+            text_context_chunks = []
+            table_context_chunks = []
             
-            # Retrieve long-term memories (Vector Store)
-            current_session = session_id or str(doc_name)
-            vector_store = memory_manager.get_vector_store()
-            # We filter by session_id to get relevant past interactions from this session (or potentially others if cross-session memory is desired, but let's stick to session for now)
-            # Actually, long term memory usually implies cross-session, but for now we index by session_id.
-            # Let's search generally or filtered by session. The previous impl filtered by session.
-            # search_memories was: WHERE session_id = $1
-            results = await vector_store.asimilarity_search(query, k=3, filter={"session_id": current_session})
-            memories = [doc.page_content for doc in results]
+            for i in range(len(res_texts)):
+                dn = res_doc_names[i]
+                pn = res_page_numbers[i]
+                txt = res_texts[i]
+                
+                c_type = res_content_types[i] if i < len(res_content_types) else "text"
+                t_keywords = res_topic_keywords[i] if i < len(res_topic_keywords) else "[]"
+                
+                # Format topic keywords nicely
+                try:
+                    kw_list = json.loads(t_keywords) if isinstance(t_keywords, str) else t_keywords
+                    kw_str = " > ".join(kw_list) if kw_list else "General Context"
+                except Exception:
+                    kw_str = "General Context"
+
+                if c_type == "table":
+                    j_table_str = res_json_tables[i] if i < len(res_json_tables) else ""
+                    try:
+                        table_data = json.loads(j_table_str) if isinstance(j_table_str, str) else j_table_str
+                        if table_data and isinstance(table_data, list):
+                            # Convert JSON table to Markdown
+                            md_table = tabulate.tabulate(table_data, headers="keys", tablefmt="pipe")
+                            table_context_chunks.append(f"Document: {dn} | Page: {pn} | Topic: {kw_str}\n{md_table}\n")
+                        else:
+                            # Fallback to text if table parsing fails
+                            table_context_chunks.append(f"Document: {dn} | Page: {pn} | Topic: {kw_str}\n{txt}\n")
+                    except Exception as e:
+                        logger.warning(f"Error parsing json_table: {e}")
+                        table_context_chunks.append(f"Document: {dn} | Page: {pn} | Topic: {kw_str}\n{txt}\n")
+                else:
+                    text_context_chunks.append(f"Document: {dn} | Page: {pn} | Topic: {kw_str}\n{txt}\n")
+
+            text_context = "\n".join(text_context_chunks)
+            table_context = "\n".join(table_context_chunks)
             
-            # Retrieve short-term history (Chat History)
-            chat_history_obj = memory_manager.get_chat_history(current_session)
-            short_term_messages = await chat_history_obj.get_messages()
-            # Format short-term history for prompt (e.g. last 5 pairs)
-            short_term_context = "\n".join([f"{m.type}: {m.content}" for m in short_term_messages[-10:]])
-            
-            memory_context = "\n".join([f"Past Memory: {m}" for m in memories]) if memories else ""
-            
-            doc_context = "\n\n".join([f"Document_name : {doc_name}\n Page_number : {page_number}\n Text: {text}\n\n" for doc_name, page_number, text in zip(doc_name, page_number, texts)])
-            
-            full_context_parts = []
-            if memory_context: full_context_parts.append(f"Long Term Memory:\n{memory_context}")
-            if short_term_context: full_context_parts.append(f"Recent Chat History:\n{short_term_context}")
-            full_context_parts.append(f"Retrieved Documents:\n{doc_context}")
-            
-            context = "\n\n".join(full_context_parts)
-            
+            # For backward compatibility if any span needs the full string
+            full_context = text_context + "\n" + table_context
+
             prompt_template = prompt_factory.build_main_prompt(template_type=prompt_tag)
+            
+            history_context = await memory.build_context(query) if memory else ""
+            
             user_prompt = prompt_template.format(
-                context=context,
+                text_context=text_context,
+                table_context=table_context,
                 question=query,
-                history=str(history),
+                history=history_context,
             )
             span.set_attribute("retrieval.user_prompt", user_prompt)
             image_paths = None
@@ -275,9 +276,9 @@ async def generate_response_with_text(
                         if local_path:
                             image_paths.append(local_path)
                             
-            span.set_attribute(SpanAttributes.OUTPUT_VALUE, context)
+            span.set_attribute(SpanAttributes.OUTPUT_VALUE, full_context)
             span.set_attribute("retrieval.image_paths", image_paths)
-            span.set_attribute("retrieval.chunk_count", len(texts))
+            span.set_attribute("retrieval.chunk_count", len(res_texts))
             span.set_attribute(
                 "retrieval.time_seconds",
                 time.time() - start_time,
@@ -294,10 +295,9 @@ async def generate_response_with_text(
 async def process_query(
     query: str,
     doc_name: str,
-    chat_history,
+    memory,
     db_name: Optional[str],
     prompt_tag: Optional[str],
-    session_id: Optional[str] = None,
 ):
     """
     IMPORTANT:
@@ -316,89 +316,82 @@ async def process_query(
         start_time = time.time()
 
         try:
-            # Fetch short-term history for intent classification
-            current_session = session_id or str(doc_name)
-            chat_history_obj = memory_manager.get_chat_history(current_session)
-            short_term_messages = await chat_history_obj.get_messages()
-            # Format last 5 messages for intent context
-            short_term_context = "\n".join([f"{m.type}: {m.content}" for m in short_term_messages[-5:]])
-
             ctx = set_span_in_context(root_span)
-            type, content = query_handler(query, short_term_context, ctx)
-            root_span.set_attribute("chat.intent", type)
+            # type, content, confidence = query_handler(query,ctx)
+            # root_span.set_attribute("chat.intent", type)
+            # root_span.set_attribute("chat.confidence", confidence)
 
-            if type == "domain":
-                user_prompt, images = await generate_response_with_text(
-                    query=query,
-                    doc_name=doc_name,
-                    chat_history=chat_history,
-                    db_name=db_name,
-                    prompt_tag=prompt_tag,
-                    ctx=ctx,
-                    session_id=session_id
-                )
+            # if type == "domain" and confidence > 0.7:
+            user_prompt, images = await generate_response_with_text(
+                query=query,
+                doc_name=doc_name,
+                memory=memory,
+                db_name=db_name,
+                prompt_tag=prompt_tag,
+                ctx=ctx,
+            )
 
-                # LLM GENERATION (semantic span)
-                with tracer.start_as_current_span(
-                    "llm_generation",
-                    kind=SpanKind.CLIENT,
-                    context=ctx,
-                    attributes={
-                        SpanAttributes.OPENINFERENCE_SPAN_KIND: OpenInferenceSpanKindValues.LLM.value,
-                        SpanAttributes.INPUT_VALUE: user_prompt,
-                    },
-                ) as llm_span:
-                    output: List[str] = []
-
-                    for chunk in llm.openai_stream(
-                        prompt=user_prompt,
-                        image_paths=images
-                    ):
-                        output.append(chunk)
-                        yield chunk
-                    
-                    final_reponse = "".join(output)
-                    llm_span.set_attribute(
-                        SpanAttributes.OUTPUT_VALUE,
-                        final_reponse,
+            if user_prompt is None:
+                with tracer.start_as_current_span("intent_classification") as intent_span:
+                    intent_prompt_template = prompt_factory.build_intent_prompt()
+                    history_context = await memory.build_context(query) if memory else ""
+                    prompt = intent_prompt_template.format(question=query, history=history_context)
+                    response = llm.openai_invoke(prompt)
+                    intent_res = IntentClassification.parse(response)
+                    intent_span.set_attribute("intent.type", intent_res.type)
+                
+                if intent_res.type == "domain":
+                    fallback_msg = "I'm sorry, but I couldn't find any relevant information in the provided documents to answer your question."
+                    yield fallback_msg
+                    root_span.set_attribute("chat.llm_reponse", fallback_msg)
+                    root_span.set_attribute(SpanAttributes.OUTPUT_VALUE, fallback_msg)
+                    root_span.set_status(Status(StatusCode.OK))
+                    return
+                else:
+                    history_context = await memory.build_context(query) if memory else ""
+                    prompt_template = prompt_factory.build_main_prompt(template_type=prompt_tag)
+                    user_prompt = prompt_template.format(
+                        text_context="No document context available.",
+                        table_context="",
+                        question=query,
+                        history=history_context,
                     )
-                    llm_span.set_status(Status(StatusCode.OK))  
-                root_span.set_attribute("chat.llm_reponse",final_reponse)
-                root_span.set_attribute(SpanAttributes.OUTPUT_VALUE,final_reponse)
-                root_span.set_status(Status(StatusCode.OK))
-                
-                # Save to long-term memory
-                # Save to long-term memory (Vector Store) and short-term memory (Chat History)
-                current_session = session_id or str(doc_name)
-                
-                # Save to Chat History
-                chat_history_obj = memory_manager.get_chat_history(current_session)
-                await chat_history_obj.add_message(HumanMessage(content=query))
-                await chat_history_obj.add_message(AIMessage(content=final_reponse))
-                
-                # Save to Vector Store (Long Term)
-                vector_store = memory_manager.get_vector_store()
-                await vector_store.aadd_texts(
-                    texts=[f"User: {query}\nAI: {final_reponse}"],
-                    metadatas=[{"session_id": current_session}]
-                )
-            else:
-                # Save to memory for non-domain interactions as well
-                chat_history_obj = memory_manager.get_chat_history(current_session)
-                await chat_history_obj.add_message(HumanMessage(content=query))
-                await chat_history_obj.add_message(AIMessage(content=content))
-                
-                # Optional: Save to vector store if we want to retrieve non-domain Q&A later
-                vector_store = memory_manager.get_vector_store()
-                await vector_store.aadd_texts(
-                    texts=[f"User: {query}\nAI: {content}"],
-                    metadatas=[{"session_id": current_session}]
-                )
+                    images = None
 
-                yield content
-                root_span.set_attribute("chat.intent", type)
-                root_span.set_attribute(SpanAttributes.OUTPUT_VALUE, content)
-                root_span.set_status(Status(StatusCode.OK))
+            # LLM GENERATION (semantic span)
+            with tracer.start_as_current_span(
+                "llm_generation",
+                kind=SpanKind.CLIENT,
+                context=ctx,
+                attributes={
+                    SpanAttributes.OPENINFERENCE_SPAN_KIND: OpenInferenceSpanKindValues.LLM.value,
+                    SpanAttributes.INPUT_VALUE: user_prompt,
+                },
+            ) as llm_span:
+                output: List[str] = []
+
+                for chunk in llm.openai_stream(
+                    prompt=user_prompt,
+                    image_paths=images
+                ):
+                    output.append(chunk)
+                    yield chunk
+                
+                final_reponse = "".join(output)
+                llm_span.set_attribute(
+                    SpanAttributes.OUTPUT_VALUE,
+                    final_reponse,
+                )
+                llm_span.set_status(Status(StatusCode.OK))  
+            root_span.set_attribute("chat.llm_reponse",final_reponse)
+            root_span.set_attribute(SpanAttributes.OUTPUT_VALUE,final_reponse)
+            root_span.set_status(Status(StatusCode.OK))
+            
+        # else:
+        #     yield content
+        #     root_span.set_attribute("chat.intent", type)
+        #     root_span.set_attribute(SpanAttributes.OUTPUT_VALUE, content)
+        #     root_span.set_status(Status(StatusCode.OK))
 
         except Exception as e:
             root_span.record_exception(e)

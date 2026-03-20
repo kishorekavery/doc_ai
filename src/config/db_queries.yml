@@ -2,12 +2,59 @@ db:
   retrieve:
     pdf:
       query: |
-        SELECT doc_id, doc_name, text, image_path, page_number, embedding, chunk_number
+        SELECT 
+            doc_id, 
+            doc_name, 
+            text, 
+            image_path, 
+            page_number, 
+            chunk_number,
+            content_type,
+            section_id,
+            topic_keywords,
+            json_table,
+            (1 - (embedding <=> $1::vector)) AS similarity
         FROM {schema}.{table_name}
-        WHERE doc_id = $1
+        WHERE (1 - (embedding <=> $1::vector)) > 0.2
+
+    pdf_sections:
+      query: |
+        SELECT 
+            id,
+            section_id,
+            doc_id,
+            metadata,
+            (1 - (embedding <=> $1::vector)) AS similarity
+        FROM {schema}.pdf_sections
+        WHERE (1 - (embedding <=> $1::vector)) > 0.2
+        
+    fetch_chunks_by_section:
+      query: |
+        SELECT 
+            doc_id, 
+            doc_name, 
+            text, 
+            image_path, 
+            page_number, 
+            chunk_number,
+            content_type,
+            section_id,
+            topic_keywords,
+            json_table
+        FROM {schema}.{table_name}
+        WHERE section_id = ANY($1::text[])
 
     text:
       query: |
-        SELECT doc_id, doc_name, text, embedding, chunk_number
+        SELECT 
+            doc_id, 
+            doc_name, 
+            text,
+            chunk_number, 
+            content_type,
+            section_id,
+            topic_keywords,
+            json_table,
+            (1 - (embedding <=> $1::vector)) AS similarity    
         FROM {schema}.{table_name}
-        WHERE doc_id = $1
+        WHERE (1 - (embedding <=> $1::vector)) > 0.2

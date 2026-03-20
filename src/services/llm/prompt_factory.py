@@ -1,33 +1,85 @@
 import re
 import json
-from typing import Dict, Any
+from typing import Dict, Any, Optional
 from langchain.prompts import PromptTemplate
 
 from src.utils.prompt_registry import PromptRegistry
 from src.utils.yaml_loader import load_yaml
-from pydantic import BaseModel
+from pydantic import BaseModel, Field, validator
 
+
+# class IntentClassification(BaseModel):
+#     type: str
+#     content: str
+
+#     @staticmethod
+#     def extract_json(text: str) -> str:
+#         match = re.search(r"\{.*\}", text, re.DOTALL)
+#         if match:
+#             return match.group(0)
+#         return text
+    
+#     @classmethod
+#     def parse(cls, text: str) -> "IntentClassification":
+#         try:
+#             json_str = cls.extract_json(text)
+#             data = json.loads(json_str)
+#             return cls(**data)
+#         except (json.JSONDecodeError, ValueError, KeyError) as e:
+#             # Fallback to a safe default if LLM output is malformed
+#             return cls(type="non_domain", content=text)
 
 class IntentClassification(BaseModel):
     type: str
-    content: str
+    content: Optional[str] = None
+    confidence: float = Field(default=0.0)
+
+    @validator("type")
+    def validate_type(cls, v):
+        if v not in {"domain", "non_domain"}:
+            return "non_domain"
+        return v
+
+    @validator("confidence")
+    def validate_confidence(cls, v):
+        try:
+            v = float(v)
+        except (TypeError, ValueError):
+            return 0.0
+
+        # Clamp between 0 and 1
+        return max(0.0, min(1.0, v))
 
     @staticmethod
     def extract_json(text: str) -> str:
-        match = re.search(r"\{.*\}", text, re.DOTALL)
+        """
+        Extract first valid JSON object from LLM output.
+        """
+        match = re.search(r"\{.*?\}", text, re.DOTALL)
         if match:
             return match.group(0)
-        return text
-    
+        return text.strip()
+
     @classmethod
     def parse(cls, text: str) -> "IntentClassification":
         try:
             json_str = cls.extract_json(text)
             data = json.loads(json_str)
-            return cls(**data)
-        except (json.JSONDecodeError, ValueError, KeyError) as e:
-            # Fallback to a safe default if LLM output is malformed
-            return cls(type="non_domain", content=text)
+
+            # Ensure required keys exist
+            return cls(
+                type=data.get("type", "non_domain"),
+                content=data.get("content"),
+                confidence=data.get("confidence", 0.0),
+            )
+
+        except (json.JSONDecodeError, TypeError):
+            # Safe fallback
+            return cls(
+                type="non_domain",
+                content="Please ask a maintenance or troubleshooting related question, or rephrase your query accordingly.",
+                confidence=0.0,
+            )
 
 
 class PromptFactory:
@@ -68,7 +120,7 @@ class PromptFactory:
 
         return self._build_prompt(
             template=full_template,
-            inputs=["context", "question", "history"],
+            inputs=["text_context", "table_context", "question", "history"],
             partials={"history": ""},
         )
 
@@ -78,14 +130,19 @@ class PromptFactory:
         """
 
         version = self.active["query_rephrase"]
-        template = self.config["query_rephrase"][tag][version]
+        template = self.config["templates"]["query_rephrase"][tag][version]
 
         return self._build_prompt(template, ["query"])
 
     def build_intent_prompt(self) -> PromptTemplate:
         version = self.active["intent_classification"]
-        template = self.config["intent_classification"][version]["system"]
+        template_data = self.config["templates"]["intent_classification"][version]
 
-        return self._build_prompt(template, ["query", "history"])
+        full_template = self._merge_system_user(
+            template_data["system"],
+            template_data["user"],
+        )
+
+        return self._build_prompt(full_template, ["question", "history"], partials={"history": ""})
     
 

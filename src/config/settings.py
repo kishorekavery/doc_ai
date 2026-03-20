@@ -13,15 +13,15 @@ DB_NAME = os.getenv("DB_NAME")
 
 # AWS Configurations
 AWS_REGION = os.getenv("AWS_REGION")
-AWS_ACCESS_KEY=os.getenv("AWS_ACCESS_KEY")
-AWS_SECRET_KEY=os.getenv("AWS_SECRET_KEY") or os.getenv("AWS_SECRET_ACCESS_KEY")
+AWS_ACCESS_KEY=os.getenv("AWS_ACCESS_KEY_ID") or os.getenv("AWS_ACCESS_KEY")
+AWS_SECRET_KEY=os.getenv("AWS_SECRET_ACCESS_KEY") or os.getenv("AWS_SECRET_KEY")
 AWS_S3_REGION = os.getenv("AWS_S3_REGION")
 
 #Model Configurations
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
-MODEL_NAME = os.getenv("MODEL_NAME", "gpt-4o")
+MODEL_NAME = os.getenv("MODEL_NAME")
 MAX_TOKENS = int(os.getenv("MAX_TOKENS", "2048"))
-TEMPERATURE = float(os.getenv("TEMPERATURE", "0.7"))
+TEMPERATURE = float(os.getenv("TEMPERATURE", "1"))# temperature for gpt-5 default 1
 
 #Embedding Model
 EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL_NAME", "titan-embed-text-v2")
@@ -29,7 +29,7 @@ AWS_EMBEDDING_MODEL = os.getenv("AWS_EMBEDDING_MODEL", "amazon.titan-embed-text-
 
 # LLM MODELS
 LLAMA_MODEL = os.getenv("LLAMA_MODEL", "us.meta.llama3-2-90b-instruct-v1:0")
-CHATGPT_MODEL = os.getenv("CHATGPT_MODEL", "gpt-4o")
+CHATGPT_MODEL = os.getenv("CHATGPT_MODEL")
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-1.5")
 
 
@@ -37,10 +37,13 @@ COLLECTOR_PROJECT_NAME = "async-mw-doc"
 COLLECTOR_ENDPOINT="http://maintverse.com:6006/v1/traces"
 COLLECTOR_ENDPOINT_LOCAL = "http://localhost:6006/v1/traces"
 COLLECTOR_API_KEY = os.getenv("COLLECTOR_API_KEY")
+API_URL = os.getenv("API_URL", "http://localhost:8001/query")
 
-TOP_K = 8
+TOP_K = 4
 
-#DB Configurations
+# #DB Configurations
+# TABLE_NAME = "knowledge_base_document"
+# SCHEMA = "ai"
 TABLE_NAME = "knowledge_base_document"
 SCHEMA = "ai"
 

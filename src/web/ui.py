@@ -1,21 +1,24 @@
 import streamlit as st
 import asyncio
 import requests
-import sys
+import sys, time
 from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(PROJECT_ROOT))
 from src.db.postgres import get_postgres_connection
-from src.config.settings import TABLE_NAME, SCHEMA
+from src.config.settings import TABLE_NAME, SCHEMA, API_URL
 from src.services.chat.utils import s3client
 
 
+db_name = "apollo"
 # Configure Streamlit page
 st.set_page_config(page_title="Chatbot", layout="centered")
 st.title("💬 MaintWiz AI Assistant")
 
 async def get_available_pdfs(db_name):
     conn = await get_postgres_connection(db_name)
+    if conn is None:
+        return []
     query = f"SELECT distinct(doc_name) from {SCHEMA}.{TABLE_NAME}"
     rows = await conn.fetch(query)
     await conn.close()
@@ -23,7 +26,7 @@ async def get_available_pdfs(db_name):
 
 # Sidebar for selecting PDFs
 st.sidebar.title("📄 Select PDFs to Use")
-doc_list = asyncio.run(get_available_pdfs("apollo"))
+doc_list = asyncio.run(get_available_pdfs(db_name))
 selected_pdfs = st.sidebar.multiselect("Choose documents", doc_list)
 
 tag = st.sidebar.multiselect("Choose method",["document","troubleshooting"])
@@ -52,26 +55,56 @@ if user_input:
         st.markdown(user_input)
 
     # Prepare API request payload
-    API_URL = "http://localhost:8001/query"
     payload = {
         "user_input": user_input,
         "doc_names": selected_pdfs,
         "thread_id": thread_id,
-        "database_name": "apollo",
+        "database_name": db_name,
         "tag":tag[0] if tag else "document"
     }
 
-    # Stream API response
-    with st.chat_message("assistant"):
-        with st.spinner("Thinking..."):
-            response = requests.post(API_URL, json=payload, stream=True)
-            full_response = ""
-            message_placeholder = st.empty()
+    # Stream API response using st.write_stream
 
-            for word in response.iter_lines():
-                decoded_word = word.decode("utf-8")
-                full_response += decoded_word + "\n"
-                message_placeholder.markdown(full_response)
+        
+    with st.chat_message("assistant"):
+        status = st.status("Thinking...", state="running", expanded=True)
+        
+        status.update(label="Processing...")
+        time.sleep(0.5)
+        status.update(label="Updating...")
+        time.sleep(0.5)
+        status.update(label="Reading Context...")
+        time.sleep(0.5)
+        
+        status.update(label="Generating Response...")
+        response = requests.post(API_URL, json=payload, stream=True, timeout=(30, 120))  # connect=30s, read=120s
+        
+        def decode_lines():
+            for line in response.iter_lines():
+                if line:
+                    decoded_word = line.decode("utf-8").strip()
+                    yield decoded_word + "\n"
+        
+        status.update(label="Streaming response...")
+        full_response = st.write_stream(decode_lines())
+        status.update(label="Done!", state="complete", expanded=False)
+
 
     # Append bot response to session state
     st.session_state.messages.append({"role": "assistant", "content": full_response})
+
+
+    # # Stream API response
+    # with st.chat_message("assistant"):
+    #     with st.spinner("Thinking..."):
+    #         response = requests.post(API_URL, json=payload, stream=True)
+    #         full_response = ""
+    #         message_placeholder = st.empty()
+
+    #         for word in response.iter_lines():
+    #             decoded_word = word.decode("utf-8")
+    #             full_response += decoded_word + "\n"
+    #             message_placeholder.markdown(full_response)
+
+    # # Append bot response to session state
+    # st.session_state.messages.append({"role": "assistant", "content": full_response})

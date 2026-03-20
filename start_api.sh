@@ -14,4 +14,4 @@ if [ -f .env ]; then
 fi
 
 echo "Starting FastAPI Backend on port 8001..."
-uv run uvicorn src.web.api:app --host 0.0.0.0 --port 8001 --reload
+uv run uvicorn src.web.api:app --host 0.0.0.0 --port 8001
