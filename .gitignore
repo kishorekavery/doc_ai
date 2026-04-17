@@ -53,7 +53,7 @@ rush/
 
 # FILES
 *.pdf
-*.wal
+*.wal  
 *.html
 
 #misc
