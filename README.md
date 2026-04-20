@@ -28,21 +28,21 @@ graph TD
     User[User] -->|Interacts| UI[Streamlit UI]
     UI -->|API Requests| API[FastAPI Backend]
     API -->|Orchestrates| ChatService[Chat Service]
-    
-    subgraph "Core Logic"
-        ChatService -->|1. Classify Intent| LLM[LLM Service<br/>(OpenAI)]
+
+    subgraph CoreLogic["Core Logic"]
+        ChatService -->|1. Classify Intent| LLM[LLM Service OpenAI]
         ChatService -->|2. Retrieve Context| Retriever[Retriever Service]
         Retriever -->|Vector Search| DB[(Vector DB - Postgres)]
         ChatService -->|3. Generate Answer| LLM
     end
 
-    subgraph "Observability"
+    subgraph Observability["Observability"]
         ChatService -->|Traces| Phoenix[Arize Phoenix / OTel]
         Retriever -->|Traces| Phoenix
         LLM -->|Traces| Phoenix
     end
 
-    subgraph "Ingestion (Async)"
+    subgraph Ingestion["Ingestion Async"]
         Docs[PDF Documents] --> Parser[Docling / EasyOCR]
         Parser --> Chunker[Text/Image Chunker]
         Chunker --> Embedder[Embedding Model]
