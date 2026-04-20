@@ -30,7 +30,7 @@ graph TD
     API -->|Orchestrates| ChatService[Chat Service]
     
     subgraph "Core Logic"
-        ChatService -->|1. Classify Intent| LLM[LLM Service (OpenAI)]
+        ChatService -->|1. Classify Intent| LLM[LLM Service<br/>(OpenAI)]
         ChatService -->|2. Retrieve Context| Retriever[Retriever Service]
         Retriever -->|Vector Search| DB[(Vector DB - Postgres)]
         ChatService -->|3. Generate Answer| LLM
