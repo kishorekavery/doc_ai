@@ -1,6 +1,5 @@
 from nemoguardrails import LLMRails, RailsConfig
 import os
-import asyncio
 from typing import List, Dict, Any
 
 class GuardrailsManager:
@@ -27,11 +26,3 @@ class GuardrailsManager:
         """
         response = await self.rails.generate_async(messages=messages)
         return response["content"]
-
-# Example usage (uncomment to test locally)
-# if __name__ == "__main__":
-#     manager = GuardrailsManager()
-#     async def test():
-#         res = await manager.generate_response([{"role": "user", "content": "Hello!"}])
-#         print(res)
-#     asyncio.run(test())

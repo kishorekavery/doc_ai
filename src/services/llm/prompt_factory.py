@@ -4,20 +4,22 @@ from typing import Dict, Any, Optional
 from langchain.prompts import PromptTemplate
 
 from src.utils import PromptRegistry, load_yaml
-from pydantic import BaseModel, Field, validator
+from pydantic import BaseModel, Field, field_validator
 
 class IntentClassification(BaseModel):
     type: str
     content: Optional[str] = None
     confidence: float = Field(default=0.0)
 
-    @validator("type")
+    @field_validator("type")
+    @classmethod
     def validate_type(cls, v):
         if v not in {"domain", "non_domain"}:
             return "non_domain"
         return v
 
-    @validator("confidence")
+    @field_validator("confidence")
+    @classmethod
     def validate_confidence(cls, v):
         try:
             v = float(v)

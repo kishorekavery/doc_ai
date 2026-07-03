@@ -1,7 +1,5 @@
 from __future__ import annotations
-import asyncpg
-import json
-from typing import List, Optional, Any
+from typing import TYPE_CHECKING, List, Optional, Any
 from langchain_core.chat_history import BaseChatMessageHistory
 from langchain_core.messages import BaseMessage, HumanMessage, AIMessage
 from langchain_core.vectorstores import VectorStore
@@ -10,6 +8,9 @@ from langchain_core.documents import Document
 
 from src.db import get_postgres_connection
 from src.config import DB_NAME, SCHEMA, get_logger
+
+if TYPE_CHECKING:
+    from src.services import LLMService
 
 logger = get_logger(__name__)
 

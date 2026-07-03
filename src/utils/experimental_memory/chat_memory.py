@@ -1,6 +1,4 @@
-import numpy as np
 import re
-import json
 from typing import List, Dict, Tuple
 from src.db import get_db_pool
 from src.config import SCHEMA, DB_NAME, get_logger
@@ -207,6 +205,7 @@ Return only the rewritten query.
         if not new_query or new_query.startswith("[ERROR]"):
             return query
         return new_query
+
     async def build_context(self, query: str) -> str:
         short = await self.short_term()
         long = await self.long_term(query, k=5)

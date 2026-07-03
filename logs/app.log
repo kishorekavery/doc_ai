@@ -1,88 +1,29 @@
-2026-06-19 13:08:32,088 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
-2026-06-19 13:08:38,163 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
-2026-06-19 15:44:23,527 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
-2026-06-19 15:44:34,756 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
-2026-06-19 15:44:34,900 | INFO | LLMService | llm_service.py:134 | openai_invoke | Token usage: {'total_tokens': 10}
-2026-06-19 15:44:51,364 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
-2026-06-19 15:45:37,433 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
-2026-06-19 15:45:44,547 | INFO | LLMService | llm_service.py:134 | openai_invoke | Token usage: {'total_tokens': 10}
-2026-06-19 15:48:46,377 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
-2026-06-19 15:48:46,574 | ERROR | src.db.postgres | postgres.py:39 | get_db_pool | Failed to create DB pool: Multiple exceptions: [Errno 61] Connect call failed ('127.0.0.1', 5432), [Errno 61] Connect call failed ('::1', 5432, 0, 0)
-2026-06-19 15:48:46,575 | ERROR | src.utils.experimental_memory.chat_memory | chat_memory.py:46 | setup_tables | DB pool is not available. Skipping setup_tables.
-2026-06-19 15:48:46,576 | INFO | src.web.api | api.py:34 | startup_event | Memory database tables setup completed on startup.
-2026-06-19 15:48:59,632 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
-2026-06-19 15:48:59,996 | WARNING | src.db.postgres | postgres.py:64 | get_postgres_connection | Error: Database Connection Failed Error code: 503
-2026-06-19 15:49:16,622 | WARNING | src.db.postgres | postgres.py:64 | get_postgres_connection | Error: Database Connection Failed Error code: 503
-2026-06-19 15:49:20,549 | WARNING | src.db.postgres | postgres.py:64 | get_postgres_connection | Error: Database Connection Failed Error code: 503
-2026-06-19 15:49:29,269 | WARNING | src.db.postgres | postgres.py:64 | get_postgres_connection | Error: Database Connection Failed Error code: 503
-2026-06-19 16:00:39,399 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
-2026-06-19 16:00:39,923 | WARNING | src.db.postgres | postgres.py:64 | get_postgres_connection | Error: Database Connection Failed Error code: 503
-2026-06-19 16:00:47,066 | WARNING | src.db.postgres | postgres.py:64 | get_postgres_connection | Error: Database Connection Failed Error code: 503
-2026-06-19 16:00:48,879 | INFO | src.web.api | api.py:46 | query_endpoint | Received query: hi for docs=[] db=apollo tag=document session=user_1
-2026-06-19 16:00:49,189 | ERROR | src.db.postgres | postgres.py:39 | get_db_pool | Failed to create DB pool: Multiple exceptions: [Errno 61] Connect call failed ('::1', 5432, 0, 0), [Errno 61] Connect call failed ('127.0.0.1', 5432)
-2026-06-19 16:00:51,127 | ERROR | src.db.postgres | postgres.py:39 | get_db_pool | Failed to create DB pool: Multiple exceptions: [Errno 61] Connect call failed ('::1', 5432, 0, 0), [Errno 61] Connect call failed ('127.0.0.1', 5432)
-2026-06-19 16:00:57,969 | INFO | LLMService | llm_service.py:134 | openai_invoke | Token usage: {'completion_tokens': 292, 'prompt_tokens': 39, 'total_tokens': 331, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 256, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
-2026-06-19 16:00:59,651 | WARNING | src.db.postgres | postgres.py:64 | get_postgres_connection | Error: Database Connection Failed Error code: 503
-2026-06-19 16:00:59,660 | ERROR | src.db.postgres | postgres.py:39 | get_db_pool | Failed to create DB pool: Multiple exceptions: [Errno 61] Connect call failed ('::1', 5432, 0, 0), [Errno 61] Connect call failed ('127.0.0.1', 5432)
-2026-06-19 16:01:00,055 | ERROR | src.db.postgres | postgres.py:39 | get_db_pool | Failed to create DB pool: Multiple exceptions: [Errno 61] Connect call failed ('::1', 5432, 0, 0), [Errno 61] Connect call failed ('127.0.0.1', 5432)
-2026-06-19 16:01:02,540 | INFO | LLMService | llm_service.py:134 | openai_invoke | Token usage: {'completion_tokens': 103, 'prompt_tokens': 525, 'total_tokens': 628, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 64, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
-2026-06-19 16:01:02,543 | ERROR | src.db.postgres | postgres.py:39 | get_db_pool | Failed to create DB pool: Multiple exceptions: [Errno 61] Connect call failed ('::1', 5432, 0, 0), [Errno 61] Connect call failed ('127.0.0.1', 5432)
-2026-06-19 16:01:02,928 | ERROR | src.db.postgres | postgres.py:39 | get_db_pool | Failed to create DB pool: Multiple exceptions: [Errno 61] Connect call failed ('::1', 5432, 0, 0), [Errno 61] Connect call failed ('127.0.0.1', 5432)
-2026-06-19 16:01:08,016 | ERROR | src.db.postgres | postgres.py:39 | get_db_pool | Failed to create DB pool: Multiple exceptions: [Errno 61] Connect call failed ('::1', 5432, 0, 0), [Errno 61] Connect call failed ('127.0.0.1', 5432)
-2026-06-19 16:01:08,020 | ERROR | src.db.postgres | postgres.py:39 | get_db_pool | Failed to create DB pool: Multiple exceptions: [Errno 61] Connect call failed ('::1', 5432, 0, 0), [Errno 61] Connect call failed ('127.0.0.1', 5432)
-2026-06-19 16:01:29,681 | WARNING | src.db.postgres | postgres.py:64 | get_postgres_connection | Error: Database Connection Failed Error code: 503
-2026-06-19 16:01:31,283 | INFO | src.web.api | api.py:46 | query_endpoint | Received query: Hi for docs=[] db=apollo tag=document session=user_1
-2026-06-19 16:01:31,303 | ERROR | src.db.postgres | postgres.py:39 | get_db_pool | Failed to create DB pool: Multiple exceptions: [Errno 61] Connect call failed ('::1', 5432, 0, 0), [Errno 61] Connect call failed ('127.0.0.1', 5432)
-2026-06-19 16:01:31,719 | ERROR | src.db.postgres | postgres.py:39 | get_db_pool | Failed to create DB pool: Multiple exceptions: [Errno 61] Connect call failed ('::1', 5432, 0, 0), [Errno 61] Connect call failed ('127.0.0.1', 5432)
-2026-06-19 16:01:39,286 | INFO | LLMService | llm_service.py:134 | openai_invoke | Token usage: {'completion_tokens': 424, 'prompt_tokens': 39, 'total_tokens': 463, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 384, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
-2026-06-19 16:01:39,700 | WARNING | src.db.postgres | postgres.py:64 | get_postgres_connection | Error: Database Connection Failed Error code: 503
-2026-06-19 16:01:39,703 | ERROR | src.db.postgres | postgres.py:39 | get_db_pool | Failed to create DB pool: Multiple exceptions: [Errno 61] Connect call failed ('::1', 5432, 0, 0), [Errno 61] Connect call failed ('127.0.0.1', 5432)
-2026-06-19 16:01:40,073 | ERROR | src.db.postgres | postgres.py:39 | get_db_pool | Failed to create DB pool: Multiple exceptions: [Errno 61] Connect call failed ('::1', 5432, 0, 0), [Errno 61] Connect call failed ('127.0.0.1', 5432)
-2026-06-19 16:01:43,618 | INFO | LLMService | llm_service.py:134 | openai_invoke | Token usage: {'completion_tokens': 103, 'prompt_tokens': 525, 'total_tokens': 628, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 64, 'rejected_prediction_tokens': 0}, 'prompt_tokens_details': {'audio_tokens': 0, 'cached_tokens': 0}}
-2026-06-19 16:01:43,623 | ERROR | src.db.postgres | postgres.py:39 | get_db_pool | Failed to create DB pool: Multiple exceptions: [Errno 61] Connect call failed ('::1', 5432, 0, 0), [Errno 61] Connect call failed ('127.0.0.1', 5432)
-2026-06-19 16:01:43,997 | ERROR | src.db.postgres | postgres.py:39 | get_db_pool | Failed to create DB pool: Multiple exceptions: [Errno 61] Connect call failed ('::1', 5432, 0, 0), [Errno 61] Connect call failed ('127.0.0.1', 5432)
-2026-06-19 16:01:49,603 | ERROR | src.db.postgres | postgres.py:39 | get_db_pool | Failed to create DB pool: Multiple exceptions: [Errno 61] Connect call failed ('::1', 5432, 0, 0), [Errno 61] Connect call failed ('127.0.0.1', 5432)
-2026-06-19 16:01:49,610 | ERROR | src.db.postgres | postgres.py:39 | get_db_pool | Failed to create DB pool: Multiple exceptions: [Errno 61] Connect call failed ('::1', 5432, 0, 0), [Errno 61] Connect call failed ('127.0.0.1', 5432)
-2026-06-19 16:02:29,108 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
-2026-06-19 16:02:29,835 | INFO | src.db.postgres | postgres.py:61 | get_postgres_connection | Connected to PostgreSQL database successfully.
-2026-06-19 16:03:09,833 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
-2026-06-19 16:03:10,146 | INFO | src.db.postgres | postgres.py:37 | get_db_pool | PostgreSQL connection pool created.
-2026-06-19 16:03:13,681 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
-2026-06-19 16:03:14,248 | INFO | src.db.postgres | postgres.py:61 | get_postgres_connection | Connected to PostgreSQL database successfully.
-2026-06-19 16:17:11,690 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
-2026-06-19 16:17:12,041 | INFO | src.db.postgres | postgres.py:37 | get_db_pool | PostgreSQL connection pool created.
-2026-06-19 16:17:12,291 | INFO | src.web.api | api.py:34 | startup_event | Memory database tables setup completed on startup.
-2026-06-19 16:17:16,635 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
-2026-06-19 16:17:17,324 | INFO | src.db.postgres | postgres.py:61 | get_postgres_connection | Connected to PostgreSQL database successfully.
-2026-06-19 16:30:56,261 | INFO | src.db.postgres | postgres.py:61 | get_postgres_connection | Connected to PostgreSQL database successfully.
-2026-06-19 16:42:44,987 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
-2026-06-19 16:42:45,313 | INFO | src.db.postgres | postgres.py:37 | get_db_pool | PostgreSQL connection pool created.
-2026-06-19 16:42:45,543 | INFO | src.web.api | api.py:34 | startup_event | Memory database tables setup completed on startup.
-2026-06-19 16:43:27,924 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
-2026-06-19 16:43:28,290 | INFO | src.db.postgres | postgres.py:37 | get_db_pool | PostgreSQL connection pool created.
-2026-06-19 16:43:28,533 | INFO | src.web.api | api.py:34 | startup_event | Memory database tables setup completed on startup.
-2026-06-19 16:44:58,222 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
-2026-06-19 16:44:58,530 | INFO | src.db.postgres | postgres.py:37 | get_db_pool | PostgreSQL connection pool created.
-2026-06-19 16:44:58,760 | INFO | src.web.api | api.py:34 | startup_event | Memory database tables setup completed on startup.
-2026-06-19 16:46:19,225 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
-2026-06-19 16:46:19,524 | INFO | src.db.postgres | postgres.py:37 | get_db_pool | PostgreSQL connection pool created.
-2026-06-19 16:46:19,778 | INFO | src.web.api | api.py:34 | startup_event | Memory database tables setup completed on startup.
-2026-06-19 16:46:42,115 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
-2026-06-19 16:46:42,430 | INFO | src.db.postgres | postgres.py:37 | get_db_pool | PostgreSQL connection pool created.
-2026-06-19 16:46:42,733 | INFO | src.web.api | api.py:34 | startup_event | Memory database tables setup completed on startup.
-2026-06-19 16:47:14,649 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
-2026-06-19 16:47:15,102 | INFO | src.db.postgres | postgres.py:37 | get_db_pool | PostgreSQL connection pool created.
-2026-06-19 16:47:15,351 | INFO | src.web.api | api.py:34 | startup_event | Memory database tables setup completed on startup.
-2026-06-19 16:48:16,313 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
-2026-06-19 16:48:16,841 | INFO | src.db.postgres | postgres.py:37 | get_db_pool | PostgreSQL connection pool created.
-2026-06-19 16:48:17,068 | INFO | src.web.api | api.py:34 | startup_event | Memory database tables setup completed on startup.
-2026-06-19 16:48:35,428 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
-2026-06-19 16:48:35,870 | INFO | src.db.postgres | postgres.py:37 | get_db_pool | PostgreSQL connection pool created.
-2026-06-19 16:48:36,114 | INFO | src.web.api | api.py:34 | startup_event | Memory database tables setup completed on startup.
-2026-06-19 17:17:21,103 | WARNING | src.db.postgres | postgres.py:64 | get_postgres_connection | Error: Database Connection Failed Error code: 503
-2026-06-19 22:46:23,216 | WARNING | src.db.postgres | postgres.py:64 | get_postgres_connection | Error: Database Connection Failed Error code: 503
-2026-06-19 22:53:25,344 | WARNING | src.db.postgres | postgres.py:64 | get_postgres_connection | Error: Database Connection Failed Error code: 503
-2026-06-19 22:55:39,789 | WARNING | src.db.postgres | postgres.py:64 | get_postgres_connection | Error: Database Connection Failed Error code: 503
-2026-06-19 22:58:45,572 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
-2026-06-19 23:02:43,139 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
-2026-06-19 23:02:43,761 | INFO | LLMService | llm_service.py:134 | openai_invoke | Token usage: {'total_tokens': 10}
+2026-07-03 12:04:40,832 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-07-03 12:04:51,789 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-07-03 12:04:51,900 | INFO | LLMService | llm_service.py:134 | openai_invoke | Token usage: {'total_tokens': 10}
+2026-07-03 12:12:02,711 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-07-03 12:12:04,349 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-07-03 12:12:04,451 | INFO | LLMService | llm_service.py:134 | openai_invoke | Token usage: {'total_tokens': 10}
+2026-07-03 12:16:43,890 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-07-03 12:16:45,692 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-07-03 12:16:45,803 | INFO | LLMService | llm_service.py:134 | openai_invoke | Token usage: {'total_tokens': 10}
+2026-07-03 12:24:40,175 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-07-03 12:24:42,642 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-07-03 12:24:42,915 | INFO | LLMService | llm_service.py:134 | openai_invoke | Token usage: {'total_tokens': 10}
+2026-07-03 12:25:32,652 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-07-03 12:25:34,454 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-07-03 12:25:34,566 | INFO | LLMService | llm_service.py:134 | openai_invoke | Token usage: {'total_tokens': 10}
+2026-07-03 12:27:44,989 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-07-03 12:27:45,234 | INFO | LLMService | llm_service.py:132 | openai_invoke | Token usage: {'total_tokens': 10}
+2026-07-03 12:27:46,865 | INFO | src.services.chat.utils | utils.py:13 | s3client | Initializing S3 client
+2026-07-03 12:31:31,048 | INFO | src.services.chat.utils | utils.py:16 | s3client | Initializing S3 client
+2026-07-03 12:31:32,851 | INFO | src.services.chat.utils | utils.py:16 | s3client | Initializing S3 client
+2026-07-03 12:31:32,955 | INFO | LLMService | llm_service.py:132 | openai_invoke | Token usage: {'total_tokens': 10}
+2026-07-03 12:35:50,914 | INFO | src.services.chat.utils | utils.py:16 | s3client | Initializing S3 client
+2026-07-03 12:35:53,594 | INFO | src.services.chat.utils | utils.py:16 | s3client | Initializing S3 client
+2026-07-03 12:35:53,709 | INFO | LLMService | llm_service.py:132 | openai_invoke | Token usage: {'total_tokens': 10}
+2026-07-03 12:41:55,940 | INFO | src.services.chat.utils | utils.py:16 | s3client | Initializing S3 client
+2026-07-03 12:41:58,454 | INFO | src.services.chat.utils | utils.py:16 | s3client | Initializing S3 client
+2026-07-03 12:41:58,575 | INFO | LLMService | llm_service.py:132 | openai_invoke | Token usage: {'total_tokens': 10}
+2026-07-03 12:44:24,812 | INFO | src.services.chat.utils | utils.py:16 | s3client | Initializing S3 client
+2026-07-03 12:44:25,471 | INFO | LLMService | llm_service.py:132 | openai_invoke | Token usage: {'total_tokens': 10}

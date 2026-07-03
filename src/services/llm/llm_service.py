@@ -37,7 +37,6 @@ class LLMService:
         self.logger = get_logger(self.__class__.__name__)
         self._bedrock_client = None
 
-    #Common utils
     @staticmethod
     def _load_image_as_data_url(
         path: str, resize: tuple = (512, 512)
@@ -67,7 +66,6 @@ class LLMService:
             img.save(buffer, format="PNG")
             return buffer.getvalue()
 
-    #openai_streaming
     def openai_stream(
         self,
         prompt: str,
@@ -138,7 +136,6 @@ class LLMService:
         except Exception as e:
             return f"[ERROR] OpenAI invoke failed: {str(e)}"
 
-    #openai_embedding
     def openai_embedding(self, text: str) -> List[float]:
         """OpenAI embedding."""
         embeddings = OpenAIEmbeddings(
@@ -147,7 +144,6 @@ class LLMService:
         )
         return embeddings.embed_query(text)
 
-    #bedrock_client
     def bedrock_client(self):
         """Lazy-init Bedrock client."""
         if not self._bedrock_client:
@@ -160,7 +156,6 @@ class LLMService:
             self._bedrock_client = session.client("bedrock-runtime")
         return self._bedrock_client
 
-    #bedrock_embedding
     def bedrock_embedding(self, text: str) -> List[float]:
         """Titan embedding via Bedrock."""
         client = self.bedrock_client()
@@ -305,4 +300,3 @@ class LLMService:
 
         for chunk in chunks:
             yield chunk
-    

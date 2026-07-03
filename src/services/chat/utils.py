@@ -1,12 +1,15 @@
-#import standard library
 import os
+from typing import Optional
+from urllib.parse import urlparse
+
 import boto3
-from src.config.settings import AWS_ACCESS_KEY, AWS_SECRET_KEY, AWS_S3_REGION
+
 from src.config.log import get_logger
+from src.config.settings import AWS_ACCESS_KEY, AWS_SECRET_KEY, AWS_S3_REGION
 
 logger = get_logger(__name__)
 
-#s3 client
+
 def s3client():
     if not all([AWS_ACCESS_KEY, AWS_SECRET_KEY, AWS_S3_REGION]):
         raise EnvironmentError("Missing one or more AWS environment variables: AWS_ACCESS_KEY, AWS_SECRET_KEY, AWS_S3_REGION")
@@ -15,90 +18,75 @@ def s3client():
         aws_access_key_id=AWS_ACCESS_KEY,
         aws_secret_access_key=AWS_SECRET_KEY,
         region_name=AWS_S3_REGION,
-        aws_session_token=None # Explicitly no token
+        aws_session_token=None  # Explicitly no token
     )
     return session.client("s3")
 
-#-----------------------------------------------------------------------------------------------------------------------------------------------
-# import spacy
-# import random
-# import re
-# from src.features.llm.open_api import invoke_openai
 
-# # Load spaCy model
-# nlp = spacy.load("en_core_web_sm")
+class S3DocumentStore:
+    """S3-backed access to source documents and locally cached chunk images."""
 
-# class ChatbotResponseHandler:
-#     """Handles general chatbot queries more flexibly and conversationally."""
+    TEMP_IMAGE_DIR = "/tmp/chatbot_images"
 
-#     def __init__(self):
-#         # Keyword sets for intent recognition
-#         self.greetings_keywords = {"hello", "hi", "hey", "good morning", "good evening", "greetings", "what's up"}
-#         self.farewell_keywords = {"bye", "goodbye", "see you", "take care", "later", "farewell"}
-#         self.thank_keywords = {"thanks", "thank you", "appreciate", "grateful", "cheers"}
-#         self.identity_keywords = {"your name", "who are you", "introduce yourself"}
-#         self.purpose_keywords = {"your purpose", "what can you do", "why are you here"}
-#         self.help_keywords = {"help", "assist", "support", "need help", "can you help"}
-#         self.status_keywords = {"how are you", "how's it going", "how do you feel"}
-        
+    def __init__(self, client=None):
+        self.client = client or s3client()
+        os.makedirs(self.TEMP_IMAGE_DIR, exist_ok=True)
 
-#     def fallback_responses(self, query:str ,domain:str) -> str:
-#         return invoke_openai(
-#             prompt= f"You are a friendly and helpful AI assistant. Ask user user to provide domain {domain} related query",
-#             query=query 
-#         )
-    
-#     def detect_intent(self, query: str, domain: str) -> str:
-#         query_lower = query.lower()
-#         doc = nlp(query_lower)
+    def get_docs(self, bucket: str, prefix: str, expires: int = 3600):
+        """Fetch documents from S3 and return named hyperlinks."""
+        try:
+            response = self.client.list_objects_v2(Bucket=bucket, Prefix=prefix)
 
-#         # Helper function to match keywords
-#         def contains_keywords(keywords):
-#             return any(word in query_lower for word in keywords)
+            if "Contents" not in response:
+                return []
 
-#         # Greetings
-#         if contains_keywords(self.greetings_keywords):
-#             return random.choice([
-#                 "Hi there! How can I help you today?",
-#                 "Hello! I'm here if you need anything.",
-#                 "Hey! What can I assist you with today?"
-#             ])
+            docs = []
+            for obj in response["Contents"]:
+                key = obj["Key"]
 
-#         # Farewells
-#         if contains_keywords(self.farewell_keywords):
-#             return random.choice([
-#                 "Goodbye! Take care.",
-#                 "See you later. Let me know if you need more help.",
-#                 "Bye for now! Have a great day!"
-#             ])
+                # skip folders
+                if key.endswith("/"):
+                    continue
 
-#         # Appreciation
-#         if contains_keywords(self.thank_keywords):
-#             return random.choice([
-#                 "You're welcome!",
-#                 "Always happy to help!",
-#                 "Glad I could assist you!"
-#             ])
+                url = self.client.generate_presigned_url(
+                    "get_object",
+                    Params={"Bucket": bucket, "Key": key},
+                    ExpiresIn=expires,
+                )
 
-#         # Identity
-#         if contains_keywords(self.identity_keywords):
-#             return "I'm your AI assistant — your friendly helper for all kinds of questions!"
+                name = key.split("/")[-1]
 
-#         # Purpose
-#         if contains_keywords(self.purpose_keywords):
-#             return "I'm here to assist you with information, answer questions, or just have a conversation!"
+                docs.append({
+                    "name": name,
+                    "path": key,
+                    "url": url,
+                    "html_link": f'<a href="{url}">{name}</a>',
+                    "markdown_link": f'[{name}]({url})'
+                })
 
-#         # Help request
-#         if contains_keywords(self.help_keywords):
-#             return "Of course! Just tell me what you're looking for or need help with."
+            return docs
 
-#         # Status
-#         if contains_keywords(self.status_keywords):
-#             return random.choice([
-#                 "I'm just a bunch of code, but I'm doing great! How about you?",
-#                 "Feeling helpful as always! What can I do for you?",
-#                 "I'm good, thanks for asking! Ready to chat."
-#             ])
+        except Exception as e:
+            logger.error(f"S3 download failed: {e}")
+            return []
 
-#         # Default fallback
-#         return self.fallback_responses(query, domain)
+    def download_image(self, s3_uri: str) -> Optional[str]:
+        """Download an s3:// image to a local temp path, reusing a cached copy."""
+        try:
+            parsed = urlparse(s3_uri)
+            bucket = parsed.netloc
+            key = parsed.path.lstrip("/")
+
+            if not bucket or not key:
+                return None
+
+            local_path = os.path.join(self.TEMP_IMAGE_DIR, os.path.basename(key))
+
+            if not os.path.exists(local_path):
+                self.client.download_file(bucket, key, local_path)
+
+            return local_path
+
+        except Exception as e:
+            logger.error(f"S3 download failed: {e}")
+            return None

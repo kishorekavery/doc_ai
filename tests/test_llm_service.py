@@ -2,17 +2,14 @@
 """Unit tests for LLMService.
 These tests mock external dependencies such as OpenAI, Bedrock and image handling.
 """
-import builtins
 from unittest import mock
 import pytest
 import sys
 import pathlib
 sys.path.append(str(pathlib.Path(__file__).parent.parent))
-import asyncio
 
 # Mock problematic imports before importing LLMService
 mock_phoenix = mock.MagicMock()
-import sys
 sys.modules["phoenix.otel"] = mock_phoenix
 sys.modules["phoenix"] = mock.MagicMock()
 sys.modules["opentelemetry.exporter.otlp.proto.http.trace_exporter"] = mock.MagicMock()
