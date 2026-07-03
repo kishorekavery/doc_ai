@@ -1,7 +1,7 @@
 # logger.py
 import logging
 import os
-from logging.handlers import RotatingFileHandler
+from logging.handlers import TimedRotatingFileHandler
 from rich.logging import RichHandler
 
 LOG_DIR = "logs"
@@ -25,12 +25,14 @@ def get_logger(name: str = __name__) -> logging.Logger:
     )
 
     # -------- File Handler (for UI + audit) --------
-    file_handler = RotatingFileHandler(
+    file_handler = TimedRotatingFileHandler(
         os.path.join(LOG_DIR, LOG_FILE),
-        maxBytes=5 * 1024 * 1024,
-        backupCount=5,
+        when='midnight',
+        interval=1,
+        backupCount=30,
         encoding="utf-8"
     )
+    file_handler.suffix = "%Y-%m-%d"
     file_handler.setLevel(logging.INFO)
 
     # -------- Formatters --------

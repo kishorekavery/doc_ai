@@ -5,9 +5,9 @@ import sys, time
 from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(PROJECT_ROOT))
-from src.db.postgres import get_postgres_connection
-from src.config.settings import TABLE_NAME, SCHEMA, API_URL
-from src.services.chat.utils import s3client
+from src.db import get_postgres_connection
+from src.config import TABLE_NAME, SCHEMA, API_URL
+from src.services.chat import s3client
 
 
 db_name = "apollo"
@@ -19,10 +19,15 @@ async def get_available_pdfs(db_name):
     conn = await get_postgres_connection(db_name)
     if conn is None:
         return []
-    query = f"SELECT distinct(doc_name) from {SCHEMA}.{TABLE_NAME}"
-    rows = await conn.fetch(query)
-    await conn.close()
-    return [row['doc_name'] for row in rows]
+    try:
+        query = f"SELECT distinct(doc_name) from {SCHEMA}.{TABLE_NAME}"
+        rows = await conn.fetch(query)
+        return [row['doc_name'] for row in rows]
+    except Exception as e:
+        print(f"Database error while fetching available PDFs (Tables might not be initialized yet): {e}")
+        return []
+    finally:
+        await conn.close()
 
 # Sidebar for selecting PDFs
 st.sidebar.title("📄 Select PDFs to Use")

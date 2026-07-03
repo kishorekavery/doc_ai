@@ -3,31 +3,8 @@ import json
 from typing import Dict, Any, Optional
 from langchain.prompts import PromptTemplate
 
-from src.utils.prompt_registry import PromptRegistry
-from src.utils.yaml_loader import load_yaml
+from src.utils import PromptRegistry, load_yaml
 from pydantic import BaseModel, Field, validator
-
-
-# class IntentClassification(BaseModel):
-#     type: str
-#     content: str
-
-#     @staticmethod
-#     def extract_json(text: str) -> str:
-#         match = re.search(r"\{.*\}", text, re.DOTALL)
-#         if match:
-#             return match.group(0)
-#         return text
-    
-#     @classmethod
-#     def parse(cls, text: str) -> "IntentClassification":
-#         try:
-#             json_str = cls.extract_json(text)
-#             data = json.loads(json_str)
-#             return cls(**data)
-#         except (json.JSONDecodeError, ValueError, KeyError) as e:
-#             # Fallback to a safe default if LLM output is malformed
-#             return cls(type="non_domain", content=text)
 
 class IntentClassification(BaseModel):
     type: str

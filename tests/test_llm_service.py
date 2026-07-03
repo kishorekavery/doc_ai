@@ -5,6 +5,9 @@ These tests mock external dependencies such as OpenAI, Bedrock and image handlin
 import builtins
 from unittest import mock
 import pytest
+import sys
+import pathlib
+sys.path.append(str(pathlib.Path(__file__).parent.parent))
 import asyncio
 
 # Mock problematic imports before importing LLMService
@@ -15,7 +18,7 @@ sys.modules["phoenix"] = mock.MagicMock()
 sys.modules["opentelemetry.exporter.otlp.proto.http.trace_exporter"] = mock.MagicMock()
 sys.modules["openinference.instrumentation.openai"] = mock.MagicMock()
 
-from src.services.llm.llm_service import LLMService
+from src.services import LLMService
 
 @pytest.fixture(autouse=True)
 def mock_openai_and_bedrock(monkeypatch):
@@ -29,12 +32,16 @@ def mock_openai_and_bedrock(monkeypatch):
     mock_chat.return_value.invoke.return_value = mock_response
     monkeypatch.setattr("src.services.llm.llm_service.ChatOpenAI", mock_chat)
 
-    # Mock boto3 client for Bedrock
+    # Mock boto3 Session and client for Bedrock
+    mock_session = mock.MagicMock()
     mock_boto_client = mock.MagicMock()
+    mock_session.client.return_value = mock_boto_client
+    
     # bedrock embedding returns a fake body with embedding list
     mock_body = mock.MagicMock(read=mock.MagicMock(return_value=b"{\"embedding\": [0.1, 0.2]}"))
     mock_boto_client.invoke_model.return_value = {"body": mock_body}
-    monkeypatch.setattr("src.services.llm.llm_service.boto3.client", lambda *a, **kw: mock_boto_client)
+    
+    monkeypatch.setattr("src.services.llm.llm_service.boto3.Session", lambda *a, **kw: mock_session)
 
     # Mock image loading to avoid file system access
     monkeypatch.setattr("src.services.llm.llm_service.Image.open", lambda path: mock.MagicMock())

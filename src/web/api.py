@@ -9,9 +9,9 @@ from fastapi.responses import StreamingResponse, FileResponse
 from pydantic import BaseModel
 from typing import List, Optional
 
-from src.services.chat.service import process_query
-from src.config.log import get_logger
-from src.utils.experimental_memory.chat_memory import ChatMemory
+from src.services import process_query
+from src.config import get_logger
+from src.utils import ChatMemory
 
 logger = get_logger(__name__)
 
@@ -28,7 +28,7 @@ def get_memory(session_id: str) -> ChatMemory:
 @app.on_event("startup")
 async def startup_event():
     # Setup tables for pgvector ChatMemory
-    from src.utils.experimental_memory.chat_memory import ChatMemory
+    from src.utils import ChatMemory
     mem = ChatMemory()
     await mem.setup_tables()
     logger.info("Memory database tables setup completed on startup.")

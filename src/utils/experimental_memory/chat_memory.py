@@ -2,10 +2,8 @@ import numpy as np
 import re
 import json
 from typing import List, Dict, Tuple
-from src.services.llm.llm_service import LLMService
-from src.db.postgres import get_db_pool
-from src.config.settings import SCHEMA, DB_NAME
-from src.config.log import get_logger
+from src.db import get_db_pool
+from src.config import SCHEMA, DB_NAME, get_logger
 
 logger = get_logger(__name__)
 
@@ -24,7 +22,10 @@ class ChatMemory:
         similarity_threshold: float = 0.65,
     ):
         self.session_id = session_id
-        self.llm = llm_service or LLMService()
+        if llm_service is None:
+            from src.services import LLMService
+            llm_service = LLMService()
+        self.llm = llm_service
         self.short_term_limit = short_term_limit
         self.similarity_threshold = similarity_threshold
 
@@ -41,6 +42,9 @@ class ChatMemory:
 
     async def setup_tables(self):
         pool = await get_db_pool()
+        if not pool:
+            logger.error("DB pool is not available. Skipping setup_tables.")
+            return
         async with pool.acquire() as conn:
             await conn.execute(f"CREATE SCHEMA IF NOT EXISTS {SCHEMA};")
             await conn.execute("CREATE EXTENSION IF NOT EXISTS vector;")
@@ -80,6 +84,7 @@ class ChatMemory:
 
     async def add_user(self, text: str):
         pool = await get_db_pool()
+        if not pool: return
         async with pool.acquire() as conn:
             # Insert into chat history
             await conn.execute(f"""
@@ -107,6 +112,7 @@ class ChatMemory:
 
     async def add_assistant(self, text: str):
         pool = await get_db_pool()
+        if not pool: return
         async with pool.acquire() as conn:
             await conn.execute(f"""
                 INSERT INTO {SCHEMA}.chat_history (session_id, message_type, content)
@@ -115,6 +121,7 @@ class ChatMemory:
 
     async def short_term(self) -> List[Dict]:
         pool = await get_db_pool()
+        if not pool: return []
         async with pool.acquire() as conn:
             rows = await conn.fetch(f"""
                 SELECT message_type, content
@@ -129,6 +136,7 @@ class ChatMemory:
     async def long_term(self, query: str, k: int = 5) -> List[Dict]:
         emb_str = await self._embed(query)
         pool = await get_db_pool()
+        if not pool: return []
         async with pool.acquire() as conn:
             rows = await conn.fetch(f"""
                 SELECT content, 1-(embedding <=> $1::vector) AS similarity
@@ -194,8 +202,11 @@ Follow-up query:
 
 Return only the rewritten query.
 """
-        return self.llm.bedrock_invoke(prompt)
-
+        new_query = self.llm.openai_invoke(prompt)
+        # Fall back to the raw query if the LLM fails to rewrite it
+        if not new_query or new_query.startswith("[ERROR]"):
+            return query
+        return new_query
     async def build_context(self, query: str) -> str:
         short = await self.short_term()
         long = await self.long_term(query, k=5)
@@ -232,6 +243,7 @@ Long-Term Knowledge:
 
     async def clear(self):
         pool = await get_db_pool()
+        if not pool: return
         async with pool.acquire() as conn:
             await conn.execute(f"DELETE FROM {SCHEMA}.user_memories WHERE session_id = $1", self.session_id)
             await conn.execute(f"DELETE FROM {SCHEMA}.chat_history WHERE session_id = $1", self.session_id)

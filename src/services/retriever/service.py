@@ -1,7 +1,7 @@
-from src.db.postgres import get_postgres_connection
-from src.services.llm.llm_service import LLMService
-from src.config.settings import TOP_K
-from src.config.settings import TABLE_NAME, SCHEMA
+from src.db import get_postgres_connection
+from src.services.llm import LLMService
+from src.config import TOP_K, RERANK_ENABLED, RERANK_MODEL, TABLE_NAME, SCHEMA
+from .reranker import BGERerankerAdapter
 import asyncio
 import tabulate 
 import traceback
@@ -10,7 +10,7 @@ from opentelemetry import trace
 from opentelemetry.trace import SpanKind, Status, StatusCode
 from openinference.semconv.trace import SpanAttributes, OpenInferenceSpanKindValues
 
-from src.utils.yaml_loader import load_yaml
+from src.utils import load_yaml
 QUERIES = load_yaml("src/config/db_queries.yml")
 
 def get_insert_query(file_type: str) -> str:
@@ -21,6 +21,7 @@ def get_insert_query(file_type: str) -> str:
     )
 
 llm = LLMService()
+reranker = BGERerankerAdapter(model_name=RERANK_MODEL) if RERANK_ENABLED else None
 
 def safe_set_status(span, status):
     try:
@@ -94,33 +95,6 @@ async def search_vector_store(query_embedding, top_k = TOP_K, doc_names=None, db
     finally:
         await conn.close()
 
-async def fetch_chunks_for_sections(section_ids: list, db_name=None, span=None):
-    if not section_ids:
-        return []
-        
-    conn = await get_postgres_connection(db_name)
-    if not conn:
-        print("No connection to PostgreSQL. Exiting.")
-        return []
-
-    try:
-        base_query = get_insert_query("fetch_chunks_by_section")
-        # Ensure section_ids are strings
-        cleaned_section_ids = [str(sid) for sid in section_ids]
-        
-        print(f"DEBUG: Executing fetch_chunks_by_section on {db_name} for sections: {cleaned_section_ids}")
-        results = await conn.fetch(base_query, cleaned_section_ids)
-        print(f"DEBUG: Found {len(results)} chunks for sections")
-        return results
-    except Exception as e:
-        if span:
-            span.set_status(Status(StatusCode.ERROR, description=f"Error fetching chunks for sections: {str(e)}"))
-            span.set_attribute("error.message", str(e))
-        print(f"Error fetching chunks for sections: {e}")
-        traceback.print_exc()
-        return []
-    finally:
-        await conn.close()
 
 async def search_and_unpack_results(query, doc_name, db_name, content_type=None, span = None, ctx = None):
     print("DEBUG: span at entry =", span, "type:", type(span))
@@ -131,23 +105,28 @@ async def search_and_unpack_results(query, doc_name, db_name, content_type=None,
         span.set_attribute("retriever.query_embedding", query_embedding[:100])
         start_time = asyncio.get_event_loop().time()
         
-        # Stage 1: Vector Search on PDF Sections
-        section_results = await search_vector_store(query_embedding, top_k=TOP_K, doc_names=doc_name, db_name=db_name, query_type="pdf_sections", span=span, ctx=ctx)
-        
-        if not section_results:
-            print("DEBUG: No sections found. Falling back to chunk vector search.")
-            final_results = await search_vector_store(query_embedding, top_k=TOP_K, doc_names=doc_name, db_name=db_name, content_type=content_type, span=span, ctx=ctx)
-        else:
-            # Extract section IDs (assuming id, section_id, doc_id, metadata, similarity)
-            section_ids = list(set([res[1] for res in section_results if res[1] is not None]))
-            print(f"DEBUG: Stage 1 found {len(section_results)} sections. Extracting {len(section_ids)} unique section_ids.")
-            
-            # Stage 2: Fetch all child chunks for those sections
-            final_results = await fetch_chunks_for_sections(section_ids, db_name=db_name, span=span)
+        # Stage 1: Direct Vector Search on chunks (bypassing sections)
+        print("DEBUG: Executing direct chunk vector search.")
+        retrieval_k = TOP_K * 3 if RERANK_ENABLED else TOP_K
+        final_results = await search_vector_store(query_embedding, top_k=retrieval_k, doc_names=doc_name, db_name=db_name, content_type=content_type, span=span, ctx=ctx)
 
         end_time = asyncio.get_event_loop().time()
         span.set_attribute("retriever.time_taken", end_time - start_time)
-        print(f"Time taken for two-stage vector search: {end_time - start_time} seconds")
+        print(f"Time taken for direct vector search: {end_time - start_time} seconds")
+
+        # Apply Reranker if enabled
+        similarities = []
+        if RERANK_ENABLED and reranker and final_results:
+            print(f"DEBUG: Reranking {len(final_results)} chunks with BGE Reranker ({RERANK_MODEL})...")
+            docs_to_rerank = [res[2] or "" for res in final_results]
+            ranked_indices = reranker.rerank(query, docs_to_rerank, top_k=TOP_K)
+            
+            reranked_results = []
+            for idx, score in ranked_indices:
+                reranked_results.append(final_results[idx])
+                similarities.append(score)
+            final_results = reranked_results
+            print(f"DEBUG: Reranking complete. Selected top {len(final_results)} chunks.")
 
         unpacked_results = {
             "vector_search": {
@@ -166,7 +145,7 @@ async def search_and_unpack_results(query, doc_name, db_name, content_type=None,
         }
 
         if final_results:
-            for result in final_results:
+            for idx, result in enumerate(final_results):
                 # Stage 2 query results (fetch_chunks_by_section):
                 # doc_id [0], doc_name [1], text [2], image_path [3], page_number [4], chunk_number [5], content_type [6], section_id [7], topic_keywords [8], json_table [9]
                 # If falling back to chunks query ("pdf" query), similarity is at [10]
@@ -182,17 +161,22 @@ async def search_and_unpack_results(query, doc_name, db_name, content_type=None,
                 unpacked_results["vector_search"]["topic_keywords"].append(result[8])
                 unpacked_results["vector_search"]["json_table"].append(result[9])
                 
-                # Assign default similarity if missing from fetch query (stage 2 doesn't have similarity)
-                try:
-                    sim = result[10]
-                except IndexError:
-                    sim = 1.0 # Or map it if needed
+                # Assign similarity score
+                if RERANK_ENABLED and reranker:
+                    sim = similarities[idx]
+                else:
+                    try:
+                        sim = result[10]
+                    except IndexError:
+                        sim = 1.0 # Or map it if needed
                 unpacked_results["vector_search"]["similarity"].append(sim)
                 
         span.set_attribute("retriever.vector_results", str(unpacked_results)) 
         span.set_attribute(SpanAttributes.OUTPUT_VALUE, str(unpacked_results))
         span.set_status(Status(StatusCode.OK))
-        print(tabulate.tabulate(unpacked_results["vector_search"], headers="keys", tablefmt="psql"))
+        print(f"Retrieved {len(unpacked_results['vector_search']['doc_id'])} results")
+        for i in range(len(unpacked_results['vector_search']['doc_id'])):
+            print(f"Doc ID: {unpacked_results['vector_search']['doc_id'][i]}, Doc Name: {unpacked_results['vector_search']['doc_name'][i]}, Text: {unpacked_results['vector_search']['text'][i]}, Image Path: {unpacked_results['vector_search']['image_path'][i]}, Page Number: {unpacked_results['vector_search']['page_number'][i]}, Chunk Number: {unpacked_results['vector_search']['chunk_number'][i]}, Content Type: {unpacked_results['vector_search']['content_type'][i]}, Section ID: {unpacked_results['vector_search']['section_id'][i]}, Topic Keywords: {unpacked_results['vector_search']['topic_keywords'][i]}, JSON Table: {unpacked_results['vector_search']['json_table'][i]}, Similarity: {unpacked_results['vector_search']['similarity'][i]}")
         return unpacked_results
 
     except Exception as e:

@@ -19,7 +19,7 @@ from opentelemetry.trace import get_current_span,set_span_in_context
 from src.config.settings import COLLECTOR_ENDPOINT,COLLECTOR_PROJECT_NAME, COLLECTOR_ENDPOINT_LOCAL
 from opentelemetry.sdk.trace.export import BatchSpanProcessor
 
-from phoenix.otel import register
+# from phoenix.otel import register
 from openinference.semconv.trace import (
     SpanAttributes,
     OpenInferenceSpanKindValues,
@@ -28,13 +28,14 @@ from openinference.instrumentation.openai import OpenAIInstrumentor
 
 metrics.set_meter_provider(NoOpMeterProvider())
 
-# Register Phoenix tracer
+# Register standard OpenTelemetry tracer (Bypassing phoenix.otel.register to avoid import crashes)
 from opentelemetry.exporter.otlp.proto.http.trace_exporter import OTLPSpanExporter
 from opentelemetry.sdk.trace.export import BatchSpanProcessor
+from opentelemetry.sdk.trace import TracerProvider
+from opentelemetry.sdk.resources import Resource
 
-tracer_provider = register(
-    endpoint=COLLECTOR_ENDPOINT,
-    project_name=COLLECTOR_PROJECT_NAME
+tracer_provider = TracerProvider(
+    resource=Resource.create({"service.name": COLLECTOR_PROJECT_NAME})
 )
 
 api_key = os.getenv("PHOENIX_API_KEY")
@@ -55,11 +56,10 @@ OpenAIInstrumentor().instrument(
 tracer = trace.get_tracer(__name__)
 
 #dependencies import
-from src.services.llm.llm_service import LLMService
-from src.services.retriever.service import search_and_unpack_results
-from src.services.llm.prompt_factory import PromptFactory,IntentClassification
-from src.config.log import get_logger
-from src.services.chat.utils import s3client
+from src.services.llm import LLMService, PromptFactory, IntentClassification
+from src.services.retriever import search_and_unpack_results
+from src.config import get_logger
+from .utils import s3client
 
 #globals
 llm = LLMService()
@@ -97,7 +97,7 @@ def get_docs_from_s3(
             if key.endswith("/"):
                 continue
 
-            url = s3.generate_presigned_url(
+            url = s3_client.generate_presigned_url(
                 "get_object",
                 Params={"Bucket": bucket, "Key": key},
                 ExpiresIn=expires,
@@ -205,6 +205,7 @@ async def generate_response_with_text(
             res_texts = vs["text"]
             res_doc_names = vs["doc_name"]
             res_page_numbers = vs["page_number"]
+            res_chunk_numbers = vs.get("chunk_number", [])
             res_content_types = vs.get("content_type", [])
             res_topic_keywords = vs.get("topic_keywords", [])
             res_json_tables = vs.get("json_table", [])
@@ -216,34 +217,47 @@ async def generate_response_with_text(
             for i in range(len(res_texts)):
                 dn = res_doc_names[i]
                 pn = res_page_numbers[i]
+                cn = res_chunk_numbers[i] if i < len(res_chunk_numbers) else "?"
                 txt = res_texts[i]
                 
                 c_type = res_content_types[i] if i < len(res_content_types) else "text"
                 t_keywords = res_topic_keywords[i] if i < len(res_topic_keywords) else "[]"
                 
-                # Format topic keywords nicely
                 try:
                     kw_list = json.loads(t_keywords) if isinstance(t_keywords, str) else t_keywords
-                    kw_str = " > ".join(kw_list) if kw_list else "General Context"
+                    kw_str = ", ".join(kw_list) if kw_list else ""
                 except Exception:
-                    kw_str = "General Context"
+                    kw_str = ""
+
+                # Extract chapter and section from json_table metadata
+                chapter_str = ""
+                section_str = ""
+                meta_json = res_json_tables[i] if i < len(res_json_tables) else None
+                if meta_json:
+                    try:
+                        meta = json.loads(meta_json) if isinstance(meta_json, str) else meta_json
+                        if isinstance(meta, dict):
+                            chapter_str = meta.get("chapter", "")
+                            section_str = meta.get("section", "")
+                    except Exception:
+                        pass
+
+                header_parts = [f"Type: {c_type}", f"Page: {pn}", f"Chunk #: {cn}"]
+                if chapter_str:
+                    header_parts.append(f"Chapter: {chapter_str}")
+                if section_str:
+                    header_parts.append(f"Section: {section_str}")
+
+                header = f"--- Chunk {i+1} ({' | '.join(header_parts)}) ---"
+                keyword_line = f"\nKeywords: {kw_str}" if kw_str else ""
+                
+                chunk_text = f"{header}{keyword_line}\nContent:\n{txt}\n"
+
 
                 if c_type == "table":
-                    j_table_str = res_json_tables[i] if i < len(res_json_tables) else ""
-                    try:
-                        table_data = json.loads(j_table_str) if isinstance(j_table_str, str) else j_table_str
-                        if table_data and isinstance(table_data, list):
-                            # Convert JSON table to Markdown
-                            md_table = tabulate.tabulate(table_data, headers="keys", tablefmt="pipe")
-                            table_context_chunks.append(f"Document: {dn} | Page: {pn} | Topic: {kw_str}\n{md_table}\n")
-                        else:
-                            # Fallback to text if table parsing fails
-                            table_context_chunks.append(f"Document: {dn} | Page: {pn} | Topic: {kw_str}\n{txt}\n")
-                    except Exception as e:
-                        logger.warning(f"Error parsing json_table: {e}")
-                        table_context_chunks.append(f"Document: {dn} | Page: {pn} | Topic: {kw_str}\n{txt}\n")
+                    table_context_chunks.append(chunk_text)
                 else:
-                    text_context_chunks.append(f"Document: {dn} | Page: {pn} | Topic: {kw_str}\n{txt}\n")
+                    text_context_chunks.append(chunk_text)
 
             text_context = "\n".join(text_context_chunks)
             table_context = "\n".join(table_context_chunks)

@@ -4,12 +4,20 @@ on:
   push:
     branches: [main]
     paths:
-      - "document_retriever/**"
-      - ".github/workflows/ci.yml"   # re-run if the workflow itself changes
+      - "src/**"
+      - "tests/**"
+      - "Dockerfile"
+      - "pyproject.toml"
+      - "uv.lock"
+      - ".github/workflows/ci.yml"
   pull_request:
     branches: [main]
     paths:
-      - "document_retriever/**"
+      - "src/**"
+      - "tests/**"
+      - "Dockerfile"
+      - "pyproject.toml"
+      - "uv.lock"
 
 # Cancel in-progress runs for the same branch/PR
 concurrency:
@@ -27,9 +35,6 @@ jobs:
     name: Test
     runs-on: ubuntu-latest
     environment: CI SECRETS
-    defaults:
-      run:
-        working-directory: document_retriever
 
     steps:
       - name: Checkout
@@ -85,16 +90,13 @@ jobs:
     needs: test
     runs-on: ubuntu-latest
     environment: CI SECRETS
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    defaults:
-      run:
-        working-directory: document_retriever
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
       - name: Log in to Docker Hub
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: docker/login-action@v3
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
@@ -115,9 +117,9 @@ jobs:
       - name: Build and push
         uses: docker/build-push-action@v6
         with:
-          context: ./document_retriever
-          file: ./document_retriever/Dockerfile
-          push: true
+          context: .
+          file: ./Dockerfile
+          push: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
           tags:    ${{ steps.meta.outputs.tags }}
           labels:  ${{ steps.meta.outputs.labels }}
           cache-from: type=registry,ref=${{ env.IMAGE_NAME }}:buildcache

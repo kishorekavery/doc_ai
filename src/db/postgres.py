@@ -1,8 +1,6 @@
 import asyncpg
 import os
-from src.config.log import get_logger
-from src.config.settings import DB_USERNAME, DB_PASSWORD, DB_HOST, DB_PORT, ERROR_CODES, DB_NAME
-
+from src.config import get_logger, DB_USERNAME, DB_PASSWORD, DB_HOST, DB_PORT, ERROR_CODES, DB_NAME
 
 logger = get_logger(__name__)
 

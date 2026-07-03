@@ -15,6 +15,13 @@ export OTEL_LOGS_EXPORTER=none
 export OTEL_EXPORTER_OTLP_ENDPOINT="http://localhost:6006"
 export OTEL_EXPORTER_OTLP_TRACES_ENDPOINT="http://localhost:6006/v1/traces"
 
+# # Start Phoenix
+# echo "Starting Phoenix server on port 6006..."
+# uv run python -m phoenix.server.main serve --port 6006 --host 0.0.0.0 &
+
+# # Wait for Phoenix to initialize
+# sleep 3
+
 # Start Backend
 echo "Starting FastAPI Backend on port 8001..."
 uv run uvicorn src.web.api:app --reload --port 8001 &
