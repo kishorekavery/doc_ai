@@ -1,7 +1,8 @@
 import asyncio
 
-from opentelemetry.trace import Status, StatusCode
-from openinference.semconv.trace import SpanAttributes
+from opentelemetry import trace
+from opentelemetry.trace import Status, StatusCode, SpanKind
+from openinference.semconv.trace import SpanAttributes, OpenInferenceSpanKindValues
 
 from src.config import get_logger, TOP_K, RERANK_ENABLED, RERANK_MODEL, TABLE_NAME, SCHEMA
 from src.db import get_postgres_connection
@@ -112,6 +113,7 @@ class RetrieverService:
 
             # Direct vector search on chunks; over-retrieve when reranking will narrow the set
             retrieval_k = TOP_K * 3 if self.rerank_enabled else TOP_K
+            
             final_results = await self.search_vector_store(
                 query_embedding,
                 top_k=retrieval_k,
@@ -128,16 +130,28 @@ class RetrieverService:
 
             similarities = []
             if self.rerank_enabled and self.reranker and final_results:
-                logger.debug(f"Reranking {len(final_results)} chunks with BGE Reranker ({RERANK_MODEL})...")
-                docs_to_rerank = [res[2] or "" for res in final_results]
-                ranked_indices = self.reranker.rerank(query, docs_to_rerank, top_k=TOP_K)
+                tracer = trace.get_tracer(__name__)
+                with tracer.start_as_current_span(
+                    "reranker",
+                    kind=SpanKind.INTERNAL,
+                    attributes={
+                        SpanAttributes.OPENINFERENCE_SPAN_KIND: OpenInferenceSpanKindValues.RERANKER.value,
+                        SpanAttributes.INPUT_VALUE: query,
+                    }
+                ) as rerank_span:
+                    logger.debug(f"Reranking {len(final_results)} chunks with BGE Reranker ({RERANK_MODEL})...")
+                    docs_to_rerank = [res[2] or "" for res in final_results]
+                    ranked_indices = self.reranker.rerank(query, docs_to_rerank, top_k=TOP_K)
 
-                reranked_results = []
-                for idx, score in ranked_indices:
-                    reranked_results.append(final_results[idx])
-                    similarities.append(score)
-                final_results = reranked_results
-                logger.debug(f"Reranking complete. Selected top {len(final_results)} chunks.")
+                    reranked_results = []
+                    for idx, score in ranked_indices:
+                        reranked_results.append(final_results[idx])
+                        similarities.append(score)
+                    final_results = reranked_results
+                    logger.debug(f"Reranking complete. Selected top {len(final_results)} chunks.")
+                    
+                    # Store output metadata
+                    rerank_span.set_attribute(SpanAttributes.OUTPUT_VALUE, str([{"doc": r[1], "score": s} for r, s in zip(final_results, similarities)]))
 
             unpacked_results = {
                 "vector_search": {
@@ -180,8 +194,31 @@ class RetrieverService:
                         sim = 1.0
                 vs["similarity"].append(sim)
 
+            md_parts = ["### Retrieved Chunks\n"]
+            for idx, result in enumerate(final_results or []):
+                doc_name = result[1]
+                page_num = result[4]
+                chunk_num = result[5]
+                content_type = result[6]
+                text_content = result[2]
+                
+                if self.rerank_enabled and self.reranker:
+                    sim = similarities[idx]
+                else:
+                    try:
+                        sim = result[10]
+                    except IndexError:
+                        sim = 1.0
+                
+                md_parts.append(
+                    f"#### Chunk {idx + 1} | Document: `{doc_name}` | Page: `{page_num}` (Chunk #{chunk_num}) | Type: `{content_type}` | Similarity: `{sim:.4f}`\n"
+                    f"```text\n{text_content}\n```\n"
+                )
+            markdown_output = "\n".join(md_parts)
+
             span.set_attribute("retriever.vector_results", str(unpacked_results))
-            span.set_attribute(SpanAttributes.OUTPUT_VALUE, str(unpacked_results))
+            span.set_attribute("retriever.info", markdown_output)
+            span.set_attribute(SpanAttributes.OUTPUT_VALUE, markdown_output)
             span.set_status(Status(StatusCode.OK))
             logger.debug(f"Retrieved {len(vs['doc_id'])} results")
             for i in range(len(vs["doc_id"])):

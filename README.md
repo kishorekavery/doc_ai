@@ -40,16 +40,16 @@ It is designed for **industrial maintenance & troubleshooting** use cases (Maint
 
 ## Key Features
 
-| Feature | Details |
-|---|---|
+| Feature                     | Details                                                                                                                    |
+| --------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
 | **Two-Stage Vector Search** | First searches a `pdf_sections` index, then fetches child chunks — improving precision by narrowing scope before retrieval |
-| **Multimodal Answers** | Sends retrieved images (stored as S3 URIs) alongside text to GPT-4o Vision for richer responses |
-| **Streaming SSE** | Token-by-token streaming via FastAPI `StreamingResponse` and `requests.iter_lines()` in the UI |
-| **Intent Classification** | LLM-based fallback that classifies queries as `domain` or `non_domain` when no vector results are found |
-| **Conversational Memory** | Per-session `ChatMemory` with query rewriting to handle follow-up questions in context |
-| **YAML Prompt Registry** | All system/user prompts are version-controlled in `prompts.yml` — swap templates without code changes |
-| **Full Observability** | OpenTelemetry traces exported to Arize Phoenix; every span is annotated with inputs, outputs, latency, and chunk counts |
-| **Dual LLM Support** | OpenAI (chat + embeddings) and AWS Bedrock Titan (embeddings) + Llama (streaming text) — switchable at runtime |
+| **Multimodal Answers**      | Sends retrieved images (stored as S3 URIs) alongside text to GPT-4o Vision for richer responses                            |
+| **Streaming SSE**           | Token-by-token streaming via FastAPI `StreamingResponse` and `requests.iter_lines()` in the UI                             |
+| **Intent Classification**   | LLM-based fallback that classifies queries as `domain` or `non_domain` when no vector results are found                    |
+| **Conversational Memory**   | Per-session `ChatMemory` with query rewriting to handle follow-up questions in context                                     |
+| **YAML Prompt Registry**    | All system/user prompts are version-controlled in `prompts.yml` — swap templates without code changes                      |
+| **Full Observability**      | OpenTelemetry traces exported to Arize Phoenix; every span is annotated with inputs, outputs, latency, and chunk counts    |
+| **Dual LLM Support**        | OpenAI (chat + embeddings) and AWS Bedrock Titan (embeddings) + Llama (streaming text) — switchable at runtime             |
 
 ---
 
@@ -114,8 +114,9 @@ Query → AWS Titan Embedding
 ```
 
 **Why two stages?**
-- Section-level embeddings capture the *topic/context* of a document segment
-- Child chunks capture the *exact detail* — this two-step approach combines broad semantic matching with precise content retrieval without relying solely on chunk-level similarity
+
+- Section-level embeddings capture the _topic/context_ of a document segment
+- Child chunks capture the _exact detail_ — this two-step approach combines broad semantic matching with precise content retrieval without relying solely on chunk-level similarity
 
 ---
 
@@ -170,20 +171,20 @@ document_retriever/
 
 ## Technology Stack
 
-| Layer | Technology |
-|---|---|
-| **API Framework** | FastAPI 0.116 + Uvicorn 0.35 |
-| **UI** | Streamlit 1.46 |
-| **LLM (Chat)** | OpenAI GPT-4o via `langchain-openai` |
-| **LLM (Alt)** | AWS Bedrock — Meta Llama 3.2 90B Instruct |
-| **Embeddings** | AWS Bedrock Titan Embed Text v2 (primary) / OpenAI (fallback) |
-| **Vector DB** | PostgreSQL 15+ with `pgvector` extension |
-| **Async DB Driver** | `asyncpg` 0.30 |
-| **Prompt Management** | LangChain `PromptTemplate` + custom YAML registry |
-| **Observability** | Arize Phoenix + OpenTelemetry + `openinference-instrumentation-openai` |
-| **Image Processing** | S3 URI → local download → PIL resize → base64 for GPT-4o Vision |
-| **Containerization** | Docker + Docker Compose, `uv` for dependency management |
-| **Runtime** | Python 3.12 |
+| Layer                 | Technology                                                             |
+| --------------------- | ---------------------------------------------------------------------- |
+| **API Framework**     | FastAPI 0.116 + Uvicorn 0.35                                           |
+| **UI**                | Streamlit 1.46                                                         |
+| **LLM (Chat)**        | OpenAI GPT-4o via `langchain-openai`                                   |
+| **LLM (Alt)**         | AWS Bedrock — Meta Llama 3.2 90B Instruct                              |
+| **Embeddings**        | AWS Bedrock Titan Embed Text v2 (primary) / OpenAI (fallback)          |
+| **Vector DB**         | PostgreSQL 15+ with `pgvector` extension                               |
+| **Async DB Driver**   | `asyncpg` 0.30                                                         |
+| **Prompt Management** | LangChain `PromptTemplate` + custom YAML registry                      |
+| **Observability**     | Arize Phoenix + OpenTelemetry + `openinference-instrumentation-openai` |
+| **Image Processing**  | S3 URI → local download → PIL resize → base64 for GPT-4o Vision        |
+| **Containerization**  | Docker + Docker Compose, `uv` for dependency management                |
+| **Runtime**           | Python 3.12                                                            |
 
 ---
 
@@ -195,26 +196,26 @@ Copy `.env.example` to `.env` and fill in all values:
 cp .env.example .env
 ```
 
-| Variable | Description | Default |
-|---|---|---|
-| `DB_USERNAME` | PostgreSQL username | — |
-| `DB_PASSWORD` | PostgreSQL password | — |
-| `DB_HOST` | PostgreSQL host | — |
-| `DB_PORT` | PostgreSQL port | `5432` |
-| `DB_NAME` | Default database name | — |
-| `AWS_REGION` | AWS region for Bedrock | `us-east-1` |
-| `AWS_ACCESS_KEY_ID` | AWS access key | — |
-| `AWS_SECRET_ACCESS_KEY` | AWS secret key | — |
-| `AWS_S3_REGION` | S3 bucket region | `ap-south-1` |
-| `OPENAI_API_KEY` | OpenAI API key | — |
-| `MODEL_NAME` | OpenAI model for chat | e.g. `gpt-4o` |
-| `MAX_TOKENS` | Max output tokens | `2048` |
-| `TEMPERATURE` | LLM temperature | `1.0` |
-| `EMBEDDING_MODEL_NAME` | Embedding model name | `titan-embed-text-v2` |
-| `AWS_EMBEDDING_MODEL` | Full Bedrock model ID | `amazon.titan-embed-text-v2:0` |
-| `LLAMA_MODEL` | Bedrock Llama model ID | `us.meta.llama3-2-90b-instruct-v1:0` |
-| `API_URL` | Backend URL for Streamlit UI | `http://localhost:8001/query` |
-| `COLLECTOR_API_KEY` | Arize Phoenix API key (optional) | — |
+| Variable                | Description                      | Default                              |
+| ----------------------- | -------------------------------- | ------------------------------------ |
+| `DB_USERNAME`           | PostgreSQL username              | —                                    |
+| `DB_PASSWORD`           | PostgreSQL password              | —                                    |
+| `DB_HOST`               | PostgreSQL host                  | —                                    |
+| `DB_PORT`               | PostgreSQL port                  | `5432`                               |
+| `DB_NAME`               | Default database name            | —                                    |
+| `AWS_REGION`            | AWS region for Bedrock           | `us-east-1`                          |
+| `AWS_ACCESS_KEY_ID`     | AWS access key                   | —                                    |
+| `AWS_SECRET_ACCESS_KEY` | AWS secret key                   | —                                    |
+| `AWS_S3_REGION`         | S3 bucket region                 | `ap-south-1`                         |
+| `OPENAI_API_KEY`        | OpenAI API key                   | —                                    |
+| `MODEL_NAME`            | OpenAI model for chat            | e.g. `gpt-4o`                        |
+| `MAX_TOKENS`            | Max output tokens                | `2048`                               |
+| `TEMPERATURE`           | LLM temperature                  | `1.0`                                |
+| `EMBEDDING_MODEL_NAME`  | Embedding model name             | `titan-embed-text-v2`                |
+| `AWS_EMBEDDING_MODEL`   | Full Bedrock model ID            | `amazon.titan-embed-text-v2:0`       |
+| `LLAMA_MODEL`           | Bedrock Llama model ID           | `us.meta.llama3-2-90b-instruct-v1:0` |
+| `API_URL`               | Backend URL for Streamlit UI     | `http://localhost:8001/query`        |
+| `COLLECTOR_API_KEY`     | Arize Phoenix API key (optional) | —                                    |
 
 > **Note:** `AWS_ACCESS_KEY` and `AWS_SECRET_KEY` are accepted as aliases for `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY`.
 
@@ -232,6 +233,7 @@ docker-compose up --build
 ```
 
 This starts:
+
 - **API** on `http://localhost:8001`
 - **UI** on `http://localhost:8501`
 - **Phoenix** on `http://localhost:6006`
@@ -291,20 +293,24 @@ Streams a RAG-generated answer as plain text (SSE-compatible).
   "user_input": "What causes high vibration on the centrifugal pump?",
   "doc_names": ["pump_manual_v3.pdf", "maintenance_guide.pdf"],
   "database_name": "apollo",
-  "tag": "troubleshooting",
-  "session_id": "optional_session_id",
-  "thread_id": "optional_thread_id"
+  "prompt_type": "troubleshooting",
+  "chat_history": [
+    { "role": "user", "content": "What is a centrifugal pump?" },
+    {
+      "role": "assistant",
+      "content": "A centrifugal pump is a mechanical device designed to move a fluid by means of the transfer of rotational energy..."
+    }
+  ]
 }
 ```
 
-| Field | Type | Required | Description |
-|---|---|---|---|
-| `user_input` | `string` | ✅ | The user's question |
-| `doc_names` | `List[string]` | ✅ | Document filter — only retrieve chunks from these files |
-| `database_name` | `string` | ✅ | Target PostgreSQL database (multi-tenant) |
-| `tag` | `string` | ✅ | Prompt template to use: `"document"` or `"troubleshooting"` |
-| `session_id` | `string` | ❌ | Chat session for memory (default: `"default_session"`) |
-| `thread_id` | `string` | ❌ | Overrides `session_id` if provided |
+| Field           | Type           | Required | Description                                                 |
+| --------------- | -------------- | -------- | ----------------------------------------------------------- |
+| `user_input`    | `string`       | ✅       | The user's question                                         |
+| `doc_names`     | `List[string]` | ✅       | Document filter — only retrieve chunks from these files     |
+| `database_name` | `string`       | ✅       | Target PostgreSQL database (multi-tenant)                   |
+| `prompt_type`   | `string`       | ✅       | Prompt template to use: `"document"` or `"troubleshooting"` |
+| `chat_history`  | `List[dict]`   | ❌       | Past conversation history messages: `[{"role": "user"       | "assistant", "content": "..."}]` |
 
 **Response:** `text/plain` stream — chunks of the generated answer.
 
@@ -338,12 +344,12 @@ active:
 
 ### Available Templates
 
-| Template | Tag | Description |
-|---|---|---|
-| `document` | `"document"` | General Q&A from document content, strict citation, ≤100 words |
-| `troubleshooting` | `"troubleshooting"` | Industrial fault diagnosis — lists causes or remedial actions based on query type |
-| `intent_classification` | internal | Classifies query as `domain` / `non_domain` when no retrieval results found |
-| `query_rephrase` | internal | Rewrites ambiguous queries into structured maintenance questions |
+| Template                | Tag                 | Description                                                                       |
+| ----------------------- | ------------------- | --------------------------------------------------------------------------------- |
+| `document`              | `"document"`        | General Q&A from document content, strict citation, ≤100 words                    |
+| `troubleshooting`       | `"troubleshooting"` | Industrial fault diagnosis — lists causes or remedial actions based on query type |
+| `intent_classification` | internal            | Classifies query as `domain` / `non_domain` when no retrieval results found       |
+| `query_rephrase`        | internal            | Rewrites ambiguous queries into structured maintenance questions                  |
 
 **To add a new prompt version**, add a `v2:` block under the relevant template key and bump the `active:` version — no code changes required.
 
@@ -367,6 +373,7 @@ chat_chain (CHAIN)
 ```
 
 Access the Phoenix UI at `http://localhost:6006` (or your configured `COLLECTOR_ENDPOINT`) to inspect:
+
 - Retrieval similarity scores and chunk counts
 - Query rewriting and intent classification decisions
 - LLM input/output tokens
@@ -382,31 +389,31 @@ The retriever queries two tables in the `ai` schema:
 
 Stores section-level embeddings for Stage 1 search.
 
-| Column | Type | Description |
-|---|---|---|
-| `id` | `uuid` | Primary key |
-| `section_id` | `text` | Section identifier (links to child chunks) |
-| `doc_id` | `uuid` | Parent document ID |
-| `metadata` | `jsonb` | Section metadata |
-| `embedding` | `vector` | Section-level embedding |
+| Column       | Type     | Description                                |
+| ------------ | -------- | ------------------------------------------ |
+| `id`         | `uuid`   | Primary key                                |
+| `section_id` | `text`   | Section identifier (links to child chunks) |
+| `doc_id`     | `uuid`   | Parent document ID                         |
+| `metadata`   | `jsonb`  | Section metadata                           |
+| `embedding`  | `vector` | Section-level embedding                    |
 
 ### `ai.knowledge_base_document`
 
 Stores individual chunk-level data for Stage 2 retrieval.
 
-| Column | Type | Description |
-|---|---|---|
-| `doc_id` | `uuid` | Parent document ID |
-| `doc_name` | `text` | Original filename (used for filtering) |
-| `text` | `text` | Chunk text content |
-| `image_path` | `text[]` | S3 URIs of associated images |
-| `page_number` | `int` | Source page |
-| `chunk_number` | `int` | Chunk sequence number |
-| `content_type` | `text` | `"text"` or `"table"` |
-| `section_id` | `text` | Links to `pdf_sections.section_id` |
-| `topic_keywords` | `jsonb` | JSON array of topic labels |
-| `json_table` | `jsonb` | Structured table data (rendered as Markdown in context) |
-| `embedding` | `vector` | Chunk-level embedding |
+| Column           | Type     | Description                                             |
+| ---------------- | -------- | ------------------------------------------------------- |
+| `doc_id`         | `uuid`   | Parent document ID                                      |
+| `doc_name`       | `text`   | Original filename (used for filtering)                  |
+| `text`           | `text`   | Chunk text content                                      |
+| `image_path`     | `text[]` | S3 URIs of associated images                            |
+| `page_number`    | `int`    | Source page                                             |
+| `chunk_number`   | `int`    | Chunk sequence number                                   |
+| `content_type`   | `text`   | `"text"` or `"table"`                                   |
+| `section_id`     | `text`   | Links to `pdf_sections.section_id`                      |
+| `topic_keywords` | `jsonb`  | JSON array of topic labels                              |
+| `json_table`     | `jsonb`  | Structured table data (rendered as Markdown in context) |
+| `embedding`      | `vector` | Chunk-level embedding                                   |
 
 **Similarity threshold:** Cosine similarity `> 0.2` (i.e., `1 - (embedding <=> query_vector) > 0.2`)  
 **Top-K results:** `TOP_K = 4` (configurable in `settings.py`)

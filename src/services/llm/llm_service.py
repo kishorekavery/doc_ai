@@ -1,18 +1,19 @@
 import os
-import io
 import asyncio
 import json
 import ast
-import base64
 import traceback
 from typing import Generator, List, Optional
 
 import boto3
-from PIL import Image
 
 from langchain_openai import ChatOpenAI
 from langchain_openai.embeddings import OpenAIEmbeddings
 from langchain_core.messages import HumanMessage
+from opentelemetry import trace
+from opentelemetry.trace import SpanKind, Status, StatusCode
+from openinference.semconv.trace import SpanAttributes, OpenInferenceSpanKindValues
+
 from src.config.log import get_logger
 from src.config.settings import (
     OPENAI_API_KEY,
@@ -21,10 +22,107 @@ from src.config.settings import (
     AWS_ACCESS_KEY,
     AWS_SECRET_KEY,
     AWS_REGION,
-    LLAMA_MODEL,
+    BEDROCK_MODEL,
     MAX_TOKENS,
-    TEMPERATURE
+    TEMPERATURE,
+    INTENT_CLASS_MODEL,
+    QUERY_REPHRASE_MODEL,
+    FINAL_CHAT_MODEL,
+    GUARDRAILS_MODEL
 )
+
+tracer = trace.get_tracer(__name__)
+
+
+class BedrockModelAdapter:
+    """Base class for Bedrock model adapters."""
+    def format_body(self, payload: dict, model_id: str) -> dict:
+        raise NotImplementedError
+
+    def extract_generation(self, response_body: dict, model_id: str) -> str:
+        raise NotImplementedError
+
+
+class AnthropicAdapter(BedrockModelAdapter):
+    """Adapter for Anthropic models on Bedrock."""
+    def format_body(self, payload: dict, model_id: str) -> dict:
+        return {
+            "anthropic_version": "bedrock-2023-05-31",
+            "max_tokens": payload.get("max_gen_len", 2048),
+            "messages": [{"role": "user", "content": [{"type": "text", "text": payload.get("prompt")}]}]
+        }
+
+    def extract_generation(self, response_body: dict, model_id: str) -> str:
+        if "content" in response_body and response_body["content"]:
+            return response_body["content"][0].get("text", "")
+        return str(response_body)
+
+
+class MetaAdapter(BedrockModelAdapter):
+    """Adapter for Meta Llama models on Bedrock."""
+    def format_body(self, payload: dict, model_id: str) -> dict:
+        return payload
+
+    def extract_generation(self, response_body: dict, model_id: str) -> str:
+        return response_body.get("generation", "")
+
+
+class AmazonAdapter(BedrockModelAdapter):
+    """Adapter for Amazon Titan models on Bedrock."""
+    def format_body(self, payload: dict, model_id: str) -> dict:
+        return {
+            "inferenceConfig": {"max_new_tokens": payload.get("max_gen_len", 2048)},
+            "messages": [{"role": "user", "content": [{"text": payload.get("prompt")}]}]
+        }
+
+    def extract_generation(self, response_body: dict, model_id: str) -> str:
+        if "output" in response_body and "message" in response_body["output"]:
+            content_list = response_body["output"]["message"].get("content", [])
+            if content_list:
+                return content_list[0].get("text", "")
+        return str(response_body)
+
+
+class GoogleAdapter(BedrockModelAdapter):
+    """Adapter for Google Gemini models on Bedrock."""
+    def format_body(self, payload: dict, model_id: str) -> dict:
+        return {
+            "messages": [{"role": "user", "content": payload.get("prompt")}],
+            "max_tokens": payload.get("max_gen_len", 2048),
+            "temperature": payload.get("temperature", 0.5)
+        }
+
+    def extract_generation(self, response_body: dict, model_id: str) -> str:
+        if "choices" in response_body and response_body["choices"]:
+            msg = response_body["choices"][0].get("message", {})
+            return msg.get("content", "")
+        return str(response_body)
+
+
+class DefaultAdapter(BedrockModelAdapter):
+    """Default adapter fallback."""
+    def format_body(self, payload: dict, model_id: str) -> dict:
+        return payload
+
+    def extract_generation(self, response_body: dict, model_id: str) -> str:
+        return response_body.get("generation") or str(response_body)
+
+
+class BedrockAdapterFactory:
+    """Factory to retrieve correct model adapter based on model ID."""
+    @staticmethod
+    def get_adapter(model_id: str) -> BedrockModelAdapter:
+        model_id_lower = model_id.lower()
+        if "anthropic" in model_id_lower:
+            return AnthropicAdapter()
+        elif "meta" in model_id_lower:
+            return MetaAdapter()
+        elif "amazon" in model_id_lower:
+            return AmazonAdapter()
+        elif "google" in model_id_lower:
+            return GoogleAdapter()
+        return DefaultAdapter()
+
 
 class LLMService:
     """
@@ -37,56 +135,18 @@ class LLMService:
         self.logger = get_logger(self.__class__.__name__)
         self._bedrock_client = None
 
-    @staticmethod
-    def _load_image_as_data_url(
-        path: str, resize: tuple = (512, 512)
-    ) -> str:
-        """Convert image to base64 data URL (OpenAI Vision)."""
-        with Image.open(path) as img:
-            img = img.convert("RGB")
-            img.thumbnail(resize)
-            buffer = io.BytesIO()
-            img.save(buffer, format="PNG")
-            encoded = base64.b64encode(buffer.getvalue()).decode("utf-8")
-            return f"data:image/png;base64,{encoded}"
 
-    @staticmethod
-    def _load_and_resize_image_bytes(
-        path: str, max_size=(1024, 1024)
-    ) -> Optional[bytes]:
-        """Load image and return resized PNG bytes (Bedrock Vision)."""
-        if not os.path.exists(path):
-            return None
-
-        with Image.open(path) as img:
-            if img.mode not in ["RGB", "RGBA"]:
-                img = img.convert("RGB")
-            img.thumbnail(max_size)
-            buffer = io.BytesIO()
-            img.save(buffer, format="PNG")
-            return buffer.getvalue()
 
     def openai_stream(
         self,
         prompt: str,
-        image_paths: Optional[List[str]] = None
+        model_id: Optional[str] = None
     ) -> Generator[str, None, None]:
-        """Streaming OpenAI vision/text response."""
+        """Streaming OpenAI text response."""
         content = [{"type": "text", "text": prompt}]
 
-        if image_paths:
-            for path in image_paths:
-                if not path:
-                    continue
-                content.append({
-                    "type": "image_url",
-                    "image_url": {
-                        "url": self._load_image_as_data_url(path)
-                    }
-                })
-
         llm = ChatOpenAI(
-            model=MODEL_NAME,
+            model=model_id or MODEL_NAME,
             temperature=TEMPERATURE,
             max_tokens=MAX_TOKENS,
             streaming=True,
@@ -96,45 +156,74 @@ class LLMService:
 
         message = HumanMessage(content=content)
 
-        try:
-            for chunk in llm.stream([message]):
-                if chunk.content:
-                    yield chunk.content
-        except Exception as e:
-            yield f"[ERROR] OpenAI stream failed: {str(e)}"
+        with tracer.start_as_current_span(
+            "openai_stream",
+            kind=SpanKind.CLIENT,
+            attributes={
+                SpanAttributes.OPENINFERENCE_SPAN_KIND: OpenInferenceSpanKindValues.LLM.value,
+                SpanAttributes.INPUT_VALUE: prompt,
+            }
+        ) as span:
+            output = []
+            try:
+                for chunk in llm.stream([message]):
+                    if chunk.content:
+                        output.append(chunk.content)
+                        yield chunk.content
+                    
+                    if hasattr(chunk, "usage_metadata") and chunk.usage_metadata:
+                        usage = chunk.usage_metadata
+                        span.set_attribute(SpanAttributes.LLM_TOKEN_COUNT_PROMPT, usage.get("input_tokens", 0))
+                        span.set_attribute(SpanAttributes.LLM_TOKEN_COUNT_COMPLETION, usage.get("output_tokens", 0))
+                        span.set_attribute(SpanAttributes.LLM_TOKEN_COUNT_TOTAL, usage.get("total_tokens", 0))
+
+                span.set_attribute(SpanAttributes.OUTPUT_VALUE, "".join(output))
+                span.set_status(Status(StatusCode.OK))
+            except Exception as e:
+                span.record_exception(e)
+                span.set_status(Status(StatusCode.ERROR, str(e)))
+                yield f"[ERROR] OpenAI stream failed: {str(e)}"
 
     def openai_invoke(
         self,
         prompt: str,
-        image_paths: Optional[List[str]] = None
+        model_id: Optional[str] = None
     ) -> str:
-        """Non-stream OpenAI vision/text."""
+        """Non-stream OpenAI text response."""
         content = [{"type": "text", "text": prompt}]
 
-        if image_paths:
-            for path in image_paths:
-                content.append({
-                    "type": "image_url",
-                    "image_url": {
-                        "url": self._load_image_as_data_url(path)
-                    }
-                })
-
         llm = ChatOpenAI(
-            model=MODEL_NAME,
+            model=model_id or MODEL_NAME,
             temperature=TEMPERATURE,
             max_tokens=MAX_TOKENS,
             api_key=OPENAI_API_KEY
         )
 
-        try:
-            response = llm.invoke([HumanMessage(content=content)])
-            self.logger.info(
-                f"Token usage: {response.response_metadata.get('token_usage')}"
-            )
-            return response.content
-        except Exception as e:
-            return f"[ERROR] OpenAI invoke failed: {str(e)}"
+        with tracer.start_as_current_span(
+            "openai_invoke",
+            kind=SpanKind.CLIENT,
+            attributes={
+                SpanAttributes.OPENINFERENCE_SPAN_KIND: OpenInferenceSpanKindValues.LLM.value,
+                SpanAttributes.INPUT_VALUE: prompt,
+            }
+        ) as span:
+            try:
+                response = llm.invoke([HumanMessage(content=content)])
+                
+                usage = response.response_metadata.get("token_usage", {})
+                if usage:
+                    self.logger.info(f"Token usage: {usage}")
+                    span.set_attribute(SpanAttributes.LLM_TOKEN_COUNT_PROMPT, usage.get("prompt_tokens", 0))
+                    span.set_attribute(SpanAttributes.LLM_TOKEN_COUNT_COMPLETION, usage.get("completion_tokens", 0))
+                    span.set_attribute(SpanAttributes.LLM_TOKEN_COUNT_TOTAL, usage.get("total_tokens", 0))
+                
+                span.set_attribute(SpanAttributes.OUTPUT_VALUE, response.content)
+                span.set_status(Status(StatusCode.OK))
+                return response.content
+            except Exception as e:
+                span.record_exception(e)
+                span.set_status(Status(StatusCode.ERROR, str(e)))
+                return f"[ERROR] OpenAI invoke failed: {str(e)}"
 
     def openai_embedding(self, text: str) -> List[float]:
         """OpenAI embedding."""
@@ -174,21 +263,12 @@ class LLMService:
     def bedrock_stream(
         self,
         prompt: str,
-        image_paths: List[str]
+        model_id: Optional[str] = None
         ) -> Generator[str, None, None]:
-        """Streaming Bedrock vision response (Converse API)."""
+        """Streaming Bedrock text response."""
         client = self.bedrock_client()
 
         content = [{"text": prompt}]
-        if image_paths:
-            image_bytes = self._load_and_resize_image_bytes(image_paths[0])
-            content.append({
-                "image": {
-                    "format": "png",
-                    "source": {"bytes": image_bytes}
-                }
-            })
-
         messages = [{"role": "user", "content": content}]
         inference_config = {
             "maxTokens": MAX_TOKENS,
@@ -196,25 +276,46 @@ class LLMService:
             "topP": 0.3
         }
 
-        try:
-            response = client.converse_stream(
-                modelId=LLAMA_MODEL,
-                messages=messages,
-                inferenceConfig=inference_config
-            )
+        with tracer.start_as_current_span(
+            "bedrock_stream",
+            kind=SpanKind.CLIENT,
+            attributes={
+                SpanAttributes.OPENINFERENCE_SPAN_KIND: OpenInferenceSpanKindValues.LLM.value,
+                SpanAttributes.INPUT_VALUE: prompt,
+            }
+        ) as span:
+            output = []
+            try:
+                response = client.converse_stream(
+                    modelId=model_id or BEDROCK_MODEL,
+                    messages=messages,
+                    inferenceConfig=inference_config
+                )
 
-            for event in response.get("stream", []):
-                if "contentBlockDelta" in event:
-                    text = event["contentBlockDelta"]["delta"].get("text")
-                    if text:
-                        yield text
+                for event in response.get("stream", []):
+                    if "contentBlockDelta" in event:
+                        text = event["contentBlockDelta"]["delta"].get("text")
+                        if text:
+                            output.append(text)
+                            yield text
+                    
+                    if "metadata" in event and "usage" in event["metadata"]:
+                        usage = event["metadata"]["usage"]
+                        span.set_attribute(SpanAttributes.LLM_TOKEN_COUNT_PROMPT, usage.get("inputTokens", 0))
+                        span.set_attribute(SpanAttributes.LLM_TOKEN_COUNT_COMPLETION, usage.get("outputTokens", 0))
+                        span.set_attribute(SpanAttributes.LLM_TOKEN_COUNT_TOTAL, usage.get("totalTokens", 0))
 
-        except Exception as e:
-            yield f"[ERROR] Bedrock vision stream failed: {str(e)}"
+                span.set_attribute(SpanAttributes.OUTPUT_VALUE, "".join(output))
+                span.set_status(Status(StatusCode.OK))
+            except Exception as e:
+                span.record_exception(e)
+                span.set_status(Status(StatusCode.ERROR, str(e)))
+                yield f"[ERROR] Bedrock vision stream failed: {str(e)}"
 
-    def bedrock_invoke(self, prompt: str) -> str:
+    def bedrock_invoke(self, prompt: str, model_id: Optional[str] = None) -> str:
         """Non-stream Bedrock text model."""
         client = self.bedrock_client()
+        active_model = model_id or BEDROCK_MODEL
 
         payload = {
             "prompt": prompt,
@@ -222,23 +323,48 @@ class LLMService:
             "max_gen_len": MAX_TOKENS
         }
 
-        try:
-            response = client.invoke_model(
-                modelId=LLAMA_MODEL,
-                contentType="application/json",
-                accept="application/json",
-                body=json.dumps(payload)
-            )
-            data = json.loads(response["body"].read())
-            return data.get("generation") or data
-        except Exception:
-            self.logger.error(traceback.format_exc())
-            return None
+        adapter = BedrockAdapterFactory.get_adapter(active_model)
+        body = adapter.format_body(payload, active_model)
+
+        with tracer.start_as_current_span(
+            "bedrock_invoke",
+            kind=SpanKind.CLIENT,
+            attributes={
+                SpanAttributes.OPENINFERENCE_SPAN_KIND: OpenInferenceSpanKindValues.LLM.value,
+                SpanAttributes.INPUT_VALUE: prompt,
+            }
+        ) as span:
+            try:
+                response = client.invoke_model(
+                    modelId=active_model,
+                    contentType="application/json",
+                    accept="application/json",
+                    body=json.dumps(body)
+                )
+                data = json.loads(response["body"].read())
+                result = adapter.extract_generation(data, active_model)
+
+                headers = response.get("ResponseMetadata", {}).get("HTTPHeaders", {})
+                prompt_tokens = int(headers.get("x-amzn-bedrock-input-token-count", 0))
+                completion_tokens = int(headers.get("x-amzn-bedrock-output-token-count", 0))
+                total_tokens = prompt_tokens + completion_tokens
+
+                span.set_attribute(SpanAttributes.LLM_TOKEN_COUNT_PROMPT, prompt_tokens)
+                span.set_attribute(SpanAttributes.LLM_TOKEN_COUNT_COMPLETION, completion_tokens)
+                span.set_attribute(SpanAttributes.LLM_TOKEN_COUNT_TOTAL, total_tokens)
+
+                span.set_attribute(SpanAttributes.OUTPUT_VALUE, result)
+                span.set_status(Status(StatusCode.OK))
+                return result
+            except Exception as e:
+                self.logger.error(traceback.format_exc())
+                span.record_exception(e)
+                span.set_status(Status(StatusCode.ERROR, str(e)))
+                return None
 
     async def aopenai_invoke(
         self,
-        prompt: str,
-        image_paths: Optional[List[str]] = None,
+        prompt: str
     ) -> str:
         """
         Async wrapper around openai_invoke (runs in thread pool).
@@ -246,13 +372,12 @@ class LLMService:
         loop = asyncio.get_event_loop()
         return await loop.run_in_executor(
             None,
-            lambda: self.openai_invoke(prompt=prompt, image_paths=image_paths),
+            lambda: self.openai_invoke(prompt=prompt),
         )
 
     async def aopenai_stream(
         self,
-        prompt: str,
-        image_paths: Optional[List[str]] = None,
+        prompt: str
     ):
         """
         Async wrapper around openai_stream.
@@ -262,7 +387,7 @@ class LLMService:
 
         # Collect chunks from sync generator in a worker thread
         def _collect_chunks():
-            return list(self.openai_stream(prompt=prompt, image_paths=image_paths))
+            return list(self.openai_stream(prompt=prompt))
 
         chunks = await loop.run_in_executor(None, _collect_chunks)
 
@@ -285,8 +410,7 @@ class LLMService:
 
     async def abedrock_stream(
         self,
-        prompt: str,
-        image_paths: List[str],
+        prompt: str
     ):
         """
         Async wrapper around bedrock_stream.
@@ -294,7 +418,7 @@ class LLMService:
         loop = asyncio.get_event_loop()
 
         def _collect_chunks():
-            return list(self.bedrock_stream(prompt=prompt, image_paths=image_paths))
+            return list(self.bedrock_stream(prompt=prompt))
 
         chunks = await loop.run_in_executor(None, _collect_chunks)
 

@@ -14,7 +14,7 @@ class IntentClassification(BaseModel):
     @field_validator("type")
     @classmethod
     def validate_type(cls, v):
-        if v not in {"domain", "non_domain"}:
+        if v not in {"domain", "non_domain", "greeting"}:
             return "non_domain"
         return v
 
@@ -105,13 +105,18 @@ class PromptFactory:
 
     def build_query_rephrase_prompt(self, tag: str) -> PromptTemplate:
         """
-        tag: 'troubleshooting'
+        tag: 'troubleshooting' or 'document'
         """
 
         version = self.active["query_rephrase"]
+        
+        # Fallback to default if the specific tag isn't configured for rephrasing
+        if tag not in self.config["templates"]["query_rephrase"]:
+            tag = "default"
+            
         template = self.config["templates"]["query_rephrase"][tag][version]
 
-        return self._build_prompt(template, ["query"])
+        return self._build_prompt(template, ["query", "history"], partials={"history": ""})
 
     def build_intent_prompt(self) -> PromptTemplate:
         version = self.active["intent_classification"]

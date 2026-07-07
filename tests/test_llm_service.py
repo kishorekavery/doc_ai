@@ -6,14 +6,7 @@ from unittest import mock
 import pytest
 import sys
 import pathlib
-sys.path.append(str(pathlib.Path(__file__).parent.parent))
-
-# Mock problematic imports before importing LLMService
-mock_phoenix = mock.MagicMock()
-sys.modules["phoenix.otel"] = mock_phoenix
-sys.modules["phoenix"] = mock.MagicMock()
-sys.modules["opentelemetry.exporter.otlp.proto.http.trace_exporter"] = mock.MagicMock()
-sys.modules["openinference.instrumentation.openai"] = mock.MagicMock()
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 
 from src.services import LLMService
 
@@ -40,8 +33,7 @@ def mock_openai_and_bedrock(monkeypatch):
     
     monkeypatch.setattr("src.services.llm.llm_service.boto3.Session", lambda *a, **kw: mock_session)
 
-    # Mock image loading to avoid file system access
-    monkeypatch.setattr("src.services.llm.llm_service.Image.open", lambda path: mock.MagicMock())
+
 
 def test_openai_stream():
     service = LLMService()

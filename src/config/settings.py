@@ -38,7 +38,13 @@ class Settings:
         self.MODEL_NAME = os.getenv("MODEL_NAME")
         self.MAX_TOKENS = int(os.getenv("MAX_TOKENS", "2048"))
         self.TEMPERATURE = float(os.getenv("TEMPERATURE", "1"))  # gpt-5 default 1
-        self.LLAMA_MODEL = os.getenv("LLAMA_MODEL", "us.meta.llama3-2-90b-instruct-v1:0")
+        self.BEDROCK_MODEL = os.getenv("BEDROCK_MODEL", "us.meta.llama3-2-70b-instruct-v1:0")
+
+        # Specific model overrides
+        self.INTENT_CLASS_MODEL = os.getenv("INTENT_CLASS_MODEL","amazon.nova-micro-v1:0")
+        self.QUERY_REPHRASE_MODEL = os.getenv("QUERY_REPHRASE_MODEL","amazon.nova-micro-v1:0")
+        self.FINAL_CHAT_MODEL = os.getenv("FINAL_CHAT_MODEL","us.meta.llama4-maverick-17b-instruct-v1:0") 
+        self.GUARDRAILS_MODEL = os.getenv("GUARDRAILS_MODEL","us.meta.llama4-maverick-17b-instruct-v1:0")
 
         # Embedding models
         self.EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL_NAME", "titan-embed-text-v2")
@@ -48,6 +54,12 @@ class Settings:
         self.TOP_K = 10
         self.RERANK_ENABLED = os.getenv("RERANK_ENABLED", "true").lower() == "true"
         self.RERANK_MODEL = os.getenv("RERANK_MODEL", "BAAI/bge-reranker-base")
+
+        # Query Rephrase
+        self.QUERY_REPHRASE_ENABLED = os.getenv("QUERY_REPHRASE_ENABLED", "false").lower() == "true"
+
+        # Guardrails
+        self.GUARDRAILS_ENABLED = os.getenv("GUARDRAILS_ENABLED", "false").lower() == "true"
 
         # Tracing & service endpoints
         self.COLLECTOR_PROJECT_NAME = "async-mw-doc"
@@ -61,3 +73,4 @@ settings = Settings()
 def __getattr__(name: str):
     """Expose settings attributes as module-level constants (backward compatibility)."""
     return getattr(settings, name)
+    

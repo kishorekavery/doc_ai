@@ -12,6 +12,20 @@ class GuardrailsManager:
             config_path = os.path.join(os.path.dirname(__file__), "config")
         
         self.config = RailsConfig.from_path(config_path)
+        
+        # Override the main model if GUARDRAILS_MODEL is set in settings
+        try:
+            from src.config import settings
+            if hasattr(settings, "GUARDRAILS_MODEL") and settings.GUARDRAILS_MODEL:
+                for model_cfg in self.config.models:
+                    if model_cfg.type == "main":
+                        model_cfg.model = settings.GUARDRAILS_MODEL
+                        # If it is a Bedrock/Llama model, update the engine as well
+                        if "llama" in settings.GUARDRAILS_MODEL.lower() or "amazon" in settings.GUARDRAILS_MODEL.lower() or "us.meta" in settings.GUARDRAILS_MODEL.lower():
+                            model_cfg.engine = "bedrock"
+        except Exception as e:
+            pass
+
         self.rails = LLMRails(self.config)
 
     async def generate_response(self, messages: List[Dict[str, str]]) -> str:

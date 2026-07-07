@@ -20,10 +20,14 @@ class ChatMemory:
         similarity_threshold: float = 0.65,
     ):
         self.session_id = session_id
-        if llm_service is None:
+        if not llm_service:
             from src.services import LLMService
             llm_service = LLMService()
         self.llm = llm_service
+        
+        from src.services.llm.prompt_factory import PromptFactory
+        self.prompt_factory = PromptFactory()
+        
         self.short_term_limit = short_term_limit
         self.similarity_threshold = similarity_threshold
 
@@ -178,28 +182,19 @@ class ChatMemory:
 
         return last_user, last_assistant, long_text
 
-    async def rewrite_query(self, query: str) -> str:
+    async def rewrite_query(self, query: str, tag: str = "troubleshooting") -> str:
+        # If the user's prompt was just a greeting or unrelated, or doesn't need followup, return as is
         if not self.is_followup(query):
             return query
 
-        last_user, last_assistant, long_mem = await self._followup_context(query)
-        prompt = f"""
-Rewrite the follow-up query into a standalone technical question.
-
-Previous question:
-{last_user}
-
-Assistant response:
-{last_assistant}
-
-Relevant memory:
-{long_mem}
-
-Follow-up query:
-{query}
-
-Return only the rewritten query.
-"""
+        # Build history context from the last 2 user questions only
+        short = await self.short_term()
+        user_msgs = [m["content"] for m in short if m["role"] == "user"]
+        recent_questions = "\n".join(user_msgs[-2:]) if user_msgs else "None"
+        
+        # Pull the standardized query rephrase prompt from prompts.yml
+        prompt_template = self.prompt_factory.build_query_rephrase_prompt(tag)
+        prompt = prompt_template.format(query=query, history=recent_questions)
         new_query = self.llm.openai_invoke(prompt)
         # Fall back to the raw query if the LLM fails to rewrite it
         if not new_query or new_query.startswith("[ERROR]"):
@@ -208,37 +203,14 @@ Return only the rewritten query.
 
     async def build_context(self, query: str) -> str:
         short = await self.short_term()
-        long = await self.long_term(query, k=5)
         
-        # Format recent history
-        recent_history = "\n".join([f"{m['role'].upper()}: {m['content']}" for m in short])
-
-        seen = set()
-        unique_queries = []
-
-        for msg in short + long:
-            if msg["role"] != "user":
-                continue
-            norm = self.normalize(msg["content"])
-            if norm not in seen:
-                seen.add(norm)
-                unique_queries.append(msg["content"])
-
-        queries = "\n".join(unique_queries[-5:])
+        # Extract all past user queries from the current session
+        user_msgs = [m["content"] for m in short if m["role"] == "user"]
         
-        # Just return the most relevant semantic matches.
-        clusters = "\n".join([m["content"] for m in long][:3]) 
-
-        return f"""
-Recent Conversation:
-{recent_history}
-
-Relevant Past Queries:
-{queries}
-
-Long-Term Knowledge:
-{clusters}
-"""
+        if not user_msgs:
+            return "None"
+            
+        return "\n".join(f"- {msg}" for msg in user_msgs)
 
     async def clear(self):
         pool = await get_db_pool()

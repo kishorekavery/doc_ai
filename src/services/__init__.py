@@ -7,7 +7,7 @@ from .retriever import (
     RerankerAdapter,
     BGERerankerAdapter,
 )
-from .chat import process_query, generate_response_with_text, get_docs_from_s3, download_s3_image_to_local, s3client
+from .chat import process_query, generate_response_with_text, get_docs_from_s3, s3client
 
 __all__ = [
     # LLM Service
@@ -19,7 +19,6 @@ __all__ = [
     "process_query",
     "generate_response_with_text",
     "get_docs_from_s3",
-    "download_s3_image_to_local",
     "s3client",
 
     # Retriever Service

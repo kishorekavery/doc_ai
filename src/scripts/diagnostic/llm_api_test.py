@@ -9,7 +9,7 @@ _script_dir = os.path.dirname(os.path.abspath(__file__))
 _src_dir = os.path.dirname(os.path.dirname(_script_dir))
 sys.path.insert(0, _src_dir)
 
-from config.settings import OPENAI_API_KEY,AWS_SECRET_KEY,AWS_REGION,AWS_ACCESS_KEY,LLAMA_MODEL,AWS_EMBEDDING_MODEL
+from config.settings import OPENAI_API_KEY,AWS_SECRET_KEY,AWS_REGION,AWS_ACCESS_KEY,BEDROCK_MODEL,AWS_EMBEDDING_MODEL
 
 # =========================
 # OPENAI TEST
@@ -80,7 +80,7 @@ def test_bedrock_llama():
 
     try:
         response = client.invoke_model(
-            modelId=LLAMA_MODEL,
+            modelId=BEDROCK_MODEL,
             body=json.dumps(payload),
             contentType="application/json",
             accept="application/json"

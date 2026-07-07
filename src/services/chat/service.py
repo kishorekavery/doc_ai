@@ -4,20 +4,54 @@ configure_tracing()
 
 import json
 import time
-from itertools import chain
 from typing import List, Optional
 
 from opentelemetry import trace
 from opentelemetry.trace import SpanKind, Status, StatusCode, set_span_in_context
 from openinference.semconv.trace import SpanAttributes, OpenInferenceSpanKindValues
 
-from src.config import get_logger
+from src.config import (
+    get_logger,
+    GUARDRAILS_ENABLED,
+    QUERY_REPHRASE_ENABLED,
+    SCHEMA,
+    INTENT_CLASS_MODEL,
+    QUERY_REPHRASE_MODEL,
+    FINAL_CHAT_MODEL,
+)
 from src.services.llm import LLMService, PromptFactory, IntentClassification
 from src.services.retriever import search_and_unpack_results
 from .utils import S3DocumentStore
+from src.db import get_db_pool
 
 tracer = trace.get_tracer(__name__)
 logger = get_logger(__name__)
+
+
+
+FOLLOWUP_WORDS = {
+    "yes", "ok", "continue", "more", "tell me more",
+    "again", "why", "how"
+}
+PRONOUN_WORDS = {"it", "that", "this", "those", "they", "them"}
+
+def _is_followup(query: str) -> bool:
+    import re
+    text = query.lower()
+    text = re.sub(r"[^\w\s]", "", text)
+    text = re.sub(r"\s+", " ", text)
+    q = text.strip()
+    if q in FOLLOWUP_WORDS:
+        return True
+
+    tokens = q.split()
+    if any(t in PRONOUN_WORDS for t in tokens):
+        return True
+
+    if len(tokens) <= 3:
+        return True
+
+    return False
 
 
 class ChatService:
@@ -30,36 +64,32 @@ class ChatService:
 
     async def generate_response_with_text(
         self,
-        query: str,
+        search_query: str,
+        original_query: str,
         doc_name: str,
-        memory=None,
+        chat_history: Optional[List[dict]] = None,
         db_name: Optional[str] = None,
         prompt_tag: Optional[str] = None,
-        ctx=None,
     ):
         """Retrieve context for the query and build the user prompt + image list."""
         with tracer.start_as_current_span(
             "retrieval",
             kind=SpanKind.CLIENT,
-            context=ctx,
             attributes={
                 SpanAttributes.OPENINFERENCE_SPAN_KIND: OpenInferenceSpanKindValues.RETRIEVER.value,
-                SpanAttributes.INPUT_VALUE: query,
+                SpanAttributes.INPUT_VALUE: search_query,
             },
         ) as span:
             try:
                 start_time = time.time()
-
-                search_query = await memory.rewrite_query(query) if memory else query
-
                 span.set_attribute("retrieval.search_query", search_query)
 
                 results = await search_and_unpack_results(
-                    search_query, doc_name, db_name, span=span, ctx=ctx
+                    search_query, doc_name, db_name, span=span
                 )
 
                 if not results or not results["vector_search"]["text"]:
-                    return None, None
+                    return None
 
                 vs = results["vector_search"]
                 res_texts = vs["text"]
@@ -69,7 +99,6 @@ class ChatService:
                 res_content_types = vs.get("content_type", [])
                 res_topic_keywords = vs.get("topic_keywords", [])
                 res_json_tables = vs.get("json_table", [])
-                images = vs.get("image_path")
 
                 text_context_chunks = []
                 table_context_chunks = []
@@ -126,149 +155,181 @@ class ChatService:
 
                 prompt_template = self.prompt_factory.build_main_prompt(template_type=prompt_tag)
 
-                history_context = await memory.build_context(query) if memory else ""
+                user_msgs = [m["content"] for m in chat_history if m.get("role") in ("user", "human")] if chat_history else []
+                history_context = "\n".join(f"- {msg}" for msg in user_msgs) if user_msgs else "None"
 
                 user_prompt = prompt_template.format(
                     text_context=text_context,
                     table_context=table_context,
-                    question=query,
+                    question=original_query,
                     history=history_context,
                 )
                 span.set_attribute("retrieval.user_prompt", user_prompt)
 
-                image_paths = None
-                if images:
-                    # Only iterate over lists and filter out None entries
-                    valid_image_lists = [img_list for img_list in images if img_list]
-                    flat = list(set(chain.from_iterable(valid_image_lists)))
-
-                    # Download images and filter out any failed downloads (None)
-                    image_paths = []
-                    for p in flat:
-                        if p:
-                            local_path = self.s3.download_image(p)
-                            if local_path:
-                                image_paths.append(local_path)
-
+                # OpenInference specific retrieval attributes
+                # span.set_attribute(SpanAttributes.RETRIEVAL_DOCUMENTS, ...) can be complex JSON, so we use string
                 span.set_attribute(SpanAttributes.OUTPUT_VALUE, full_context)
-                span.set_attribute("retrieval.image_paths", image_paths)
+                
+                # Store the documents in the flat OpenInference semconv format
+                for i in range(len(res_texts)):
+                    span.set_attribute(f"retrieval.documents.{i}.document.content", res_texts[i])
+                    span.set_attribute(f"retrieval.documents.{i}.document.metadata", json.dumps({
+                        "doc_name": res_doc_names[i],
+                        "page": res_page_numbers[i],
+                        "chunk_number": res_chunk_numbers[i] if i < len(res_chunk_numbers) else "?"
+                    }))
+                
                 span.set_attribute("retrieval.chunk_count", len(res_texts))
                 span.set_attribute(
                     "retrieval.time_seconds",
                     time.time() - start_time,
                 )
 
-                return user_prompt, image_paths
+                return user_prompt
 
             except Exception as e:
                 span.record_exception(e)
                 span.set_status(Status(StatusCode.ERROR, str(e)))
                 raise
 
+    async def _classify_intent(self, query: str, chat_history: Optional[List[dict]] = None) -> IntentClassification:
+        """Helper function to classify if a query is in-domain using few-shot LLM examples."""
+        with tracer.start_as_current_span(
+            "intent_classification",
+            kind=SpanKind.INTERNAL,
+            attributes={
+                SpanAttributes.OPENINFERENCE_SPAN_KIND: OpenInferenceSpanKindValues.CHAIN.value,
+                SpanAttributes.INPUT_VALUE: query,
+            }
+        ) as intent_span:
+            intent_prompt_template = self.prompt_factory.build_intent_prompt()
+            user_questions = [m["content"] for m in chat_history if m.get("role") in ("user", "human")] if chat_history else []
+            prev_qs = user_questions[-2:]
+            history_text = "\n".join(prev_qs) if prev_qs else "None"
+            prompt = intent_prompt_template.format(question=query, history=history_text)
+            logger.info(f"Intent Prompt: {prompt}")
+            response = self.llm.bedrock_invoke(prompt, model_id=INTENT_CLASS_MODEL)
+            intent_res = IntentClassification.parse(response)
+            intent_span.set_attribute("intent.type", intent_res.type)
+            intent_span.set_attribute(SpanAttributes.OUTPUT_VALUE, str(intent_res))
+            return intent_res
+
     async def process_query(
         self,
         query: str,
         doc_name: str,
-        memory,
+        chat_history: Optional[List[dict]],
         db_name: Optional[str],
         prompt_tag: Optional[str],
     ):
         """
         Root chat pipeline.
-
-        IMPORTANT:
-        - NOT a SERVER span
-        - Phoenix already creates HTTP SERVER span
         """
-        with tracer.start_span(
-            "chat_chain",
-            kind=SpanKind.CLIENT,
-            attributes={
-                SpanAttributes.OPENINFERENCE_SPAN_KIND: OpenInferenceSpanKindValues.CHAIN.value,
-                SpanAttributes.INPUT_VALUE: query,
-            },
-        ) as root_span:
-            start_time = time.time()
+        root_span = trace.get_current_span()
+        start_time = time.time()
 
+        if GUARDRAILS_ENABLED:
             try:
-                ctx = set_span_in_context(root_span)
-
-                user_prompt, images = await self.generate_response_with_text(
-                    query=query,
-                    doc_name=doc_name,
-                    memory=memory,
-                    db_name=db_name,
-                    prompt_tag=prompt_tag,
-                    ctx=ctx,
-                )
-
-                if user_prompt is None:
-                    with tracer.start_as_current_span("intent_classification") as intent_span:
-                        intent_prompt_template = self.prompt_factory.build_intent_prompt()
-                        history_context = await memory.build_context(query) if memory else ""
-                        prompt = intent_prompt_template.format(question=query, history=history_context)
-                        response = self.llm.openai_invoke(prompt)
-                        intent_res = IntentClassification.parse(response)
-                        intent_span.set_attribute("intent.type", intent_res.type)
-
-                    if intent_res.type == "domain":
-                        fallback_msg = "I'm sorry, but I couldn't find any relevant information in the provided documents to answer your question."
-                        yield fallback_msg
-                        root_span.set_attribute("chat.llm_reponse", fallback_msg)
-                        root_span.set_attribute(SpanAttributes.OUTPUT_VALUE, fallback_msg)
-                        root_span.set_status(Status(StatusCode.OK))
-                        return
-                    else:
-                        history_context = await memory.build_context(query) if memory else ""
-                        prompt_template = self.prompt_factory.build_main_prompt(template_type=prompt_tag)
-                        user_prompt = prompt_template.format(
-                            text_context="No document context available.",
-                            table_context="",
-                            question=query,
-                            history=history_context,
-                        )
-                        images = None
-
-                # LLM GENERATION (semantic span)
-                with tracer.start_as_current_span(
-                    "llm_generation",
-                    kind=SpanKind.CLIENT,
-                    context=ctx,
-                    attributes={
-                        SpanAttributes.OPENINFERENCE_SPAN_KIND: OpenInferenceSpanKindValues.LLM.value,
-                        SpanAttributes.INPUT_VALUE: user_prompt,
-                    },
-                ) as llm_span:
-                    output: List[str] = []
-
-                    for chunk in self.llm.openai_stream(
-                        prompt=user_prompt,
-                        image_paths=images
-                    ):
-                        output.append(chunk)
-                        yield chunk
-
-                    final_reponse = "".join(output)
-                    llm_span.set_attribute(
-                        SpanAttributes.OUTPUT_VALUE,
-                        final_reponse,
-                    )
-                    llm_span.set_status(Status(StatusCode.OK))
-                root_span.set_attribute("chat.llm_reponse", final_reponse)
-                root_span.set_attribute(SpanAttributes.OUTPUT_VALUE, final_reponse)
-                root_span.set_status(Status(StatusCode.OK))
-
+                from src.utils.guardrails.wrapper import GuardrailsManager
+                guard_mgr = GuardrailsManager()
+                guard_check = await guard_mgr.generate_response([{"role": "user", "content": query}])
+                # Simple heuristic to detect a guardrail block
+                if "I cannot" in guard_check or "sorry" in guard_check.lower():
+                    yield guard_check
+                    root_span.set_attribute("chat.llm_reponse", guard_check)
+                    root_span.set_status(Status(StatusCode.OK))
+                    return
             except Exception as e:
-                root_span.record_exception(e)
-                root_span.set_status(Status(StatusCode.ERROR, str(e)))
-                raise
+                logger.warning(f"Guardrail check failed: {e}")
 
-            finally:
-                root_span.end()
-                root_span.set_attribute(
-                    "chat.total_time_seconds",
-                    time.time() - start_time,
+        try:
+            intent_res = await self._classify_intent(query, chat_history)
+            logger.info(f"Intent Classification Result: {intent_res}")
+
+            if intent_res.type in ("non_domain", "greeting"):
+                fallback_msg = intent_res.content or "I can only answer questions related to industrial maintenance and troubleshooting. Please rephrase your query."
+                yield fallback_msg
+                root_span.set_attribute("chat.llm_reponse", fallback_msg)
+                root_span.set_attribute(SpanAttributes.OUTPUT_VALUE, fallback_msg)
+                root_span.set_status(Status(StatusCode.OK))
+                return
+
+            search_query = query
+            if QUERY_REPHRASE_ENABLED:
+                with tracer.start_as_current_span(
+                    "query_rewrite",
+                    kind=SpanKind.INTERNAL,
+                    attributes={
+                        SpanAttributes.OPENINFERENCE_SPAN_KIND: OpenInferenceSpanKindValues.CHAIN.value,
+                        SpanAttributes.INPUT_VALUE: query,
+                    }
+                ) as rewrite_span:
+                    if _is_followup(query):
+                        user_questions = [m["content"] for m in chat_history if m.get("role") in ("user", "human")] if chat_history else []
+                        prev_qs = user_questions[-2:]
+                        if prev_qs:
+                            history_text = "\n".join(prev_qs)
+                            prompt_template = self.prompt_factory.build_query_rephrase_prompt(prompt_tag or "troubleshooting")
+                            prompt = prompt_template.format(query=query, history=history_text)
+                            new_query = self.llm.bedrock_invoke(prompt, model_id=QUERY_REPHRASE_MODEL)
+                            if new_query and not new_query.startswith("[ERROR]"):
+                                search_query = new_query
+                    rewrite_span.set_attribute(SpanAttributes.OUTPUT_VALUE, search_query)
+
+            user_prompt = await self.generate_response_with_text(
+                search_query=search_query,
+                original_query=query,
+                doc_name=doc_name,
+                chat_history=chat_history,
+                db_name=db_name,
+                prompt_tag=prompt_tag,
+            )
+
+            if user_prompt is None:
+                user_msgs = [m["content"] for m in chat_history if m.get("role") in ("user", "human")] if chat_history else []
+                history_context = "\n".join(f"- {msg}" for msg in user_msgs) if user_msgs else "None"
+                prompt_template = self.prompt_factory.build_main_prompt(template_type=prompt_tag)
+                user_prompt = prompt_template.format(
+                    text_context="No document context available.",
+                    table_context="",
+                    question=query,
+                    history=history_context,
                 )
+
+            with tracer.start_as_current_span(
+                "final_generation",
+                kind=SpanKind.INTERNAL,
+                attributes={
+                    SpanAttributes.OPENINFERENCE_SPAN_KIND: OpenInferenceSpanKindValues.CHAIN.value,
+                    SpanAttributes.INPUT_VALUE: user_prompt,
+                }
+            ) as gen_span:
+                output: List[str] = []
+
+                for chunk in self.llm.bedrock_stream(
+                    prompt=user_prompt,
+                    model_id=FINAL_CHAT_MODEL
+                ):
+                    output.append(chunk)
+                    yield chunk
+
+                final_reponse = "".join(output)
+                gen_span.set_attribute(SpanAttributes.OUTPUT_VALUE, final_reponse)
+
+            root_span.set_attribute("chat.llm_reponse", final_reponse)
+            root_span.set_attribute(SpanAttributes.OUTPUT_VALUE, final_reponse)
+            root_span.set_status(Status(StatusCode.OK))
+
+        except Exception as e:
+            root_span.record_exception(e)
+            root_span.set_status(Status(StatusCode.ERROR, str(e)))
+            raise
+
+        finally:
+            root_span.set_attribute(
+                "chat.total_time_seconds",
+                time.time() - start_time,
+            )
 
 
 chat_service = ChatService()
@@ -281,17 +342,13 @@ async def generate_response_with_text(*args, **kwargs):
 async def process_query(
     query: str,
     doc_name: str,
-    memory,
+    chat_history: Optional[List[dict]],
     db_name: Optional[str],
     prompt_tag: Optional[str],
 ):
-    async for chunk in chat_service.process_query(query, doc_name, memory, db_name, prompt_tag):
+    async for chunk in chat_service.process_query(query, doc_name, chat_history, db_name, prompt_tag):
         yield chunk
 
 
 def get_docs_from_s3(bucket: str, prefix: str, expires: int = 3600):
     return chat_service.s3.get_docs(bucket, prefix, expires)
-
-
-def download_s3_image_to_local(s3_uri: str) -> Optional[str]:
-    return chat_service.s3.download_image(s3_uri)

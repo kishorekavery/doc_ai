@@ -3,7 +3,7 @@ import pathlib
 import sys
 from unittest.mock import AsyncMock, MagicMock
 
-sys.path.append(str(pathlib.Path(__file__).parent.parent))
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 
 from src.services.retriever.service import RetrieverService
 

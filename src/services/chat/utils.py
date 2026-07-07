@@ -24,13 +24,10 @@ def s3client():
 
 
 class S3DocumentStore:
-    """S3-backed access to source documents and locally cached chunk images."""
-
-    TEMP_IMAGE_DIR = "/tmp/chatbot_images"
+    """S3-backed access to source documents."""
 
     def __init__(self, client=None):
         self.client = client or s3client()
-        os.makedirs(self.TEMP_IMAGE_DIR, exist_ok=True)
 
     def get_docs(self, bucket: str, prefix: str, expires: int = 3600):
         """Fetch documents from S3 and return named hyperlinks."""
@@ -70,23 +67,4 @@ class S3DocumentStore:
             logger.error(f"S3 download failed: {e}")
             return []
 
-    def download_image(self, s3_uri: str) -> Optional[str]:
-        """Download an s3:// image to a local temp path, reusing a cached copy."""
-        try:
-            parsed = urlparse(s3_uri)
-            bucket = parsed.netloc
-            key = parsed.path.lstrip("/")
 
-            if not bucket or not key:
-                return None
-
-            local_path = os.path.join(self.TEMP_IMAGE_DIR, os.path.basename(key))
-
-            if not os.path.exists(local_path):
-                self.client.download_file(bucket, key, local_path)
-
-            return local_path
-
-        except Exception as e:
-            logger.error(f"S3 download failed: {e}")
-            return None
